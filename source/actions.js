@@ -1,0 +1,85 @@
+/* ---------- actions for P04–P92 ---------- */
+const rr=()=>{save();render()};
+const tgl=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
+let recTimer=null;
+Object.assign(A,{
+ mapsel:id=>{X.mapSel=id;rr()},
+ calview:v=>{X.calView=v;rr()},
+ calsel:d=>{X.calSel=d;rr()},
+ kchip:c=>{X.kq=c;X.khist=[c.toLowerCase(),...X.khist.filter(h=>h!==c.toLowerCase())].slice(0,10);rr()},
+ kclear:()=>{X.khist=[];rr()},
+ fsort:v=>{X.fsort=v;rr()},
+ unfav:id=>{const e=byId(id);e.fav=false;rr();toast('Removed from Favorites')},
+ todo:i=>{X.todos[+i].d=!X.todos[+i].d;rr()},
+ ckp:v=>{X.ck=+v;rr()},
+ checkin:()=>{X.checked=!X.checked;rr();if(X.checked){burst();toast('Checked in · 7-day streak')}},
+ importaudio:()=>document.getElementById('afile').click(),
+ rec:()=>{if(X.rec){clearInterval(recTimer);X.rec=false;X.media.unshift({kind:'audio',name:'Recording '+fmtT(X.recT),size:fmtT(X.recT)+' · simulated',url:''});X.recT=0;S.stack.pop();S.stack.push('media');dir='push';save();render(true);toast('Saved to Media Library')}
+  else{X.rec=true;X.recT=0;rr();recTimer=setInterval(()=>{if(!X.rec||cur()!=='voice'){clearInterval(recTimer);X.rec=false;return}X.recT++;const t=document.getElementById('rect');if(t){t.textContent=fmtT(X.recT);fxPlay(t,'fx-tick')}},1000)}},
+ lifetitle:()=>{const t=['Rain on the Window','Second Latte, Same Window','Streetlamps Through the Glass'];X.lifeTitle=t[(t.indexOf(X.lifeTitle)+1)%t.length];rr()},
+ rew:t=>{X.lifeBody=t==='Make shorter'?'Rain on the glass. Streetlamps coming on across the road. I stayed for a second latte.':t==='Add the weather'?X.lifeBody.replace(/\s*\(10°C, light rain\)$/,'')+' (10°C, light rain)':'The rain wrote little rivers down the glass while I watched the streetlamps wake up one at a time. I ordered a second latte, mostly as an excuse to stay.';rr();toast('Rewritten on device · marked AI until you edit')},
+ tagsfor:k=>{X.tagFor=k;go('tags')},
+ lifelink:v=>{X.lifeLink=v;rr()},
+ lifesave:()=>{const t=document.getElementById('lt'),b=document.getElementById('lb');if(t)X.lifeTitle=t.value;if(b)X.lifeBody=b.value;back();setTimeout(()=>toast('Note saved'),60)},
+ conflict:k=>{X.conflict=k;rr();toast(k==='both'?'Kept both · the copy is named “The Long Way Home (2)”':'Kept the '+k+' version · the other stays in history 30 days')},
+ linkas:k=>{X.linked[k]=!X.linked[k];rr()},
+ cover:k=>{X.cover=k;rr();toast('Cover updated')},
+ tagrm:t=>{const L=X.tags[X.tagFor];L.splice(L.indexOf(t),1);rr()},
+ comtab:v=>{X.comTab=v;rr()},
+ follow:u=>{tgl(X.follow,u);rr()},
+ like:i=>{tgl(X.liked,+i);rr()},
+ post:i=>{X.post=+i;go('post-options')},
+ popt:k=>{const i=X.post;if(k==='later'){tgl(X.later,i);rr()}else if(k==='save'){tgl(X.saved,i);rr()}else if(k==='share'){const p=POSTS[i];(navigator.clipboard?navigator.clipboard.writeText(p.cap):Promise.reject()).then(()=>toast('Caption copied · no share sheet in preview'),()=>toast('Share sheet unavailable here'))}else if(k==='less'){if(!X.hidden.includes(i))X.hidden.push(i);back();setTimeout(()=>toast('Hidden from your feed · undo in Reduced recommendations'),60)}},
+ restore:i=>{X.hidden=X.hidden.filter(x=>x!==+i);rr();toast('Restored to the feed')},
+ wh:t=>{X.wh=t;rr()},
+ hug:()=>toast('Sent anonymously'),
+ titlenext:()=>{X.titleIdx=(X.titleIdx+2)%TITLES.length;rr()},
+ titlepick:t=>{X.lifeTitle=t;go('editor-life');setTimeout(()=>toast('Title set · opened in the editor'),60)},
+ trend:i=>{X.trend=+i;go('trend-'+i)},
+ tsel:v=>{const [ti,i]=v.split(':').map(Number);X.tsel[ti]=i;rr()},
+ hfav:k=>{X.favs[k]=!X.favs[k];rr()},
+ devpri:d=>{X.devPri=d;rr()},
+ fp:v=>{X.fp=v;rr()},
+ spot:i=>{X.spot=+i;go('spot-'+i)},
+ prolink:v=>{X.proLink=v;rr()},
+ prosave:()=>{const t=document.getElementById('pt'),b=document.getElementById('pb');if(t)X.proTitle=t.value;if(b){X.proBody=b.value.replace('\n\n'+TONES[S.tone],'');}rr();toast('Pro note saved')},
+ insertdraft:()=>{X.inserted=true;S.stack=S.stack.filter(s=>s!=='draft');if(!S.stack.includes('editor-pro'))S.stack.push('editor-pro');dir='pop';save();render(true);setTimeout(()=>toast('Draft inserted · marked AI'),60)},
+ shareto:k=>{X.share[k]=!X.share[k];rr()},
+ publish:()=>{const names={ig:'Instagram',th:'Threads',long:'Long-image card',gpx:'GPX'};const to=Object.keys(X.share).filter(k=>X.share[k]).map(k=>names[k]).join(', ');X.past.unshift({to,t:'Today '+new Date().toTimeString().slice(0,5),k:X.cover});rr();burst();toast('Preview generated for '+to+' · nothing posted')},
+ signupmode:v=>{X.signup=v==='1';rr()},
+ signinas:a=>{S.signedIn=true;S.stack=[root()];dir='fade';save();render(true);toast('Signed in as '+(a===X.accounts[0]?X.nick:a))},
+ tone:t=>{S.tone=t;rr()},
+ len:v=>{X.len=v;rr()},
+ lang:l=>{X.lang=l;rr()},
+ region:r=>{X.region=r;rr()},
+ exp:k=>{X.exp=k;rr()},
+ download:()=>{const es=S.entries;let txt,type,name;if(X.exp==='md'){txt='# Lumina Atlas · journal export\n\n'+es.map(e=>`## ${e.title}\n${e.dw||''} ${e.d} 2026, ${e.t} · ${e.loc}\n\n${e.body||'(no text)'}\n`).join('\n');type='text/markdown';name='lumina-journals.md'}else{txt=JSON.stringify(es.map(({id,d,t,title,loc,body,cats,tags})=>({id,date:d+' 2026',time:t,title,place:loc,body,categories:cats,tags})),null,2);type='application/json';name='lumina-journals.json'}
+  const local=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Exported '+es.length+' entries · '+name)}catch(err){toast('Downloads are blocked in this preview')}};
+  if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(!d){local();return}return d.save({filename:name,data:txt}).then(()=>toast('Exported '+es.length+' entries · '+name),()=>toast('Download cancelled'))}).catch(local)}else local()},
+ plan:k=>{X.plan=k;rr()},
+ faq:i=>{X.faq=X.faq===+i?-1:+i;const f=[...ph.querySelectorAll('.fq')];f.forEach((n,k)=>{n.classList.toggle('open',k===X.faq);n.querySelector('button').setAttribute('aria-expanded',k===X.faq)});save()},
+ fbs:s=>{X.fb.s=s;rr()},
+ copyinv:()=>{const t=document.getElementById('invtx').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Invite copied'),()=>toast('Copy blocked here · select the text instead'))},
+});
+function burst(){const b=ph.querySelector('.btn.acc,.btn.line');const r=document.createElement('div');r.className='burst';for(let i=0;i<12;i++){const s=document.createElement('i');s.style.setProperty('--a',(i*30)+'deg');r.appendChild(s)}ph.appendChild(r);setTimeout(()=>r.remove(),900)}
+ph.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const k=f.dataset.f,val=id=>(document.getElementById(id)||{}).value||'';
+ if(k==='ksubmit'){const q=val('kq').trim();if(q){X.khist=[q.toLowerCase(),...X.khist.filter(h=>h!==q.toLowerCase())].slice(0,10);X.kq=q;rr()}}
+ if(k==='todoadd'){const t=val('tdi').trim();if(!t){toast('Type a task first');return}X.todos.unshift({t,d:false});rr();document.getElementById('tdi').focus()}
+ if(k==='tagadd'){const t=val('tgi').trim().replace(/^#/,'');const L=X.tags[X.tagFor];if(!t){toast('Tag can’t be blank');return}if(L.includes(t)){toast('Already on this note');return}L.push(t);rr();document.getElementById('tgi').focus()}
+ if(k==='whadd'){const t=val('whi').trim();if(!t){toast('Write something first');return}X.whispers.unshift([X.wh==='All'?'Slow Mornings':X.wh,t.split(/[.!?\n]/)[0].slice(0,32),t]);rr();toast('Posted anonymously')}
+ if(k==='chatsend'){const t=val('cin').trim();X.chatTone=val('ctone')||X.chatTone;if(!t)return;X.chat.push(['me',t]);rr();const sc=ph.querySelector('.scr:not(.leave)');sc&&(sc.scrollTop=sc.scrollHeight);
+  setTimeout(()=>{if(cur()!=='assistant-chat')return;const R={Warm:'That sounds like a good evening to keep. Start with how the light changed, then say why you chose the longer way.',Concise:'Lead with the river. Two sentences on the light, one on why.',Documentary:'18:10 rain stopped. Took the river path. Streetlights on at 18:26. Start there.'};X.chat.push(['ai',R[X.chatTone]]);rr();const s2=ph.querySelector('.scr:not(.leave)');s2&&(s2.scrollTop=s2.scrollHeight)},1100)}
+ if(k==='signup'){const n=val('nick').trim();if(!n){toast('Nickname can’t be blank');return}if(X.accounts.map(a=>a.toLowerCase()).includes(n.toLowerCase())||n.toLowerCase()===X.nick.toLowerCase()){toast('That nickname is taken on this device');return}X.accounts.push(n);X.signup=false;A.signinas(n)}
+ if(k==='profile'){const n=val('pn').trim();if(!n){toast('Nickname can’t be blank');return}X.nick=n;X.bio=val('pbio');save();back();setTimeout(()=>toast('Profile saved'),60)}
+ if(k==='fbsave'){X.fb.t=val('fbt');rr();toast('Saved as a local draft')}
+});
+ph.addEventListener('input',e=>{const id=e.target.id;
+ if(id==='kq'){X.kq=e.target.value;save();const q=X.kq.trim();fxPatch(document.getElementById('kres'),q?kres(S.entries.filter(x=>match(x,q)),q):kempty())}
+ if(id==='fq'){X.fq=e.target.value;save();fxPatch(document.getElementById('fres'),fres())}
+ if(id==='locq'){X.locq=e.target.value;save();fxPatch(document.getElementById('locres'),locres())}
+ if(id==='fpq'){X.fpq=e.target.value;save();const p=e.target.selectionStart;render();const n=document.getElementById('fpq');if(n){n.focus();n.setSelectionRange(p,p)}}
+});
+ph.addEventListener('change',e=>{if(e.target.id==='afile'&&e.target.files[0]){const f=e.target.files[0];X.media.unshift({kind:'audio',name:f.name,size:Math.round(f.size/1024)+' KB',url:URL.createObjectURL(f)});if(cur()!=='media')go('media');else rr();toast('Audio added for this session')}});
+ph.addEventListener('scroll',e=>{const g=e.target;if(g.id!=='gal')return;const w=g.firstElementChild?g.firstElementChild.offsetWidth+12:1;const i=Math.round(g.scrollLeft/w);g.parentElement.querySelectorAll('.gdots i').forEach((d,k)=>d.classList.toggle('on',k===i));[...g.children].forEach((c,k)=>c.classList.toggle('cur',k===i))},true);
+A.mimport=()=>document.getElementById('mfile').click();
+ph.addEventListener('change',e=>{if(e.target.id==='mfile'&&e.target.files[0]){const f=e.target.files[0];X.media.unshift({kind:'photo',name:f.name,size:Math.round(f.size/1024)+' KB',url:URL.createObjectURL(f)});rr();toast('Photo added for this session · no entry created')}});

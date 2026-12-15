@@ -42,54 +42,22 @@ TR.forEach((T,ti)=>{V['trend-'+ti]=()=>{const sel=X.tsel[ti];const v=T.v;const m
  ${e?erow(e):''}
  ${ti===1?'<p class="lbl" style="margin-top:10px">ILLUSTRATIVE · NOT A MEDICAL READING</p>':''}`}});
 
-/* ---------- P45 Fitness ---------- */
+/* ---------- activity ring (P45, P47 are in routes.js) ---------- */
 const ring=(r,p,c,i)=>{const L=2*Math.PI*r;return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="11"/><circle class="arc" style="--L:${L.toFixed(1)};--i:${i}" cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(L*p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 60 60)"/>`};
-V['fitness']=()=>`${TH('Fitness','Sun, Nov 15',`<span class="probadge">PRO</span>`)}
- <div class="card rings"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">${ring(50,.87,'#E55524',0)}${ring(37,1,'#28795C',1)}${ring(24,.75,'#2776C6',2)}</svg>
-  <div class="sp">${[['Move','520','/600 kcal','#E55524'],['Exercise','42','/30 min','#28795C'],['Stand','9','/12 h','#2776C6']].map(([t,a,b,c])=>`<div class="rl"><i style="background:${c}"></i><span class="sm sp">${t}</span><b class="num"><span class="cnt">${a}</span></b><span class="xs sub num">${b}</span></div>`).join('')}</div></div>
- <div class="sec"><h2>Workouts</h2><button class="lnk" data-a="go:sessions">All workouts ${ic('right','style="width:14px;height:14px"')}</button></div>
- <button class="card" style="width:100%;text-align:left;padding:0;overflow:hidden" data-a="go:run">${pf('trail','height:130px','','l')}<div style="padding:14px 16px"><div class="row"><b class="sp">Outdoor run · Willow River Trail</b><span class="lbl">17:05</span></div>
-  <div class="row num" style="margin-top:10px;gap:16px">${[['6.42','KM'],['38:08','TIME'],["5'56\"",'/KM'],['146','BPM'],['38 m','ELEV']].map(([a,b])=>`<div><div style="font-size:17px">${a}</div><div class="lbl">${b}</div></div>`).join('')}</div>
-  <div class="zones">${[['#8d8d86',6],['#2776C6',18],['#28795C',44],['#E55524',27],['#C33662',5]].map(([c,w])=>`<i style="flex:${w};background:${c}"></i>`).join('')}</div></div></button>
- <div class="sec"><h2>Trends</h2></div>
- <div class="list">${li('run','Cardio fitness','46.2 VO2 max · above average for age','','trend:3')}${li('clock','Running pace',`5'52" /km Sunday · improving`,'','trend:4')}</div>
- <div class="list" style="margin-top:12px">${li('watch','Data sources &amp; fitness devices','Apple Watch · Garmin · iPhone','','go:devices')}</div>
- <div class="card" style="margin-top:12px"><div class="row"><span class="lbl sp">TRAINING LOAD · LAST 7 DAYS</span><span class="num sm">Optimal</span></div><div class="wov">${[30,55,20,0,70,45,88].map((h,i)=>`<div><i style="height:${Math.max(h,3)}%;--i:${i};${i===6?'background:var(--acc);opacity:1':''}"></i><span class="lbl">${DAYN[i][0]}</span></div>`).join('')}</div></div>`;
-
 /* ---------- P46 Run Detail ---------- */
 V['run']=()=>{
  return `${H('Run detail','Outdoor run · Nov 15')}
- <div class="card" style="margin-top:14px;padding:0;overflow:hidden">${runMap()}
-  <div style="padding:14px 16px"><div class="big" style="font-size:38px"><span class="cnt">6.42</span><small class="sm sub" style="font-family:Geist;letter-spacing:0"> km</small></div><div class="lbl" style="margin-top:4px">17:05 – 17:43 · WILLOW RIVER TRAIL</div></div></div>
+ ${wkMap(0,310)}
+ <div class="row" style="margin-top:16px;align-items:flex-end"><div class="sp"><div class="big" style="font-size:38px"><span class="cnt">6.42</span><small class="sm sub" style="font-family:Geist;letter-spacing:0"> km</small></div><div class="lbl" style="margin-top:4px">17:05 – 17:43 · WILLOW RIVER TRAIL</div></div>${srcMark(TRN[0])}</div>
  <div class="kv" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['MOVING','38:08'],['AVG PACE',"5'56\""],['AVG HR','146'],['ELEV GAIN','38 m'],['CADENCE','168'],['KCAL','412']].map(([a,b])=>`<div><span class="lbl">${a}</span><b>${b}</b></div>`).join('')}</div>
  <div class="card" style="margin-top:12px"><div class="row"><span class="lbl sp">EFFORT &amp; LINKED NOTE</span>${pv('us','You')}</div><div class="row" style="margin-top:8px"><b class="sp">Felt easy · 8/10</b><button class="lnk" data-a="go:pro-journal">View note</button></div><div class="effort">${Array.from({length:10},(_,i)=>`<i class="${i<8?'on':''}" style="--i:${i}"></i>`).join('')}</div></div>
  <div class="sec"><h2>Splits</h2><span class="lbl">PER KM · AVG 5'56"</span></div>
- <div class="splits">${[["6'08\"",.82],["5'59\"",.88],["5'54\"",.92],["5'51\"",.95],["5'46\"",1]].map(([p,w],i)=>`<div class="spl"><span class="num lbl">${i+1}</span><div class="sbar"><i style="width:${w*100}%;--i:${i}"></i></div><span class="num sm">${p}</span></div>`).join('')}</div>
+ <div class="list">${[["6'08\"",.82,138,166,4],["5'59\"",.88,143,167,6],["5'54\"",.92,146,168,19],["5'51\"",.95,149,169,3],["5'46\"",1,155,171,6]].map(([p,w,h,c,u],i)=>fold('sp'+i,`<div class="spl sp"><span class="num lbl">${i+1}</span><div class="sbar"><i style="width:${w*100}%;--i:${i}"></i></div><span class="num sm">${p}</span></div>`,`<div class="fin row num" style="gap:24px">${[[h,'AVG HR'],[c,'CADENCE'],['+'+u+' m','CLIMB']].map(([a,b])=>`<div><div style="font-size:17px">${a}</div><div class="lbl">${b}</div></div>`).join('')}</div>`)).join('')}</div>
  <p class="lbl" style="margin-top:6px">SAMPLE SUBSET · DOES NOT SUM TO 6.42 KM</p>
  <div class="card" style="margin-top:12px"><div class="lbl">HEART RATE RECOVERY · 2 MIN POST-RUN</div><div class="big" style="font-size:30px;margin-top:6px">−<span class="cnt">38</span><small class="sm sub" style="font-family:Geist;letter-spacing:0"> bpm</small></div><div class="sub xs">From 164 to 126 · good recovery</div></div>`};
 
-/* ---------- P47 Data Sources ---------- */
-V['devices']=()=>`${H('Data sources')}
- <div class="glabel">Recording devices</div>
- <div class="list">${[['watch','Apple Watch Series 11','Heart rate, steps &amp; sleep','2 min ago'],['run','Garmin Forerunner 265','Runs, pace &amp; cadence','Today 17:50'],['phone','iPhone 18 Pro','Steps, location &amp; camera','Live']].map(([i,t,d,s])=>`<div class="li"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div><span class="lbl"><i class="dotlive"></i>${s.toUpperCase()}</span></div>`).join('')}</div>
- <div class="glabel">Priority source for overlapping workouts</div>
- <div class="list">${['Apple Watch','Garmin','iPhone'].map(d=>`<button class="li" data-a="devpri:${d}">${radio(X.devPri===d)}<div class="sp t">${d}</div>${X.devPri===d?'<span class="lbl">PRIORITY</span>':''}</button>`).join('')}</div>
- <p class="lbl" style="margin-top:12px">DEVICE CONNECTIONS AND SYNC TIMES ARE SAMPLE DATA</p>`;
-
-/* ---------- P48 Workout Log ---------- */
+/* ---------- workouts (P48–P52 and P110 are in routes.js) ---------- */
 const TRN=[{t:'Outdoor run',p:'Willow River Trail',km:'6.42 km',dur:'38:08',hr:146,img:'trail',d:'Nov 15',ic:'run',notes:['e2','e3']},{t:'Morning walk',p:'North Park',km:'2.10 km',dur:'27:36',hr:98,img:'ginkgo',d:'Nov 7',ic:'walk',notes:['e6']},{t:'Night run',p:'Riverside Trail',km:'4.00 km',dur:'24:20',hr:138,img:'night',d:'Nov 4',ic:'run',notes:['e2']},{t:'Cycling',p:'Old Town Loop',km:'12.6 km',dur:'45:16',hr:124,img:'bike',d:'Nov 1',ic:'bike',notes:['e8']}];
-V['sessions']=()=>`${H('Workout log','November · 4 workouts')}
- <div class="list" style="margin-top:16px">${TRN.map((w,i)=>li(w.ic,`${w.t} · <span class="num">${w.km}</span>`,`${w.d} · ${w.p}`,'',i===0?'go:run':'go:training-'+i)).join('')}</div>
- <div class="glabel">Trends</div>
- <div class="list">${li('run','Cardio fitness (last 7 days)','','','trend:3')}${li('clock','Running pace (last 7 days)','','','trend:4')}</div>`;
-
-/* ---------- P49–P52 Briefs ---------- */
-TRN.forEach((w,i)=>{V['training-'+i]=()=>`${H(w.t[0].toUpperCase()+w.t.slice(1))}
- <div style="margin-top:14px">${cover(w.img,w.d.toUpperCase()+' · '+w.t.toUpperCase(),w.p,w.km,200)}</div>
- <div class="list" style="margin-top:14px">${li('clock','Duration','',`<span class="num">${w.dur}</span>`)}${li('pulse','Avg heart rate','',`<span class="num">${w.hr} bpm</span>`)}${li('watch','Device',i===0||i===2?'Garmin Forerunner 265':'Apple Watch Series 11','','go:devices')}</div>
- <div class="sec"><h2>Notes along the route</h2></div>
- <div class="list">${w.notes.map(id=>erow(byId(id))).join('')}</div>`});
-
 /* ---------- P53 Footprints ---------- */
 const SPOTS=[
  {n:'Southgate Lane · Corner Café',a:'Southgate Lane',cap:'Nov 7 · Stayed 42 min',img:'coffee',rel:['e2','e3'],v:14,p:'cafe'},
@@ -105,7 +73,8 @@ const SPOTS=[
 V['footprints']=()=>{const q=X.fpq.toLowerCase();const sp=SPOTS.map((s,i)=>({...s,i})).filter(s=>!q||(s.n+' '+s.cap).toLowerCase().includes(q));
  return `${TH('Footprints','',seg2([['map','Map'],['album','Album']],X.fp,'fp','width:150px'))}
  <label class="sbox" style="margin-top:14px">${ic('search')}<input id="fpq" type="search" value="${esc(X.fpq)}" placeholder="Search places" aria-label="Search places"><button class="icb" type="button" data-a="go:world" aria-label="World atlas">${ic('globe')}</button><button class="icb" type="button" data-a="go:locations" aria-label="Voice search">${ic('mic')}</button></label>
- ${X.fp==='map'?`${mapBox('footprints',350,'Map of visited places',sp.map((s,k)=>{const [x,y]=placeXY(s.p);return `<button class="clu" data-x="${x}" data-y="${y}" data-v="${s.v}" data-l="${esc(s.n)}" style="--i:${k};--s:${(0.8+s.v/30).toFixed(2)}" data-a="mspot:${s.i}" aria-label="${esc(s.n)}"><span class="num">${s.v}</span></button>`}).join(''))}`
+ ${X.fp==='map'?`${mapBox('footprints',350,'Map of visited places',spotPins(sp))}
+ <p class="sub xs" style="margin:8px 0 0">Bigger means more visits. Photos that overlap gather; tap to open them out.</p>`
  :`<div class="alb">${sp.map((s,k)=>`<button style="--i:${k}" data-a="spot:${s.i}">${pf(s.img,'height:120px;border-radius:14px')}<b>${esc(s.a)}</b><span class="lbl">${s.v} VISITS</span></button>`).join('')}</div>`}
  <div class="sec"><h2>Frequent places</h2><button class="lnk" data-a="go:locations">Location index ${ic('right','style="width:14px;height:14px"')}</button></div>
  <div class="list">${sp.slice(0,5).map(s=>`<button class="li" data-a="spot:${s.i}">${pf(s.img,'width:48px;height:48px;border-radius:11px;flex:none')}<div class="sp"><div class="t">${esc(s.n)}</div><div class="d">${esc(s.cap)}</div></div><span class="v num">${s.v}</span><span class="chev">${ic('right')}</span></button>`).join('')||'<div class="li sub sm">No places match.</div>'}</div>
@@ -128,19 +97,19 @@ SPOTS.forEach((s,i)=>{V['spot-'+i]=()=>`${H(esc(s.n))}
 
 /* ---------- P65 Pro Journal ---------- */
 const MEMOS=[{h:'Sat, Nov 14 · Southgate Lane · HR 72 bpm',img:'street',b:'Ran 6 km along Willow River; crisp air after the rain. Afterwards I sat by the café window sorting film photos until the light went orange.'},{h:'Fri, Nov 6 · North Park · 4.0 km · HR 118',img:'ginkgo',b:'Early morning at North Park was quiet, a thin layer of ginkgo leaves on the path. Two birds kept calling across the pond like they were checking in.'},{h:'Sun, Nov 2 · Library No. 3',img:'desk',b:'Saturday night desk. Sorting this week’s photos under the lamp; the stack of books moved to the floor so the prints could dry.'}];
-V['pro-journal']=()=>`${TH('Journal','',`<button class="icb" data-a="go:find" aria-label="Search">${ic('search')}</button><button class="icb" data-a="go:camera-pro" aria-label="New entry">${ic('plus')}</button>`)}
+V['pro-journal']=()=>`${TH('Journal','',`<button class="icb" data-a="go:find" aria-label="Search">${ic('search')}</button><button class="icb" data-a="go:editor-pro" aria-label="Write a note">${ic('pen')}</button><button class="icb camb1" data-a="go:camera-pro" aria-label="Open Pro camera">${ic('cam')}</button>`)}
  <div class="stats3" style="margin-top:14px">${[['1,284','entries since 2023'],['48,200','words written'],[new Set(S.entries.map(e=>e.d)).size,'days in November']].map(([a,b])=>`<div><b class="cnt">${a}</b><span class="lbl">${b.toUpperCase()}</span></div>`).join('')}</div>
  <div class="sec"><h2>Journal review</h2><span class="lbl">LOCAL</span></div>
  <div class="list">${S.entries.slice(0,4).map(e=>erow(e)).join('')}</div>
  <div class="sec"><h2>Note ideas</h2><button class="lnk" data-a="go:ideas">All ideas ${ic('right','style="width:14px;height:14px"')}</button></div>
- <button class="card" style="width:100%;text-align:left" data-a="go:editor-pro"><div class="mini3">${['coffee','street','rain'].map(k=>pf(k)).join('')}</div><div class="row" style="margin-top:10px"><b class="sp">Southgate Lane · evening stroll &amp; coffee</b>${pv('ai','Idea')}</div><div class="lbl" style="margin-top:2px">NOV 7 · 3 PHOTOS · 1 AUDIO</div></button>
+ <button class="card" style="width:100%;text-align:left" data-a="go:editor-pro"><div class="mini3">${['coffee','street','rain'].map(k=>pf(k)).join('')}</div><div class="row" style="margin-top:10px"><b class="sp">Southgate Lane · evening stroll &amp; coffee</b></div><div class="lbl" style="margin-top:2px">NOV 7 · 3 PHOTOS · 1 AUDIO</div></button>
  <button class="card selc" style="margin-top:12px" data-a="go:run"><span class="ico2">${ic('run')}</span><div class="sp"><b>Outdoor run · 6.42 km</b><div class="sub xs">Today 17:05 · write it up?</div></div><span class="chev">${ic('right')}</span></button>
  <div class="sec"><h2>Recent entries</h2></div>
  <div class="list">${MEMOS.map((m,i)=>`<button class="li" data-a="go:memo-${i}">${pf(m.img,'width:48px;height:48px;border-radius:11px;flex:none')}<div class="sp"><div class="d lbl">${m.h.toUpperCase()}</div><div class="t clamp2" style="font-size:14px">${m.b}</div></div><span class="chev">${ic('right')}</span></button>`).join('')}</div>`;
 
 /* ---------- P66 Note Ideas ---------- */
 V['ideas']=()=>`${H('Note ideas','Curated from this week’s photos')}
- <div class="ideas">${[['Stroll &amp; coffee','Southgate Lane · photos &amp; audio','coffee','go:editor-pro'],['Six kilometres by the river','Willow River · run + 2 photos','trail','go:run'],['Street scenes this week','Old Town · 9 photos','oldtown','go:week']].map(([t,d,k,a],i)=>`<button class="idea" style="--i:${i}" data-a="${a}">${pf(k,'height:150px;border-radius:16px')}<div class="row" style="margin-top:8px"><span class="ser sp" style="font-size:21px">${t}</span>${pv('ai','Prompt')}</div><div class="lbl">${d.toUpperCase()}</div></button>`).join('')}</div>
+ <div class="ideas">${[['Stroll &amp; coffee','Southgate Lane · photos &amp; audio','coffee','go:editor-pro'],['Six kilometres by the river','Willow River · run + 2 photos','trail','go:run'],['Street scenes this week','Old Town · 9 photos','oldtown','go:week']].map(([t,d,k,a],i)=>`<button class="idea" style="--i:${i}" data-a="${a}">${pf(k,'height:150px;border-radius:16px')}<div class="row" style="margin-top:8px"><span class="ser sp" style="font-size:21px">${t}</span></div><div class="lbl">${d.toUpperCase()}</div></button>`).join('')}</div>
  <div class="sec"><h2>Moments to revisit</h2></div>
  <div class="list">${['e0','e7','e12'].map(id=>erow(byId(id))).join('')}</div>`;
 
@@ -151,17 +120,17 @@ V['editor-pro']=()=>`${backbar(`<button class="lnk" data-a="go:share-pro">${ic('
  <div class="metaln">${ic('pin','style="width:14px;height:14px"')}Willow River Trail · stayed 38 min${pv('dv','GPS')}</div>
  <div class="metaln">${ic('mic','style="width:14px;height:14px"')}Audio cue · 0:12 at the bridge${pv('dv','Device')}</div>
  <textarea class="ed" id="pb" aria-label="Body" style="min-height:150px">${esc(X.proBody)}${X.inserted?'\n\n'+TONES[S.tone]:''}</textarea>
- ${X.inserted?`<div class="lbl" style="margin-top:6px">${pv('ai','Inserted draft')} STAYS MARKED UNTIL YOU EDIT IT</div>`:''}
- <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:6px">${X.tags.pro.map(t=>`<span class="pv nt">#${esc(t)}</span>`).join('')}<button class="lnk" data-a="tagsfor:pro">${ic('tag','style="width:14px;height:14px"')} Tags</button><span class="sp"></span><button class="lnk" data-a="go:writing-model">${ic('sparkles','style="width:14px;height:14px"')} Models</button></div>
- <div class="sec"><h2>Suggested link</h2>${X.proLink==='pending'?pv('ai','Pending'):X.proLink==='on'?pv('us','Linked'):pv('nt','Later')}</div>
+ ${X.inserted?`<div class="lbl" style="margin-top:6px">THE DRAFT WAS ADDED AT THE END. CHANGE ANYTHING</div>`:''}
+ <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:6px">${X.tags.pro.map(t=>`<span class="pv nt">#${esc(t)}</span>`).join('')}<button class="lnk" data-a="tagsfor:pro">${ic('tag','style="width:14px;height:14px"')} Tags</button><span class="sp"></span><button class="lnk" data-a="go:writing-model">${ic('chip','style="width:14px;height:14px"')} Models</button></div>
+ <div class="sec"><h2>Suggested link</h2>${X.proLink==='pending'?'':X.proLink==='on'?pv('us','Linked'):pv('nt','Later')}</div>
  <div class="lnkcard ${X.proLink==='on'?'ok':''}">${X.proLink==='pending'?`<div class="row"><span class="ico2">${ic('run')}</span><div class="sp"><b>Today 17:05 · outdoor run</b><div class="sub xs">Overlaps this note by 38 min · 6.42 km</div></div><button class="lnk" data-a="go:run">Track</button></div><div class="acts" style="margin-top:12px"><button class="btn sm" data-a="prolink:on">Confirm link</button><button class="btn sm line" data-a="prolink:later">Later</button></div>`:`<div class="row sm">${ic(X.proLink==='on'?'link':'clock','style="width:16px;height:16px"')}<span class="sp">${X.proLink==='on'?'Run linked by you':'Deferred. Ask again tomorrow.'}</span><button class="lnk" data-a="prolink:pending">Undo</button></div>`}</div>
  <button class="btn" style="margin-top:16px" data-a="prosave">Save note</button>
  <div class="sec"><h2>Data provenance</h2><span class="lbl">3 SOURCES</span></div>
- <div class="ledger"><div class="lg"><span class="k">Photos</span><span class="v sm">3 · ProRAW · EXIF intact</span>${pv('dv','Device')}</div><div class="lg"><span class="k">Workout</span><span class="v sm">Garmin · 6.42 km</span>${pv('dv','Watch')}</div><div class="lg"><span class="k">Text</span><span class="v sm">${X.inserted?'Yours + inserted draft':'Written by you'}</span>${X.inserted?pv('ai','Mixed'):pv('us','You')}</div></div>`;
+ <div class="ledger"><div class="lg"><span class="k">Photos</span><span class="v sm">3 · ProRAW · EXIF intact</span>${pv('dv','Device')}</div><div class="lg"><span class="k">Workout</span><span class="v sm">Garmin · 6.42 km</span>${pv('dv','Watch')}</div><div class="lg"><span class="k">Text</span><span class="v sm">${X.inserted?'Yours + inserted draft':'Written by you'}</span>${X.inserted?'<span></span>':pv('us','You')}</div></div>`;
 
 /* ---------- P70 Writing Draft ---------- */
 V['draft']=()=>`${H('Writing draft',`${S.tone} · ${X.len.toLowerCase()} · drafted on device`)}
- <div class="card" style="margin-top:16px"><div class="row"><span class="lbl sp">EVENING JOG</span>${pv('ai','Draft')}</div><div class="ser" style="font-size:24px;margin:8px 0">Evening jog</div><p class="preview" style="margin:0">${TONES[S.tone]}</p></div>
+ <div class="card" style="margin-top:16px"><div class="row"><span class="lbl sp">EVENING JOG</span></div><div class="ser" style="font-size:24px;margin:8px 0">Evening jog</div><p class="preview" style="margin:0">${TONES[S.tone]}</p></div>
  <button class="btn acc" style="margin-top:16px" data-a="insertdraft">${ic('pen')}Insert into Pro note</button>`;
 
 /* ---------- P71–P73 Memos ---------- */
@@ -185,5 +154,5 @@ V['share-pro']=()=>{const sh=X.share;const n=Object.values(sh).filter(Boolean).l
 
 /* ---------- P75 Share Preview History ---------- */
 V['past']=()=>`${H('Share preview history','Shows locally generated previews only; nothing is posted.')}
- ${X.past.length?`<div class="list" style="margin-top:16px">${X.past.map(p=>`<div class="li">${pf(p.k,'width:48px;height:48px;border-radius:11px;flex:none')}<div class="sp"><div class="t">The Long Way Home</div><div class="d">${p.to} · ${p.t}</div></div>${pv('nt','Preview')}</div>`).join('')}</div>`
+ ${X.past.length?`<div class="list" style="margin-top:16px">${X.past.map(p=>`<div class="li">${pf(p.k,'width:48px;height:48px;border-radius:11px;flex:none')}<div class="sp"><div class="t">${esc(p.title||'The Long Way Home')}</div><div class="d">${p.to} · ${p.t}</div></div>${pv('nt','Preview')}</div>`).join('')}</div>`
  :`<div class="emptyst"><div class="eh">${ic('share')}</div><b>No share previews yet</b><p class="sub sm">Go back and select platforms to generate one.</p><button class="btn sm" data-a="back">Choose platforms</button></div>`}`;

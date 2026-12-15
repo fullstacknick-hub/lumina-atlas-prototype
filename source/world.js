@@ -84,10 +84,10 @@ const wCard=()=>{const k=X.wsel;if(!k)return `<p class="sm wtip">${ic('globe')}<
  return `<div class="row"><span class="wcode num" data-nt>${k}</span><div class="sp"><div class="ser wnm" data-nt>${esc(cName(k))}</div>${s&&s!=='AQ'?`<div class="lbl" data-nt>${esc(rName(s))} · ${esc(rName(c))}</div>`:''}</div><button class="icb" data-a="wsel:" aria-label="Clear">${ic('x')}</button></div>
  <p class="sub sm" style="margin:10px 0 12px" data-nt>${home?`${esc(T('Your country'))} · ${esc(T('Journals'))}: ${S.entries.length}`:esc(T('No journals here yet'))}</p>
  ${home?`<button class="btn sm wact" data-a="watlas">${ic('map')}<span>Open memory atlas</span></button>`:`<button class="btn sm acc wact" data-a="whome:${k}">${ic('pin')}<span>Set as my country</span></button>`}`};
-const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const foldS=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const wRow=k=>`<button class="wli ${X.wsel===k?'on':''}" data-a="wsel:${k}" ${X.wsel===k?'aria-current="true"':''}><span class="sp">${esc(cName(k))}</span>${k===X.region?ic('pin'):''}</button>`;
-function wItems(){const q=fold(wQ.trim());
- if(q){const hit=(n,e)=>[n,e].some(x=>fold(x).includes(q)),rs=Object.keys(RNAME).filter(r=>hit(rName(r),RNAME[r])),cs=wSort(Object.keys(WIN)).filter(k=>hit(cName(k),cName(k,'en'))||k.toLowerCase()===q).sort((a,b)=>fold(cName(b)).startsWith(q)-fold(cName(a)).startsWith(q));
+function wItems(){const q=foldS(wQ.trim());
+ if(q){const hit=(n,e)=>[n,e].some(x=>foldS(x).includes(q)),rs=Object.keys(RNAME).filter(r=>hit(rName(r),RNAME[r])),cs=wSort(Object.keys(WIN)).filter(k=>hit(cName(k),cName(k,'en'))||k.toLowerCase()===q).sort((a,b)=>foldS(cName(b)).startsWith(q)-foldS(cName(a)).startsWith(q));
   return rs.map(r=>`<button class="wli wrg ${X.wsel===r?'on':''}" data-a="wsel:${r}"><span class="sp">${esc(rName(r))}</span><span class="num xs faint">${wList(r).length}</span></button>`).join('')+cs.map(wRow).join('')||`<p class="sub sm" style="padding:14px">${esc(T('Nothing found'))}</p>`}
  return Object.keys(WCON).map(c=>{if(c==='AQ')return wRow('AQ');const o=wExp.has(c);return `<div class="wcon ${o?'open':''}"><button class="wli wct ${X.wsel===c?'on':''}" data-a="wcon:${c}" aria-expanded="${o}"><span class="sp ser">${esc(rName(c))}</span><span class="num xs faint">${wList(c).length}</span><span class="wcv">${ic('right')}</span></button>${o?WCON[c].map(s=>`<button class="wli wrg ${X.wsel===s?'on':''}" data-a="wsel:${s}"><span class="sp">${esc(rName(s))}</span><span class="num xs faint">${WSUB[s].length}</span></button>${wSort(WSUB[s]).map(wRow).join('')}`).join(''):''}</div>`}).join('')}
 // the list and card change in place, so the map and the list keep their position

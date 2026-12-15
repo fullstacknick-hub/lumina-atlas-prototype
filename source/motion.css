@@ -13,6 +13,7 @@
 .scr.in-zoom .hero .tb,.scr.in-zoom .hero .bt>*{animation:rise .6s var(--out) both .42s}
 .scr.in-zoom .hero .bt>*:nth-child(2){animation-delay:.48s}.scr.in-zoom .hero .bt>*:nth-child(3){animation-delay:.54s}
 .scr.in-zoom>*:not(.hero){animation:rise .65s var(--out) both;animation-delay:calc(var(--i,0)*45ms + 200ms)}
+.mx-grab,.mx-grab *{cursor:grabbing!important}
 /* bar and quick-menu button join and leave with the screen */
 .nav.mx-in{animation:navin .62s var(--out) both .06s}
 .nav.fx-ghost{animation:navout .3s ease-in both}
@@ -101,3 +102,23 @@
 @media (hover:hover){.cr figure:hover img{scale:1.025}}
 /* appearance changes open from where you tapped (see themeSwap) */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ---------- 2.8: springs solved in motion.js (--spring, --soft, --pop, --out) ---------- */
+.scr.in-push{animation:pushIn .56s var(--out) both}.scr.out-push{animation:pushOut .56s var(--out) both}
+.scr.out-pop{animation:popOut .52s var(--out) both}
+/* a room opens out of the thing you touched, and closes back into it */
+.scr.in-bloom{animation:bloom .66s var(--out) backwards;z-index:3}.scr.out-bloom{animation:recede .66s var(--out) both}
+.scr.out-unbloom{animation:unbloom .5s var(--out) both;z-index:3}.scr.in-unbloom{animation:approach .5s var(--out) both}
+@keyframes bloom{from{clip-path:inset(var(--bt) var(--brt) var(--bb) var(--bl) round var(--brd))}to{clip-path:inset(0 0 0 0 round 0px)}}
+@keyframes unbloom{from{clip-path:inset(0 0 0 0 round 0px)}60%{opacity:1}to{clip-path:inset(var(--bt) var(--brt) var(--bb) var(--bl) round var(--brd));opacity:0}}
+@keyframes approach{from{transform:scale(.955)}}
+/* between tabs the page comes from the side you moved towards */
+.scr.mx-dirx.in-fade>*{animation-name:tabin}
+@keyframes tabin{from{opacity:0;transform:translateX(calc(var(--dx)*34px))}}
+/* the title moves into the bar */
+.mx-ttl{position:absolute;left:84px;right:84px;top:0;height:52px;display:grid;place-items:center;font:600 15.5px/1.2 Geist,sans-serif;white-space:nowrap;overflow:hidden;opacity:0;translate:0 9px;transition:opacity .25s,translate .5s var(--spring);pointer-events:none}
+.mx-ttl.mx-on{opacity:1;translate:0 0}
+/* surfaces lean towards the finger */
+.mx-tilt{transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.975)!important;transition:transform .16s ease-out!important}
+.sanc,.qroom,.agmc,.stgrid>button,.insp>button,.qwarm button{transition:transform .6s var(--spring)}
+.mx-fleck,.mx-ring{position:absolute;border-radius:50%;pointer-events:none}.mx-ring{width:44px;height:44px;margin:-22px;box-shadow:inset 0 0 0 2px var(--acc)}

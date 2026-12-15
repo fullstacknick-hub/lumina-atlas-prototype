@@ -88,12 +88,11 @@ aside h2{font:600 14px/1.3 Geist,sans-serif;margin:30px 0 12px}
 /* ---------- phone tokens (Radix sand + spec accents) ---------- */
 .ph{--bg:#fdfdfc;--bg2:#f9f9f8;--card:#f1f0ef;--card2:#e9e8e6;--line:rgba(33,32,28,.1);--ink:#21201c;--sub:#63635e;--faint:#8d8d86;--glass:rgba(253,253,252,.74);
  --so:#FFF0F1;--soi:#C82E3C;
- --dv:#e8e8ec;--dvi:#4b4f57;--us:#e3f2e3;--usi:#2a7e3b;--ai:#fff7c2;--aii:#8a5300;--aib:#e2a336;--warn:#fff7ed;--warni:#a14100;
+ --dv:#e8e8ec;--dvi:#4b4f57;--us:#e3f2e3;--usi:#2a7e3b;--ai:#ecebe8;--aii:#5b5a55;--aib:#c6c4bd;--warn:#fff7ed;--warni:#a14100;
  position:relative;width:402px;height:874px;border-radius:55px;overflow:hidden;background:var(--bg);color:var(--ink);
  font:15px/1.55 Geist,"SF Pro Text",system-ui,sans-serif;isolation:isolate;-webkit-font-smoothing:antialiased}
 .ph.dark{--bg:#111110;--bg2:#191918;--card:#222221;--card2:#2a2a28;--line:rgba(238,238,236,.1);--ink:#eeeeec;--sub:#b5b3ad;--faint:#7c7b74;--glass:rgba(25,25,24,.72);
- --so:#442829;--soi:#FF9198;--dv:#272a2d;--dvi:#b0b4ba;--us:#1b2a1e;--usi:#71d083;--ai:#302008;--aii:#ffca16;--aib:#8f6424;--warn:#331e0b;--warni:#ffa057}
-.island{position:absolute;top:11px;left:50%;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;z-index:60}
+ --so:#442829;--soi:#FF9198;--dv:#272a2d;--dvi:#b0b4ba;--us:#1b2a1e;--usi:#71d083;--ai:#292927;--aii:#b5b3ad;--aib:#55534d;--warn:#331e0b;--warni:#ffa057}
 .sb{position:absolute;top:0;left:0;right:0;height:51px;display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 46px;font:600 16px/1 Geist,sans-serif;z-index:55;pointer-events:none;color:var(--ink);background:var(--bg)}
 .sb.w{color:#fff;background:none}
 .sb.t{background:none}
@@ -137,13 +136,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .pv.dv{background:var(--dv);color:var(--dvi)}
 .pv.us{background:var(--us);color:var(--usi)}
 .pv.us::before{border-radius:1px;transform:rotate(45deg);width:5.5px;height:5.5px}
-.pv.ai{background:var(--ai);color:var(--aii);box-shadow:inset 0 0 0 1px var(--aib);background-image:none;outline:1px dashed var(--aib);outline-offset:-1px;box-shadow:none}
-.pv.ai::before{content:"✦";width:auto;height:auto;background:none;font-size:10px;line-height:1;border-radius:0}
 .pv.nt{background:var(--card);color:var(--sub)}
 .pv.nt::before{display:none}
 /* toggles & segmented */
 .tg{position:relative;width:50px;height:30px;border-radius:15px;background:var(--card2);flex:none;transition:background .2s}
-.ph.dark .tg{background:#3b3a37}
+.ph.dark .tg[aria-checked=false]{background:#262624;box-shadow:inset 0 0 0 1.5px #6f6d66}
+.ph.dark .tg[aria-checked=false]::after{background:#a3a199}
 .tg::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .45s var(--spring),width .2s}
 .tg:active::after{width:31px}.tg[aria-checked=true]:active::after{transform:translateX(15px)}
 .tg[aria-checked=true]{background:var(--acc)}
@@ -210,7 +208,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .tools svg.i{width:22px;height:22px}
 .auto{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--card)}
 .auto b{font-weight:500;font-size:14px}
-.strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-snap-type:x mandatory}
+.strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-snap-type:x mandatory;scroll-padding-inline:20px}
 .strip::-webkit-scrollbar{display:none}
 .day{flex:none;width:76px;scroll-snap-align:start;text-align:center}
 .day .pf{height:100px;border-radius:14px}
@@ -332,12 +330,12 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .steps{display:flex;gap:6px;margin:14px 0 4px}
 .steps i{flex:1;height:3px;border-radius:2px;background:var(--card2)}
 .steps i.on{background:var(--ink)}
-.lnkcard{border-radius:20px;padding:16px;background:var(--ai);outline:1px dashed var(--aib);outline-offset:-1px}
+.lnkcard{border-radius:20px;padding:16px;background:var(--card)}
 .lnkcard.ok{background:var(--us);outline:0}
 .lnkcard.no{background:var(--card);outline:0}
 .draft{font:400 18px/1.5 "Instrument Serif",serif}
-.draft mark{background:var(--ai);color:inherit;box-shadow:inset 0 -1px 0 var(--aib);padding:0 1px;border-radius:2px}
-.infer{border-radius:20px;padding:16px;background:var(--ai);outline:1px dashed var(--aib);outline-offset:-1px}
+.draft mark{background:none;color:inherit;text-decoration:underline dotted 1.5px var(--faint);text-underline-offset:4px}
+.infer{border-radius:20px;padding:16px;background:var(--card)}
 .infer.u{background:var(--us);outline:0}
 .collage{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;height:300px;margin:0 -20px}
 .collage .pf:first-child{grid-row:span 2}
@@ -383,7 +381,8 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .stats3 b{display:block;font:400 26px/1 "Instrument Serif",serif}
 .modecards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .modecards button{border-radius:16px;overflow:hidden;background:var(--bg);text-align:start;box-shadow:inset 0 0 0 1px var(--line);display:grid}
-.modecards button.on{box-shadow:inset 0 0 0 2px var(--acc)}
+.modecards button{position:relative}
+.modecards button.on::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--acc);pointer-events:none} /* above the picture */
 .modecards .pv2{height:74px;position:relative;overflow:hidden}
 .modecards .tx{padding:10px 12px 12px;font-size:12px;color:var(--sub);line-height:1.4}
 .modecards .tx b{display:block;font-size:14px;color:var(--ink);font-weight:600}
@@ -404,8 +403,8 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .ph{--spring:cubic-bezier(.34,1.45,.64,1);--out:cubic-bezier(.16,1,.3,1)}
 /* screen transitions: push / pop / fade */
 .scr.leave{pointer-events:none}
-.scr.in-push{animation:pushIn .56s var(--out) both;box-shadow:-24px 0 48px -12px rgba(0,0,0,.22)}
-.scr.out-push{animation:pushOut .56s var(--out) both}
+.scr.in-push{animation:pushIn .4s cubic-bezier(.25,.8,.3,1) both;box-shadow:-24px 0 48px -12px rgba(0,0,0,.22)}
+.scr.out-push{animation:pushOut .4s cubic-bezier(.25,.8,.3,1) both}
 .scr.in-pop{animation:popIn .56s var(--out) both}
 .scr.out-pop{animation:popOut .5s var(--out) both;z-index:3;box-shadow:-24px 0 48px -12px rgba(0,0,0,.22)}
 .scr.in-fade>*{animation:rise .7s var(--out) both;animation-delay:calc(var(--i,0) * 45ms)}
@@ -440,7 +439,6 @@ img.lz.ok{filter:none;transform:none}
 @keyframes tabpop{40%{transform:translateY(-3px) scale(1.12)}}
 .shut{transition:transform .5s var(--spring)}
 .shut:active{transform:scale(.88);transition-duration:.1s}
-.shut::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--acc);opacity:0;animation:halo 3.2s ease-out infinite 1s;pointer-events:none}
 .shut{position:relative}
 @keyframes halo{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.45)}}
 /* data motion */
@@ -500,11 +498,11 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
 </head>
 <body>
 <div class="wrap">
- <div class="stagecol"><div class="stage" id="stage"><div class="device" id="dev"><i class="pw"></i><div class="ph" id="ph"></div></div></div></div>
+ <div class="stagecol"><div class="stage" id="stage"><div class="device" id="dev"><i class="pw"></i><div class="ph" id="ph"></div><div class="islw" id="islw"></div></div></div></div>
  <aside>
-  <div class="kick">Capstone prototype · all 100 screens · v2.6.0</div>
+  <div class="kick">Capstone prototype · all 115 screens · v2.8.1</div>
   <h1>Lumina Atlas<br><i>a field journal of light</i></h1>
-  <p class="lede">Every entry begins as a photograph: time, place and light caught by the device, words added by you, and a few careful suggestions from on-device AI that always say where they came from. Tap through the phone, or open any of the 100 screens from the contents below. Every screen shares one model, so a correction, a favorite or a privacy switch appears everywhere at once.</p>
+  <p class="lede">Every entry begins as a photograph: time, place and light caught by the device, words added by you, and a few careful suggestions from on-device AI that always say where they came from. Tap through the phone, or open any of the 115 screens from the contents below. Every screen shares one model, so a correction, a favorite or a privacy switch appears everywhere at once.</p>
   <h2>Contents</h2>
   <nav class="toc" id="jump" aria-label="Prototype screens"></nav>
   <h2>Demo controls</h2>
@@ -524,9 +522,9 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
    <h3>One model, two depths</h3>
    <p>Lifestyle and Pro read the same entries, assets, theme and privacy state. Lifestyle opens on a single full-bleed cover story, a week strip and a two-column feed where photographs set the rhythm. Pro opens on numbers: a seven or thirty-day chart, four small-multiple trends, heart-rate zones and a privacy ring. Switching modes in Settings keeps you on Settings and changes the floating bar beneath your thumb, so the relationship is shown rather than explained.</p>
    <h3>Provenance you can read at a glance</h3>
-   <p>Three marks, used everywhere and never mixed in one sentence. A round slate dot means the device captured it: time, GPS to ±3 m, EXIF. A sage diamond means you wrote or corrected it. A dashed amber tag with a four-point star means AI inferred it, and the dashed edge is deliberate: an unfinished outline for an unconfirmed claim. Journal Detail carries a full provenance ledger, and assisted drafts highlight the AI-written spans inside your own prose.</p>
+   <p>Two marks, used everywhere and never mixed in one sentence. A round slate dot means the device captured it: time, GPS to ±3 m, EXIF. A sage diamond means you wrote or corrected it. What AI inferred carries no mark: the line itself says so in plain words, and it waits for you. Journal Detail carries a full provenance ledger, and assisted drafts underline the AI-written spans inside your own prose.</p>
    <h3>Giving it back</h3>
-   <p>Capturing is only half of a journal. Threads notices when notes return to the same person, object or place, shows the words that made it think so, and draws the connection as a dashed amber line. Your yes turns that line solid and green; your no removes it. Postcards, the monthly issue and sealed notes return entries to people, including a later you. The Atlas can play the month back pin by pin.</p>
+   <p>Capturing is only half of a journal. Threads notices when notes return to the same person, object or place, shows the words that made it think so, and draws the connection as a dashed line. Your yes turns that line solid and green; your no removes it. Postcards, the monthly issue and sealed notes return entries to people, including a later you. The Atlas can play the month back pin by pin.</p>
    <p>Check-in stopped counting streaks. A day without an entry is shown as a blank page, because a slow journal should never make you feel behind.</p>
    <h3>Human in the loop</h3>
    <p>Suggestions wait for consent. The suggested event link shows its evidence (two photos within 40 m and overlapping minutes) and does nothing until you confirm; both answers are reversible. The weather inference on The Long Way Home sits in its own "not a device fact" panel with Correct and Remove. Correct Entry shows a before and after, and confirming relabels the value as provided by you on the entry, in Organize and in the ledger.</p>
@@ -535,11 +533,11 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
    <h3>Local first, visibly</h3>
    <p>Gemma 3 and Whisper run on device by default. Choosing Gemini 2.5 Flash is one radio button away and explains exactly what leaves the phone; each cloud request then appears in the seven-day access log. Four protections feed a ring on the Pro Overview, so privacy is a number you see every day.</p>
    <h3>Ergonomics</h3>
-   <p>The shutter holds the same centred spot on every tab, inside a frosted bar 21 px above the home indicator. The Quick Menu fans up and left from the bottom-right corner, inside the right thumb's arc. Touch targets are at least 44 px, and accent text uses the spec's separate light and dark tokens so contrast holds in both appearances.</p>
+   <p>The centre of the bar holds what each mode is for: the camera in Lifestyle, the personal agent in Pro. The shutter sits inside the frosted bar as part of it, with no ring cut around it. The Quick Menu is a smaller button in the same glass; it steps aside while you scroll down and opens one labelled panel inside the right thumb's arc. Touch targets are at least 44 px, and accent text uses the spec's separate light and dark tokens so contrast holds in both appearances.</p>
    <h3>References</h3>
    <p class="note">Studied for craft, not copied: Radix Colors and Radix Themes (neutral scales, 12-step logic), shadcn/ui (restraint, hairline borders), Vaul (bottom sheet behaviour), Sonner (quiet toasts), Vercel's Geist type family, and Apple's Journal, Health and Camera apps for capture and trend patterns.</p>
   </section>
-  <section class="credits"><h2>Photo credits</h2><p class="note">Photographs from Unsplash, chosen through Lorem Picsum and used under the Unsplash License. Each caption links to the original and names the photographer.</p><div class="cr" id="credits"></div></section>
+  <section class="credits"><h2>Photo credits</h2><p class="note">Photographs from Unsplash, chosen through Lorem Picsum and used under the Unsplash License. Each caption links to the original and names the photographer.</p><p class="note">The Agent’s orb is powered by <a href="https://shaders.paper.design" target="_blank" rel="noopener">Paper Shaders</a>, © 2026 Paper, Apache License 2.0.</p><div class="cr" id="credits"></div></section>
  </aside>
 </div>
 
@@ -591,14 +589,14 @@ const K='lumina-atlas-v2';
 const DEF=()=>({entries:E0,mode:'life',scheme:'light',acc:0,auto:true,cat:'All',q:'',stack:['assistant-home'],cur:'e0',zoom:1,raw:true,shots:0,
  voice:'failed',video:58,link:'pending',draftMode:'assisted',weather:{state:'ai',text:'Rain just stopped'},synced:false,
  period:7,metric:'steps',sel:6,priv:{home:true,exif:true,local:true,cloudstrip:true,e2e:false},gen:'gemma',whisper:true,tone:'Documentary',
- hist:[['Evening run','Documentary','Nov 14 · 19:52'],['The Long Way Home','Warm','Nov 14 · 18:46'],['Morning, Kept for Myself','Concise','Nov 12 · 09:20']],signedIn:true,lastShot:null,day:'Nov 15'});
+ who:'Alex Rivera',accts:{},arch:null,hist:[['Evening run','Documentary','Nov 14 · 19:52'],['The Long Way Home','Warm','Nov 14 · 18:46'],['Morning, Kept for Myself','Concise','Nov 12 · 09:20']],signedIn:true,lastShot:null,day:'Nov 15'});
 let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)||'null')||{})}catch(e){S=DEF()}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}; // false when storage is full
 let qm=false,editing=false,sheet=null,flash=false,playing=false;
 
 const ph=document.getElementById('ph');
 const cur=()=>S.stack[S.stack.length-1];
-const entry=id=>S.entries.find(e=>e.id===id)||S.entries[0];
+const entry=id=>S.entries.find(e=>e.id===id)||(S.arch||[]).find(e=>e.id===id)||S.entries[0];
 const pcount=()=>['home','exif','local','cloudstrip'].filter(k=>S.priv[k]).length;
 const tg=(on,act,label)=>`<button class="tg" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-a="${act}"></button>`;
 const pv=(k,t)=>`<span class="pv ${k}">${t}</span>`;
@@ -612,7 +610,7 @@ const root=()=>S.mode==='pro'?'summary':'assistant-home';
 
 const LABEL={};
 const SECTIONS=[
- ['Lifestyle · capture to reflection',[['assistant-home','P01','Quick Notes'],['camera-life','P02','Lifestyle Camera'],['photo-note','P03','Journal Detail'],['map','P04','Memory Atlas'],['journal-calendar','P05','Calendar'],['keywords','P06','Search Journals'],['find','P07','Search Notes & Filter'],['album','P08','Light Gallery'],['week','P09','This Week in Lumina'],['stars','P10','My Favorites'],['todos','P11','To-Do List'],['checkin','P12','Daily Check-In']]],
+ ['Lifestyle · capture to reflection',[['assistant-home','P01','Quick Notes'],['camera-life','P02','Lifestyle Camera'],['photo-note','P03','Journal Detail'],['map','P04','Memory Atlas'],['journal-calendar','P05','Calendar'],['keywords','P06','Search Journals'],['find','P07','Search Notes & Filter'],['album','P08','Light Gallery'],['week','P09','Weekly Report'],['stars','P10','My Favorites'],['todos','P11','To-Do List'],['checkin','P12','Daily Check-In']]],
  ['Capture tools · human confirmation',[['media','P13','Media Library'],['voice','P14','Voice Recorder'],['capture-hub','P15','Capture Session'],['organize','P16','Organize Entry'],['editor-life','P17','Lifestyle Note Editor'],['entry-detail','P18','Formal Entry Detail'],['sync-conflict','P19','Sync Conflict'],['sources','P20','Linked Assets'],['audio','P21','Voice Asset'],['gallery','P22','Choose Photo'],['tags','P23','Manage Tags'],['correction','P24','Correct Entry'],['event','P25','Old Town Walk']]],
  ['Community',[['community','P26','Stroll Community'],['post-options','P27','Post Options'],['collection5','P28','Community Activity'],['later5','P29','Read Later'],['saved5','P30','Saved Posts'],['less5','P31','Reduced Recommendations'],['tree-hole','P32','Whisper Wall']]],
  ['Writing assistant',[['assistant-tools','P33','Note Assistant'],['assistant-chat','P34','Smart Note Chat'],['walk','P35','Weekend Walk']]],
@@ -621,11 +619,14 @@ const SECTIONS=[
  ['Pro notes · writing & sharing',[['pro-journal','P65','Pro Journal'],['ideas','P66','Note Ideas'],['editor-pro','P67','Pro Note Editor'],['writing-model','P68','Writing & Models'],['models','P69','Models & Inference'],['draft','P70','Writing Draft'],['memo-0','P71','Southgate Lane Note'],['memo-1','P72','North Park Note'],['memo-2','P73','Library Note'],['share-pro','P74','Publish & Share'],['past','P75','Share Preview History']]],
  ['Settings · account & data',[['settings','P76','Me & Settings'],['signin','P77','Local Sign-In & Sign-Up'],['profile','P78','Profile'],['appearance','P79','Appearance & Theme'],['tone','P80','Writing Tone'],['lang','P81','App Language'],['region','P82','Country & Region'],['report','P83','Data & Privacy'],['privacy','P84','Privacy Dashboard'],['storage','P85','Data & Storage'],['export','P86','Export Notes'],['subscription','P87','Subscription'],['support-plan','P88','Subscription Details'],['about','P89','About Lumina'],['help','P90','Help & FAQ'],['feedback','P91','Feedback'],['invite','P92','Share App']]],
  ['Giving it back · look back & pass on',[['threads','P93','Threads'],['thread','P94','Thread'],['postcard','P95','Postcard'],['issue','P96','The Monthly Issue'],['light-index','P97','Light Index'],['sealed','P98','Sealed Notes'],['marks','P99','The Three Marks']]],
- ['World · countries & regions',[['world','P100','World Atlas']]]];
+ ['World · countries & regions',[['world','P100','World Atlas']]],
+ ['Personal · agent, reports, vault & community',[['agent','P101','Personal Agent'],['agent-bounds','P102','What the Agent Can Read'],['month-report','P103','Monthly Report'],['cover-studio','P104','Cover Studio'],['vault','P105','Private Vault'],['vault-item','P106','Vault Item'],['picks','P107','Daily Picks'],['compose','P108','New Post'],['conn','P109','Connected App'],['training-4','P110','Lantern Hill Hike']]],
+ ['Sanctuary · emotional well-being',[['sanctuary','P111','Sanctuary'],['mood-check','P112','Mood Check-In'],['mood-diary','P113','Mood Diary'],['breathe','P114','Breathe with the Tide'],['let-go','P115','Let It Go']]]];
 SECTIONS.forEach(([t,l])=>l.forEach(([k,p,n])=>LABEL[k]=[p,n]));
 const LATER={map:['Memory Atlas','P04','map'],'journal-calendar':['Calendar','P05','cal'],footprints:['Footprints','P53','pin'],fitness:['Fitness','P45','run'],voice:['Voice Recorder','P14','mic'],stars:['My Favorites','P10','heart'],todos:['To-Do List','P11','list'],checkin:['Daily Check-In','P12','check'],community:['Stroll Community','P26','chat'],album:['Light Gallery','P08','img'],event:['Old Town Walk','P25','map'],health:['Health Data','P38','pulse'],sources:['Data Sources','P47','phone'],export:['Export Notes','P86','share'],'pro-journal':['Pro Journal','P65','notes'],run:['Run Detail','P46','run'],storage:['Data & Storage','P85','db'],profile:['Profile','P78','user'],lang:['App Language','P81','globe'],region:['Country & Region','P82','pin'],about:['About Lumina','P89','star'],help:['Help & FAQ','P90','help'],feedback:['Feedback','P91','chat'],subscription:['Subscription','P87','star'],search:['Search Journals','P06','search']};
-const BAR={life:[['assistant-home','Journal','notes'],['map','Atlas','map'],['journal-calendar','Calendar','cal'],['settings','Me','user']],pro:[['summary','Overview','pulse'],['footprints','Footprints','pin'],['fitness','Fitness','run'],['settings','Settings','gear']]};
-const hasBar=s=>['assistant-home','map','journal-calendar','settings','summary','footprints','fitness','writing-model','editor-life','assistant-tools','assistant-chat','health','run','pro-journal','editor-pro','share-pro','storage','subscription'].includes(s);
+const BAR={life:[['assistant-home','Journal','notes'],['map','Atlas','map'],['journal-calendar','Calendar','cal'],['settings','Me','user']],pro:[['summary','Overview','pulse'],['footprints','Footprints','pin'],['community','Community','chat'],['settings','Settings','gear']]};
+const hasBar=s=>['assistant-home','map','journal-calendar','settings','summary','footprints','writing-model','editor-life','assistant-tools','assistant-chat','health','run','pro-journal','editor-pro','share-pro','storage','subscription'].includes(s)||(s==='community'&&S.mode==='pro');
+const IMM=['agent','sanctuary','mood-check','breathe','let-go'];
 const isTab=s=>BAR[S.mode].some(b=>b[0]===s);
 const EXIF={ginkgo:['24 mm','ƒ/1.78','1/640 s','ISO 64'],night:['24 mm','ƒ/1.78','1/30 s','ISO 1250'],rain:['48 mm','ƒ/1.78','1/60 s','ISO 640'],coffee:['24 mm','ƒ/1.78','1/250 s','ISO 80']};
 const exifOf=k=>EXIF[k]||['24 mm','ƒ/1.78',['1/120 s','1/200 s','1/500 s'][(k||'').length%3],['ISO 100','ISO 200','ISO 320'][(k||'').length%3]];
@@ -636,8 +637,7 @@ const emblem=(s=30)=>`<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-h
 
 V['assistant-home']=()=>{
  const today=S.entries.filter(e=>e.img)[0];
- const days=['Nov 9','Nov 10','Nov 11','Nov 12','Nov 13','Nov 14','Nov 15'];
- const dw=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ const wk=weekOf(X.wk);
  return `<div class="mast"><div><div class="lbl">SUNDAY · 15 NOVEMBER 2026</div><div class="wm" style="margin-top:6px">Lumina<i>.</i></div></div><button class="icb" data-a="go:stars" aria-label="My Favorites">${ic('heart')}</button></div>
  <div class="dateline sm sub">${ic('pin','style="width:15px;height:15px"')}<span>North Park</span><span class="faint">·</span><span class="num xs">9°C clear</span><span class="sp"></span>${pv('dv','Device')}</div>
  <label class="search">${ic('search')}<input id="q" type="search" placeholder="Search ${S.entries.length} journals from November" value="${esc(S.q)}" data-in="q" aria-label="Search journals"></label>
@@ -648,10 +648,11 @@ V['assistant-home']=()=>{
   <button data-a="go:voice">${ic('rec')}Record</button>
   <button data-a="go:media">${ic('lib')}Library</button>
  </div>
- ${(()=>{const i=THREADS.findIndex((_,k)=>!kept(k)&&!X.thide.includes(k));return i<0?`<button class="tease" data-a="go:threads"><span class="lbl">THREADS</span><span class="ser">Your stories from November</span></button>`:`<button class="tease" data-a="go:threads"><span class="lbl ai">✦ A THREAD, MAYBE</span><span class="ser">${THREADS[i].t}</span>${tline(i)}</button>`})()}
- <div class="auto"><div class="sp"><b>Write a journal after each photo</b><div class="sub xs" style="margin-top:2px">${S.auto?'On · Gemma 3 drafts on device, marked AI until you edit':'Off · the camera keeps the photo only'}</div></div>${tg(S.auto,'auto','Write a journal with AI after each photo')}</div>
- <div class="sec"><h2>This week</h2><span class="lbl">NOV 9 — 15 · ${weekEntries().length} NOTES</span></div>
- <div class="strip">${days.map((d,i)=>{const e=S.entries.find(x=>x.d===d&&x.img);return `<button class="day ${S.day===d?'on':''}" data-a="${e?'open:'+e.id:'toast:No photo that day'}">${e?pf(e.img,'height:100px;border-radius:14px'):`<div class="empty">text only</div>`}<div class="n">${d.split(' ')[1]}</div><div class="lbl">${dw[i].toUpperCase()}</div></button>`}).join('')}</div>
+ ${S.q||S.cat!=='All'?'':qCard()}
+ ${(()=>{const i=THREADS.findIndex((_,k)=>!kept(k)&&!X.thide.includes(k));return i<0?`<button class="tease" data-a="go:threads"><span class="lbl">THREADS</span><span class="ser">Your stories from November</span></button>`:`<button class="tease" data-a="go:threads"><span class="lbl">A THREAD, MAYBE</span><span class="ser">${THREADS[i].t}</span>${tline(i)}</button>`})()}
+ <div class="auto"><div class="sp"><b>Write a journal after each photo</b><div class="sub xs" style="margin-top:2px">${S.auto?'On · Gemma 3 drafts on device, yours to change':'Off · the camera keeps the photo only'}</div></div>${tg(S.auto,'auto','Write a journal with AI after each photo')}</div>
+ <div class="sec wkh"><div class="sp"><h2>${X.wk===0?'This week':X.wk===-1?'Last week':'Week '+wk.no}</h2><button class="lbl" data-a="go:week">${wk.lab.toUpperCase()} · ${plural(wk.es.length,'note').toUpperCase()}</button></div>${stepper('wk',X.wk>WKMIN,X.wk<0,'week')}</div>
+ <div class="strip" data-pull="${X.wk>WKMIN?'wk:-1':''}|${X.wk<0?'wk:1':''}" aria-label="Days, ${wk.lab}">${wk.days.map((dt,i)=>{const d=dkey(dt),l=wk.es.filter(x=>x.d===d),e=l.find(x=>x.img)||l[0];return `<button class="day ${S.day===d?'on':''}" data-a="${e?'open:'+e.id:'toast:A quiet day. Nothing was written'}" aria-label="${d}${e?', '+esc(e.title):', quiet day'}">${e&&e.img?pf(e.img,'height:100px;border-radius:14px'):e?`<div class="empty wd ser">${esc(e.title)}</div>`:`<div class="empty qd"></div>`}<div class="n">${dt.getDate()}</div><div class="lbl">${DAYN[i].toUpperCase()}</div></button>`}).join('')}</div>
  <div class="sec"><h2>One year ago</h2><span class="lbl">NOV 15 · 2025</span></div>
  <button class="memory" data-a="open:e11">${pf('tulips','height:96px;border-radius:12px')}<div><div class="lbl">A YEAR AGO TODAY</div><div class="ser" style="font-size:22px;line-height:1.1;margin:4px 0">The first tulips on Southgate Lane</div><div class="sub xs">Southgate Lane · 3 photos · you wrote 112 words</div></div></button>
  <div class="sec"><h2>Look back</h2></div>
@@ -672,7 +673,7 @@ function feed(){
  return `<div class="mas">${cols.map(c=>`<div class="col">${c.map(([e,ih])=>e.img?`<button class="jc" data-a="open:${e.id}">${pf(e.img,`height:${ih}px`)}<div class="meta"><span class="lbl">${e.d.toUpperCase()} · ${e.t}</span>${e.fav?`<span class="acc">${fic('heart').replace('class="i"','class="i" style="width:12px;height:12px"')}</span>`:''}</div><h3>${esc(e.title)}</h3><p style="-webkit-line-clamp:2">${esc(e.body||'Photo only. Tap to write.')}</p></button>`
   :`<button class="jc txt" data-a="open:${e.id}"><span class="lbl">${e.d.toUpperCase()} · ${e.t} · TEXT</span><h3>${esc(e.title)}</h3><p style="-webkit-line-clamp:5">“${esc(e.body)}”</p></button>`).join('')}</div>`).join('')}</div>`;
 }
-const qmenu=()=>!qm?'':`<div class="qmv" data-a="qm"></div>${[['checkin','Check-in','check',196,2],['stars','Favorites','heart',150,-70],['todos','To-do','list',84,-116],['community','Community','chat',4,-132]].map(([s,l,i,dx,dy],k)=>`<button class="qb" style="right:${8+dx}px;bottom:${134-dy}px;animation-delay:${k*40}ms" data-a="go:${s}"><span class="c">${ic(i)}</span>${l}</button>`).join('')}`;
+const qmenu=()=>!qm?'':`<div class="qmv" data-a="qm"></div><div class="qb" role="menu" aria-label="Quick menu">${[['sanctuary','Sanctuary',moodToday()?moodName(moodToday().v,moodToday().e)+' today':'How is the light in you?','moon'],['checkin','Check-in',X.checked?'Done today':'Say hello to the day','check'],['todos','To-do',plural(X.todos.filter(t=>!t.d).length,'thing')+' open','list'],['stars','Favorites',allE().filter(e=>e.fav).length+' saved','heart'],['community','Community','Neighbourhood corners','chat']].map(([s,l,d,i],k)=>`<button role="menuitem" style="--i:${k}" data-a="go:${s}"><span class="c">${ic(i)}</span><span class="sp"><b>${l}</b><small>${d}</small></span></button>`).join('')}</div>`;
 
 const zoomScale=()=>S.zoom===0.5?0.84:S.zoom===2?1.55:1.08;
 V['camera-life']=()=>`<div class="vf"><div class="bgv" style="transform:scale(${zoomScale()})">${im('vf_life')}</div><div class="vig"></div><div class="grid3"></div>
@@ -687,11 +688,11 @@ V['camera-life']=()=>`<div class="vf"><div class="bgv" style="transform:scale(${
 
 V['photo-note']=()=>{
  const e=entry(S.cur);const ex=exifOf(e.img);
- const txtProv=e.edited||e.src==='user'?pv('us','You'):e.src==='photo'?pv('nt','Empty'):pv('ai','AI drafted');
+ const txtProv=e.edited||e.src==='user'?pv('us','You'):e.src==='photo'?pv('nt','Empty'):'';
  const same=S.entries.filter(x=>x.id!==e.id&&x.img&&(x.loc.split(' · ')[0]===e.loc.split(' · ')[0]||x.cats.some(c=>e.cats.includes(c)))).slice(0,6);
- const actions=`<button class="icb ${e.img?'glass':''} ${e.fav?'acc':''}" data-a="fav" aria-pressed="${e.fav}" aria-label="${e.fav?'Favorited':'Favorite'}" style="${e.fav&&e.img?'color:#FF946C':''}">${e.fav?fic('heart'):ic('heart')}</button><button class="icb ${e.img?'glass':''}" data-a="edit" aria-label="Edit">${ic('pen')}</button>`;
+ const actions=`<button class="icb ${e.img?'glass':''} ${e.fav?'acc':''}" data-a="fav" aria-pressed="${e.fav}" aria-label="${e.fav?'Favorited':'Favorite'}" style="${e.fav&&e.img?'color:#FF946C':''}">${e.fav?fic('heart'):ic('heart')}</button><button class="icb ${e.img?'glass':''}" data-a="edit" aria-label="Edit">${ic('pen')}</button>${e.img?`<button class="icb glass" data-a="sendpic:${e.id}" aria-label="Send this photo to someone">${ic('send')}</button>`:''}`;
  return `${e.img?`<div class="hero">${im(e.img)}<div class="sh"></div><div class="tb"><button class="icb glass" data-a="back" aria-label="Back">${ic('left')}</button><span class="sp"></span>${actions}</div>
-  <div class="bt"><div class="plate"><span>No. ${String(e.n||21).padStart(3,'0')}</span><span>${e.dw?e.dw.toUpperCase()+' ':''}${e.d.toUpperCase()} · ${e.t}</span></div><h2>${esc(e.title)}</h2><div class="sm" style="opacity:.9;margin-top:8px">${esc(e.loc)}</div></div></div>`
+  <div class="bt"><div class="plate"><span>${e.n===0?'Archive':'No. '+String(e.n||21).padStart(3,'0')}</span><span>${e.dw?e.dw.toUpperCase()+' ':''}${e.d.toUpperCase()} · ${e.t}</span></div><h2>${esc(e.title)}</h2><div class="sm" style="opacity:.9;margin-top:8px">${esc(e.loc)}</div></div></div>`
  :`<div style="height:51px"></div>${backbar(actions)}<div class="lbl" style="margin-top:12px">${e.dw?e.dw.toUpperCase()+' ':''}${e.d.toUpperCase()} · ${e.t} · TEXT ENTRY</div><div class="ttl2">${esc(e.title)}</div><div class="sub sm" style="margin-top:6px">${esc(e.loc)}</div>`}
  ${editing?`<textarea class="ed" id="edt" aria-label="Journal text">${esc(e.body)}</textarea><div class="row" style="margin-top:10px"><button class="btn line" data-a="cancel">Cancel</button><button class="btn" data-a="saveedit">Save changes</button></div>`
  :`<p class="read">${e.body?esc(e.body):'<span class="sub">No words yet. Tap the pencil to write, or turn on auto-write before your next photo.</span>'}</p>`}
@@ -703,7 +704,7 @@ V['photo-note']=()=>{
   ${e.img?`<div class="lg"><span class="k">Camera</span><span class="v num sm">${ex.join(' · ')}</span>${pv('dv','EXIF')}</div>`:''}
   <div class="lg"><span class="k">Weather</span><span class="v num sm">${esc(e.wx||'—')}</span>${pv('dv','Service')}</div>
   <div class="lg"><span class="k">Title &amp; text</span><span class="v sm">${e.edited?'Rewritten by you':e.src==='ai'?'Drafted by Gemma 3 from the photo':'Not written yet'}</span>${txtProv}</div>
-  <div class="lg"><span class="k">Category</span><span class="v sm">${esc(e.cats.join(', '))}</span>${pv('ai','Suggested')}</div>
+  <div class="lg"><span class="k">Category</span><span class="v sm">${esc(e.cats.join(', '))} <span class="faint xs">suggested</span></span></div>
  </div>
  ${e.img?`<div class="kv">${['Focal','Aperture','Shutter'].map((k,i)=>`<div><span class="lbl">${k.toUpperCase()}</span><b>${ex[i]}</b></div>`).join('')}</div>`:''}
  <div class="sec"><h2>Where</h2><span class="lbl">${esc(e.loc.split(' · ')[0].toUpperCase())}</span></div>
@@ -720,7 +721,7 @@ V['capture-hub']=()=>`${backbar(`<button class="lnk" data-a="draftleave">Save dr
  <h1 style="margin-top:8px">Evening by the river</h1>
  <div class="sub sm" style="margin-top:4px">Saturday, Nov 14 · 18:10 to 18:43 · Willow River Promenade</div>
  <div class="steps"><i class="on"></i><i></i><i></i></div><div class="lbl">STEP 1 OF 3 · COLLECT → ORGANIZE → SAVE</div>
- <div class="typerow" style="margin-top:16px">${[['cam','Photo',3],['text','Text',1],['mic','Voice',1],['video','Video',1],['pin','Place',1]].map(([i,l,n])=>`<div>${ic(i,'style="width:16px;height:16px"')}${l}<b>${n}</b></div>`).join('')}</div>
+ <div class="typerow tobr" style="margin-top:16px">${[[tPrint(['night','rain','river']),'Photos',3],[tNote('Rain stopped right as I left.'),'Text',1],[tSound(9,2),'Voice',1],[tClip('river'),'Video',1],[tMap('prom'),'Place',1]].map(([i,l,n])=>`<div>${i}<span>${l} <b>${n}</b></span></div>`).join('')}</div>
  <div class="sec"><h2>Five assets</h2><button class="lnk" data-a="go:gallery">${ic('plus','style="width:14px;height:14px"')}Add asset</button></div>
  <div class="asset"><div class="ahd">Photographs<span class="sub" style="font-weight:400">· 3</span><span class="sp"></span><span class="st">READY</span></div>
   <div class="ph3">${[['night','18:12'],['rain','18:26'],['river','18:41']].map(([k,t])=>`<button data-a="go:gallery">${im(k,'','s')}<span>${t}</span></button>`).join('')}</div>
@@ -729,7 +730,6 @@ V['capture-hub']=()=>`${backbar(`<button class="lnk" data-a="draftleave">Save dr
  <div class="asset" style="${S.voice==='failed'?'box-shadow:inset 0 0 0 1px #e5a3a8':''}"><div class="ahd">Voice memo<span class="sub num" style="font-weight:400">· 0:42</span><span class="sp"></span><span class="st ${S.voice==='failed'?'bad':S.voice==='retrying'?'busy':''}">${{failed:'NOT TRANSCRIBED',retrying:'RETRYING',done:'TRANSCRIBED',skipped:'AUDIO ONLY'}[S.voice]}</span></div>
   <div class="row"><button class="icb" style="background:var(--bg);width:40px;height:40px" data-a="play" aria-label="${playing?'Pause':'Play'} voice memo">${playing?ic('minus'):fic('rec')}</button><div class="wave sp ${playing?'playing':''}" aria-hidden="true">${Array.from({length:44},(_,i)=>`<i class="${playing&&i<18?'pl':''}" style="height:${5+Math.abs(Math.sin(i*1.7)*20+Math.sin(i*.6)*7)}px"></i>`).join('')}</div><span class="num xs faint">0:42</span></div>
   <div class="sm ${S.voice==='done'?'ser':'sub'}" style="${S.voice==='done'?'font-size:17px;line-height:1.4':''}">${S.voice==='retrying'?`<span class="row">${ic('refresh','class="i spin" style="width:16px;height:16px"')}${vtxt.retrying}</span>`:vtxt[S.voice]}</div>
-  ${S.voice==='done'?`<div>${pv('ai','Whisper · on device')}</div>`:''}
   ${S.voice==='failed'?`<div class="acts"><button class="btn sm" data-a="voice:retry">${ic('refresh','style="width:16px;height:16px"')}Retry</button><button class="btn sm line" data-a="voice:skip">Skip</button><button class="lnk" data-a="go:audio">Inspect audio</button></div>`:''}
   ${S.voice==='skipped'?`<div class="acts"><button class="lnk" data-a="voice:undo">Transcribe after all</button></div>`:''}</div>
  <div class="asset"><div class="ahd">Video<span class="sub num" style="font-weight:400">· 0:18</span><span class="sp"></span><span class="st ${S.video<100?'busy':''}" id="vst">${S.video<100?'PROCESSING '+S.video+'%':'READY'}</span></div><div class="prog"><i id="vbar" style="width:${S.video}%"></i></div><div class="sub xs">Stabilizing and picking key frames on device. You can keep going.</div></div>
@@ -739,7 +739,7 @@ V['capture-hub']=()=>`${backbar(`<button class="lnk" data-a="draftleave">Save dr
 
 function wxRow(){const w=S.weather;
  if(w.state==='removed')return `<div class="lg"><span class="k">Context</span><span class="v sub sm">Removed by you</span><span></span></div>`;
- return `<div class="lg"><span class="k">Context</span><span class="v">${esc(w.text)}</span>${w.state==='user'?pv('us','You'):pv('ai','Inferred')}</div>`}
+ return `<div class="lg"><span class="k">Context</span><span class="v">${esc(w.text)}</span>${w.state==='user'?pv('us','You'):'<span></span>'}</div>`}
 V['organize']=()=>`${backbar(`<span class="lbl">DRAFT SAVED 18:44</span>`)}
  <h1 style="margin-top:8px">Organize this entry</h1>
  <div class="sub sm" style="margin-top:4px">Gemma 3 read five assets and proposed four things. Nothing is final until you save.</div>
@@ -752,21 +752,21 @@ V['organize']=()=>`${backbar(`<span class="lbl">DRAFT SAVED 18:44</span>`)}
   <div class="lg"><span class="k">Time</span><span class="v num sm">Sat Nov 14, 18:10–18:43</span>${pv('dv','Device')}</div>
   <div class="lg"><span class="k">Place</span><span class="v">Willow River Promenade</span>${pv('dv','GPS')}</div>
   <div class="lg"><span class="k">Your note</span><span class="v sm">Rain stopped right as I left…</span>${pv('us','You')}</div>
-  <div class="lg"><span class="k">Voice</span><span class="v sm ${S.voice==='done'?'':'sub'}">${S.voice==='done'?'Streetlights just came on…':S.voice==='skipped'?'Audio only':'Not transcribed yet'}</span>${S.voice==='done'?pv('ai','Whisper'):'<span></span>'}</div>
+  <div class="lg"><span class="k">Voice</span><span class="v sm ${S.voice==='done'?'':'sub'}">${S.voice==='done'?'Streetlights just came on…':S.voice==='skipped'?'Audio only':'Not transcribed yet'}</span>${'<span></span>'}</div>
   ${wxRow()}
  </div>
  <div class="sec"><h2>Suggested link</h2><span class="lbl">YOUR CHOICE</span></div>
  <div class="lnkcard ${S.link==='confirmed'?'ok':S.link==='dismissed'?'no':''}">
-  ${S.link==='pending'?`<div class="row" style="align-items:flex-start">${pf('oldtown','width:64px;height:64px;border-radius:12px;flex:none')}<div class="sp"><div class="ser" style="font-size:22px;line-height:1.1">Old Town Walk</div><div class="lbl" style="margin-top:4px">SAT NOV 14 · 17:20–18:25 · 4.1 KM</div></div>${pv('ai','Suggested')}</div>
+  ${S.link==='pending'?`<div class="row" style="align-items:flex-start">${pf('oldtown','width:64px;height:64px;border-radius:12px;flex:none')}<div class="sp"><div class="ser" style="font-size:22px;line-height:1.1">Old Town Walk</div><div class="lbl" style="margin-top:4px">SAT NOV 14 · 17:20–18:25 · 4.1 KM</div></div></div>
   <div class="sm" style="margin:12px 0;line-height:1.5"><b>Why:</b> 2 of your photos were taken within 40 m of this walk's route, and 15 minutes overlap. Nothing is linked until you confirm.</div>
   <div class="acts"><button class="btn sm" data-a="link:confirmed">${ic('check','style="width:16px;height:16px"')}Confirm</button><button class="btn sm line" data-a="link:dismissed">Not now</button><span class="sp"></span><button class="lnk" data-a="go:event">View event</button></div>`
   :S.link==='confirmed'?`<div class="row">${ic('link')}<div class="sp"><b>Linked to Old Town Walk</b><div class="xs" style="opacity:.8">Confirmed by you at 18:44</div></div><button class="lnk" style="color:inherit" data-a="link:pending">Undo</button></div>`
   :`<div class="row sub sm">${ic('x','style="width:16px;height:16px"')}<span class="sp">Dismissed. You can still link it from the entry later.</span><button class="lnk" data-a="link:pending">Undo</button></div>`}
  </div>
  <div class="sec"><h2>C · Body</h2><div class="seg" style="width:172px">${['assisted','auto'].map(m=>`<button class="${S.draftMode===m?'on':''}" data-a="dm:${m}">${m==='assisted'?'Assisted':'Auto'}</button>`).join('')}</div></div>
- <div class="card"><div class="row" style="margin-bottom:8px"><span class="lbl sp">THE LONG WAY HOME · ${S.draftMode==='assisted'?'41':'27'} WORDS</span>${pv('ai','Draft')}</div>
+ <div class="card"><div class="row" style="margin-bottom:8px"><span class="lbl sp">THE LONG WAY HOME · ${S.draftMode==='assisted'?'41':'27'} WORDS</span></div>
   <div class="draft">${S.draftMode==='assisted'?`Rain stopped right as I left, so I took the river path instead of the bus. <mark>When the streetlights flickered on, the water filled with scattered light.</mark>`:`<mark>The rain had just stopped, so I detoured along the river before heading home. When the streetlights flickered on, the water filled with scattered light.</mark>`}</div>
-  <div class="xs sub" style="margin-top:10px">${S.draftMode==='assisted'?'Your sentence is kept word for word. Highlighted text is AI and stays marked until you edit it.':'Auto writes the whole body from your assets. Every line is marked AI.'}</div></div>
+  <div class="xs sub" style="margin-top:10px">${S.draftMode==='assisted'?'Your sentence is kept word for word. Underlined text is AI and stays underlined until you edit it.':'Auto writes the whole body from your assets. Every line is underlined until you edit it.'}</div></div>
  <button class="btn" style="margin-top:18px" data-a="saveentry">Save as entry</button>
  <div class="row" style="justify-content:center;gap:20px;margin-top:6px"><button class="lnk" style="color:var(--sub)" data-a="go:media">Save assets only</button><button class="lnk" style="color:var(--sub)" data-a="go:entry-detail">Preview first</button></div>
  <div class="lbl" style="text-align:center;margin-top:8px">SAFE TO SAVE BEFORE TRANSCRIPTION FINISHES</div>`;
@@ -782,11 +782,11 @@ V['entry-detail']=()=>{const w=S.weather;
  <div class="card row" style="margin-top:20px;align-items:flex-start"><span style="margin-top:2px">${ic(S.synced?'check':'db')}</span><div class="sp"><b class="sm">${S.synced?'Synced · 18:45':'Saved on this device · 18:44'}</b><div class="sub xs" style="margin-top:2px">${S.synced?'An end-to-end encrypted copy is in iCloud.':'Local first. Backup waits for Wi-Fi; nothing has left this phone.'}</div></div>${S.synced?'':`<button class="btn sm" data-a="sync">Sync now</button>`}</div>
  <div class="sec"><h2>Sources</h2><button class="lnk" data-a="go:sources">Manage links ${ic('right','style="width:14px;height:14px"')}</button></div>
  <div class="list">
-  ${[['cam','Photographs · 3','Used in this entry',pv('dv','Device')],['mic','Voice memo · 0:42',S.voice==='done'?'Transcribed on device':S.voice==='skipped'?'Audio only':'No transcript · recording kept',S.voice==='done'?pv('ai','Whisper'):pv('dv','Device')],['video','Video · 0:18',S.video<100?'Processing '+S.video+'%':'Ready',pv('dv','Device')],['text','Note · 14 words','Rain stopped right as I left…',pv('us','You')],['pin','Place','Willow River Promenade ±3m',pv('dv','GPS')]].map(([i,t,d,p])=>`<div class="li"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div>${p}</div>`).join('')}
+  ${[['cam','Photographs · 3','Used in this entry',pv('dv','Device')],['mic','Voice memo · 0:42',S.voice==='done'?'Transcribed on device':S.voice==='skipped'?'Audio only':'No transcript · recording kept',S.voice==='done'?'':pv('dv','Device')],['video','Video · 0:18',S.video<100?'Processing '+S.video+'%':'Ready',pv('dv','Device')],['text','Note · 14 words','Rain stopped right as I left…',pv('us','You')],['pin','Place','Willow River Promenade ±3m',pv('dv','GPS')]].map(([i,t,d,p])=>`<div class="li"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div>${p}</div>`).join('')}
  </div>
  <div class="sec"><h2>${w.state==='user'?'Weather, in your words':'Not a device fact'}</h2><span class="lbl">${w.state==='user'?'PROVIDED BY YOU':'AI INFERENCE'}</span></div>
  ${w.state==='removed'?`<div class="card row sm sub">${ic('trash','style="width:18px;height:18px"')}<span class="sp">Inference removed. Your photos are unchanged.</span><button class="lnk" data-a="winf:restore">Undo</button></div>`
- :`<div class="infer ${w.state==='user'?'u':''}"><div class="row"><div class="ser sp" style="font-size:26px;line-height:1.1">${esc(w.text)}</div>${w.state==='user'?pv('us','You'):pv('ai','Inferred')}</div>
+ :`<div class="infer ${w.state==='user'?'u':''}"><div class="row"><div class="ser sp" style="font-size:26px;line-height:1.1">${esc(w.text)}</div>${w.state==='user'?pv('us','You'):''}</div>
   <div class="sm" style="margin:8px 0 14px;opacity:.85">${w.state==='user'?'You corrected this at 18:47. The suggestion “Rain just stopped” is no longer used anywhere.':'Read from reflections and wet surfaces in 3 photos. No weather sensor or service was asked.'}</div>
   <div class="acts">${w.state==='user'?`<button class="btn sm line" data-a="go:correction">${ic('pen','style="width:15px;height:15px"')}Edit</button><button class="lnk" style="color:inherit" data-a="winf:revert">Use AI suggestion again</button>`:`<button class="btn sm" data-a="go:correction">${ic('pen','style="width:15px;height:15px"')}Correct</button><button class="btn sm line" data-a="winf:remove">${ic('trash','style="width:15px;height:15px"')}Remove</button>`}</div></div>`}
  <div class="row" style="margin-top:22px"><button class="btn line" data-a="go:capture-hub">Add assets</button><button class="btn" data-a="go:share-pro">Share copy</button></div>
@@ -794,7 +794,7 @@ V['entry-detail']=()=>{const w=S.weather;
 
 V['correction']=()=>`${backbar('','Cancel')}<div class="lbl" style="margin-top:8px">THE LONG WAY HOME · ONE FIELD</div><h1 style="margin-top:8px">Correct entry</h1>
  <div class="field" style="margin-top:24px"><label for="wx" class="lbl" style="display:block;margin-bottom:8px">WEATHER &amp; ENVIRONMENT</label><input id="wx" value="${esc(S.weather.state==='removed'?'':S.weather.text)}" autocomplete="off"></div>
- <div class="diff"><div><span class="lbl" style="width:48px">NOW</span><span class="sp">${esc(S.weather.text)}</span>${S.weather.state==='user'?pv('us','You'):pv('ai','Inferred')}</div><div><span class="lbl" style="width:48px">AFTER</span><span class="sp" id="after">${esc(S.weather.state==='removed'?'':S.weather.text)}</span>${pv('us','You')}</div></div>
+ <div class="diff"><div><span class="lbl" style="width:48px">NOW</span><span class="sp">${esc(S.weather.text)}</span>${S.weather.state==='user'?pv('us','You'):''}</div><div><span class="lbl" style="width:48px">AFTER</span><span class="sp" id="after">${esc(S.weather.state==='removed'?'':S.weather.text)}</span>${pv('us','You')}</div></div>
  <p class="sub sm" style="margin:18px 0">Saving marks this line as information provided by you. It replaces the AI inference on the entry, in Organize and in the provenance ledger.</p>
  <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:18px">${['Rain just stopped','Light drizzle','Clear after rain','Misty, wet pavement'].map(s=>`<button class="pv nt" style="padding:8px 10px;font-size:11.5px" data-a="fill:${s}">${s}</button>`).join('')}</div>
  <button class="btn acc" data-a="correct">Confirm change</button>
@@ -839,14 +839,14 @@ V['summary']=()=>{
   <button data-a="go:health"><span class="lbl">DISTANCE</span><span class="vv">35.8<small class="sm sub" style="font-family:Geist"> km</small></span><span class="xs sub">Week total</span>${spark(series('walk').v)}</button>
   <button data-a="metric:cap"><span class="lbl">CAPTURES</span><span class="vv">${23+S.shots}</span><span class="xs sub">Photos, notes, voice</span>${spark(series('cap').v,'var(--acc)')}</button>
  </div>
- <button class="card shield" style="margin-top:12px" data-a="go:report"><svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="var(--card2)" stroke-width="5"/><circle class="rg" cx="27" cy="27" r="22" fill="none" stroke="${pc===4?'var(--usi)':'var(--aib)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash*pc/4} ${dash}" transform="rotate(-90 27 27)"/><text x="27" y="31" text-anchor="middle" font-family="Geist Mono" font-size="12" fill="var(--ink)">${pc}/4</text></svg><span class="sp"><b>Data &amp; privacy</b><br><span class="sm sub">${pc} of 4 protections active${pc<4?' · review':''}</span><br><span class="lbl">LAST ACCESS · PHOTOS · TODAY 09:41</span></span><span class="chev">${ic('right')}</span></button>
+ <button class="card shield" style="margin-top:12px" data-a="go:report"><svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="var(--card2)" stroke-width="5"/><circle class="rg" cx="27" cy="27" r="22" fill="none" stroke="${pc===4?'var(--usi)':'var(--acc)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash*pc/4} ${dash}" transform="rotate(-90 27 27)"/><text x="27" y="31" text-anchor="middle" font-family="Geist Mono" font-size="12" fill="var(--ink)">${pc}/4</text></svg><span class="sp"><b>Data &amp; privacy</b><br><span class="sm sub">${pc} of 4 protections active${pc<4?' · review':''}</span><br><span class="lbl">LAST ACCESS · PHOTOS · TODAY 09:41</span></span><span class="chev">${ic('right')}</span></button>
  <button class="card selc" style="margin-top:12px" data-a="go:light-index"><span class="ico2">${ic('sun')}</span><div class="sp"><b>Light index</b><div class="sub xs">When in the day you notice things</div></div><span class="chev">${ic('right')}</span></button>
- <div class="sec"><h2>Last workout</h2><button class="lnk" data-a="go:health">Health data ${ic('right','style="width:14px;height:14px"')}</button></div>
- <button class="card" style="width:100%;text-align:left;padding:0;overflow:hidden" data-a="go:run">${pf('trail','height:120px','','l')}<div style="padding:14px 16px">
-  <div class="row"><b class="sp">Willow River Trail</b><span class="lbl">NOV 14 · 19:02</span></div>
-  <div class="row num" style="margin-top:10px;gap:18px">${[['6.2','KM'],['38:08','TIME'],['6:09','/KM'],['148','AVG HR']].map(([a,b])=>`<div><div style="font-size:18px">${a}</div><div class="lbl">${b}</div></div>`).join('')}</div>
-  <div class="zones">${[['#8d8d86',8],['#2776C6',22],['#28795C',41],['#E55524',24],['#C33662',5]].map(([c,w])=>`<i style="flex:${w};background:${c}"></i>`).join('')}</div>
-  <div class="zl">${['Z1 8%','Z2 22%','Z3 41%','Z4 24%','Z5 5%'].map(z=>`<span>${z}</span>`).join('')}</div></div></button>
+ <div class="sec"><h2>Today’s activity</h2><button class="lnk" data-a="go:fitness">Fitness ${ic('right','style="width:14px;height:14px"')}</button></div>
+ ${fitRings()}
+ <div class="sec"><h2>Latest workout</h2><button class="lnk" data-a="go:sessions">All workouts ${ic('right','style="width:14px;height:14px"')}</button></div>
+ ${fitLatest()}
+ <div style="margin-top:12px">${fitLoad()}</div>
+ <div class="list" style="margin-top:12px">${li('watch','Sources &amp; fitness apps',APPS.filter(a=>appOn(a.k)).map(a=>a.n).join(' · ')||'Nothing connected','','go:devices')}${li('book','Reports','Weekly and monthly, yours to edit','','go:week')}</div>
  <button class="row" style="width:100%;text-align:left;padding:16px 0" data-a="open:e0">${pf('ginkgo','width:56px;height:56px;border-radius:12px;flex:none')}<span class="sp"><span class="ser" style="font-size:20px;line-height:1.1;display:block">Autumn Moves Slowly</span><span class="lbl">NOV 15 · NORTH PARK · 6,930 STEPS THAT DAY</span></span></button>
  <div class="lbl" style="text-align:center">SAMPLE DATA · CAPTURES COUNT TOWARD TODAY</div>`;
 };
@@ -866,32 +866,32 @@ V['writing-model']=()=>`${S.stack.length>1?backbar():'<div style="height:8px"></
  <div class="card" style="margin-top:18px">
   <div class="tone">${Object.keys(TONES).map(t=>`<button class="${S.tone===t?'on':''}" data-a="tone:${t}">${t}</button>`).join('')}</div>
   <div class="preview">${esc(TONES[S.tone])}</div>
-  <div class="row" style="margin-top:14px">${pv('ai',S.gen==='gemma'?'Gemma 3 · on device':'Gemini 2.5 Flash · cloud')}<span class="sp"></span><button class="btn sm" data-a="savedraft">Save draft</button></div>
+  <div class="row" style="margin-top:14px"><span class="lbl">${S.gen==='gemma'?'Gemma 3 · on device':'Gemini 2.5 Flash · cloud'}</span><span class="sp"></span><button class="btn sm" data-a="savedraft">Save draft</button></div>
  </div>
  <div class="glabel">Models &amp; inference</div>
  <div class="list">
-  <button class="li" data-a="go:models"><span class="ico">${ic(S.gen==='gemma'?'chip':'cloud')}</span><div class="sp"><div class="t">${S.gen==='gemma'?'Gemma 3 · on device':'Gemini 2.5 Flash · cloud'}</div><div class="d">${S.gen==='gemma'?'2.6 GB · works offline · 41 drafts this month':'Text leaves the phone · requests are logged'}</div>${S.gen==='gemma'?'<div class="meter"><i style="width:34%"></i></div><div class="lbl" style="margin-top:6px">2.6 OF 7.6 GB MODEL STORAGE</div>':''}</div><span class="chev">${ic('right')}</span></button>
-  <button class="li" data-a="go:models"><span class="ico">${ic('mic')}</span><div class="sp"><div class="t">Voice transcription</div><div class="d">${S.whisper?'Whisper small · on device':'Off · recordings kept untranscribed'}</div></div><span class="chev">${ic('right')}</span></button>
-  <div class="li"><span class="ico">${ic('lock')}</span><div class="sp"><div class="t">Cloud key</div><div class="d">${S.gen==='gemma'?'Not needed while on device':'Stored in Keychain (sample)'}</div></div></div>
+  <button class="li" data-a="go:models">${gly(S.gen==='gemma'?'core':'cloud')}<div class="sp"><div class="t">${S.gen==='gemma'?'Gemma 3 · on device':'Gemini 2.5 Flash · cloud'}</div><div class="d">${S.gen==='gemma'?'2.6 GB · works offline · 41 drafts this month':'Text leaves the phone · requests are logged'}</div>${S.gen==='gemma'?'<div class="meter"><i style="width:34%"></i></div><div class="lbl" style="margin-top:6px">2.6 OF 7.6 GB MODEL STORAGE</div>':''}</div><span class="chev">${ic('right')}</span></button>
+  <button class="li" data-a="go:models">${gly('voice')}<div class="sp"><div class="t">Voice transcription</div><div class="d">${S.whisper?'Whisper small · on device':'Off · recordings kept untranscribed'}</div></div><span class="chev">${ic('right')}</span></button>
+  <div class="li">${gly('key')}<div class="sp"><div class="t">Cloud key</div><div class="d">${S.gen==='gemma'?'Not needed while on device':'Stored in Keychain (sample)'}</div></div></div>
  </div>
  <div class="glabel">On-device privacy</div>
  <div class="list">
-  <div class="li"><div class="sp"><div class="t">Process photos &amp; audio on device only</div></div>${tg(S.priv.local,'priv:local','Process on device only')}</div>
-  <div class="li"><div class="sp"><div class="t">Strip coordinates before cloud</div><div class="d">Used only if a cloud model is on</div></div>${tg(S.priv.cloudstrip,'priv:cloudstrip','Strip coordinates before cloud')}</div>
+  <div class="li">${gly('local')}<div class="sp"><div class="t">Process photos &amp; audio on device only</div></div>${tg(S.priv.local,'priv:local','Process on device only')}</div>
+  <div class="li">${gly('redact')}<div class="sp"><div class="t">Strip coordinates before cloud</div><div class="d">Used only if a cloud model is on</div></div>${tg(S.priv.cloudstrip,'priv:cloudstrip','Strip coordinates before cloud')}</div>
  </div>
  <div class="sec"><h2>Generation history</h2><button class="lnk" data-a="clearhist">Clear</button></div>
- <div class="list">${S.hist.length?S.hist.map(([n,t,d],i)=>`<div class="li"><div class="sp"><div class="t">${esc(n)}</div><div class="d"><span class="num">${esc(d)}</span> · ${esc(t)}</div></div><button class="btn sm line" data-a="restore:${i}">Restore</button></div>`).join(''):`<div class="li sub sm">No history. Drafts you keep stay on this device.</div>`}</div>`;
+ <div class="list">${S.hist.length?S.hist.map(([n,t,d],i)=>`<div class="li"><div class="sp"><div class="t">${esc(n)}</div><div class="d"><span class="num">${esc(d)}</span> · ${esc(t)}</div></div><button class="btn sm line" data-a="restorestyle:${i}">Restore</button></div>`).join(''):`<div class="li sub sm">No history. Drafts you keep stay on this device.</div>`}</div>`;
 
 V['models']=()=>`${backbar()}<h1 style="margin-top:8px">Models &amp; inference</h1><div class="sub sm" style="margin-top:4px">Choose where your words are written.</div>
  <div class="glabel">Note generation</div>
  <div class="list" role="radiogroup" aria-label="Note generation">
-  ${[['gemma','On device · Gemma 3','2.6 GB · works offline · nothing leaves the phone','chip'],['gemini','Cloud · Gemini 2.5 Flash','Richer drafts, faster · text and redacted context are sent','cloud']].map(([k,t,d,i])=>`<button class="li" role="radio" aria-checked="${S.gen===k}" data-a="gen:${k}"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div><span class="radio ${S.gen===k?'on':''}"></span></button>`).join('')}
+  ${[['gemma','On device · Gemma 3','2.6 GB · works offline · nothing leaves the phone','core'],['gemini','Cloud · Gemini 2.5 Flash','Richer drafts, faster · text and redacted context are sent','cloud']].map(([k,t,d,i])=>`<button class="li" role="radio" aria-checked="${S.gen===k}" data-a="gen:${k}">${gly(i)}<div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div><span class="radio ${S.gen===k?'on':''}"></span></button>`).join('')}
  </div>
  ${S.gen==='gemini'?`<div class="warnb" style="margin-top:10px">${ic('cloud','style="width:18px;height:18px"')}<span>Photos and audio stay on the phone. Only text is sent, with ${S.priv.cloudstrip?'coordinates stripped':'<b>coordinates included</b>'}. Every request is listed in Data &amp; Privacy.</span></div>`:''}
  <div class="glabel">Voice transcription</div>
  <div class="list">
-  <div class="li"><span class="ico">${ic('mic')}</span><div class="sp"><div class="t">Whisper · on device</div><div class="d">Small model · 466 MB · 99 languages</div></div>${tg(S.whisper,'whisper','Whisper on-device transcription')}</div>
-  <button class="li" data-a="go:privacy"><span class="ico">${ic('shield')}</span><div class="sp"><div class="t">Processing &amp; redaction</div><div class="d">${pcount()} of 4 protections active</div></div><span class="chev">${ic('right')}</span></button>
+  <div class="li">${gly('voice')}<div class="sp"><div class="t">Whisper · on device</div><div class="d">Small model · 466 MB · 99 languages</div></div>${tg(S.whisper,'whisper','Whisper on-device transcription')}</div>
+  <button class="li" data-a="go:privacy">${gly('redact')}<div class="sp"><div class="t">Processing &amp; redaction</div><div class="d">${pcount()} of 4 protections active</div></div><span class="chev">${ic('right')}</span></button>
  </div>
  <div class="card" style="margin-top:16px"><div class="lbl">THIS MONTH</div><div class="row num" style="margin-top:10px;gap:22px">${[['41','DRAFTS'],['12','TRANSCRIPTS'],[S.gen==='gemma'?'0':'3','CLOUD CALLS']].map(([a,b])=>`<div><div style="font-size:22px">${a}</div><div class="lbl">${b}</div></div>`).join('')}</div></div>
  <p class="lbl" style="margin-top:16px;line-height:1.6">SAMPLE CONFIGURATION · NO API KEY NEEDED · NO MODEL REQUESTS ARE SENT</p>`;
@@ -902,37 +902,40 @@ V['report']=()=>{const logs=[...(S.gen==='gemini'?[['NOW','Cloud model','Draft n
  <div class="card" style="margin-top:18px"><div class="row"><span class="lbl sp">ACCESS EVENTS · 7 DAYS</span><span class="num sm">${logs.length+17}</span></div><div class="week" style="margin-top:10px">${[4,2,5,1,3,6,2].map((h,i)=>`<i style="height:${h*5+4}px;${i===6?'opacity:1;background:var(--acc)':''}"></i>`).join('')}</div><div class="row lbl" style="margin-top:6px;justify-content:space-between">${wkL().map(d=>`<span>${d}</span>`).join('')}</div></div>
  <div class="list" style="margin-top:12px">
   <button class="li" data-a="go:privacy"><span class="ico">${ic('shield')}</span><div class="sp"><div class="t">Privacy protection</div><div class="d"><span class="num">${pcount()}/4</span> active · processing and redaction</div></div><span class="chev">${ic('right')}</span></button>
+  ${li('lock','Private vault',vRead()?'Locked · only your passcode opens it':'IDs, notes and records under their own key','','go:vault')}
+  ${li('eye','What the Agent can read',`${Object.values(X.ag.src).filter(Boolean).length} of 6 sources · never the vault`,'','go:agent-bounds')}
   <button class="li" data-a="go:devices"><span class="ico">${ic('phone')}</span><div class="sp"><div class="t">Device sources</div><div class="d">iPhone 18 Pro · Apple Watch Series 11</div></div><span class="chev">${ic('right')}</span></button>
  </div>
  <div class="sec"><h2>Recent access</h2><span class="lbl">SAMPLE LOG</span></div>
  <div>${logs.map(([t,w,d,i])=>`<div class="log"><span class="tm">${t}</span><div><div class="row"><b class="sm sp" style="font-weight:600">${w}</b>${ic(i,'style="width:15px;height:15px;color:var(--faint)"')}</div><div class="sub sm" style="margin-top:2px">${d}</div></div></div>`).join('')}</div>
  <div class="glabel">Data management</div>
  <div class="list">
-  <button class="li" data-a="go:storage"><span class="ico">${ic('db')}</span><div class="sp"><div class="t">Storage &amp; backup</div><div class="d"><span class="num">1.42 GB</span> · 1,284 entries · 3,906 assets</div></div><span class="chev">${ic('right')}</span></button>
-  <button class="li" data-a="go:export"><span class="ico">${ic('share')}</span><div class="sp"><div class="t">Export notes</div><div class="d">Markdown or JSON archive</div></div><span class="chev">${ic('right')}</span></button>
+  <button class="li" data-a="go:storage">${tPrint(['ginkgo','night','coffee'])}<div class="sp"><div class="t">Storage &amp; backup</div><div class="d"><span class="num">1.42 GB</span> · 1,284 entries · 3,906 assets</div></div><span class="chev">${ic('right')}</span></button>
+  <button class="li" data-a="go:export">${tDoc('md')}<div class="sp"><div class="t">Export notes</div><div class="d">Markdown or JSON archive</div></div><span class="chev">${ic('right')}</span></button>
  </div>`};
 
 V['privacy']=()=>{const g=(t,rows)=>`<div class="glabel">${t}</div><div class="list">${rows.map(([k,tt,d])=>`<div class="li"><div class="sp"><div class="t">${tt}</div><div class="d">${d}</div></div>${tg(S.priv[k],'priv:'+k,tt)}</div>`).join('')}</div>`;const pc=pcount();
- return `${backbar(`<span class="pv ${pc===4?'us':'ai'}">${pc}/4 active</span>`)}<h1 style="margin-top:8px">Privacy dashboard</h1>
+ return `${backbar(`<span class="pv ${pc===4?'us':'nt'}">${pc}/4 active</span>`)}<h1 style="margin-top:8px">Privacy dashboard</h1>
  <div class="row" style="gap:4px;margin-top:14px">${['home','exif','local','cloudstrip'].map(k=>`<i style="flex:1;height:4px;border-radius:2px;background:${S.priv[k]?'var(--ink)':'var(--card2)'}"></i>`).join('')}</div><div class="lbl" style="margin-top:6px">${pc===4?'ALL FOUR PROTECTIONS ON':(4-pc)+' PROTECTION'+(4-pc>1?'S':'')+' OFF · SHOWN ON OVERVIEW'}</div>
  ${g('Location &amp; sharing',[['home','Hide 300 m around home','Fuzzes your home and frequent stays in maps, shares and exports'],['exif','Strip photo EXIF when sharing','Removes camera, time and GPS from shared copies']])}
  ${g('Asset processing',[['local','Process photos &amp; audio on device','Captions and transcripts never upload media'],['cloudstrip','Strip coordinates before cloud','Applies when a cloud model is chosen']])}
  ${g('Backup',[['e2e','End-to-end encrypted backup','iCloud and WebDAV · keys stay in Keychain · not one of the four']])}
+ <div class="glabel">Kept apart</div><div class="list">${li('lock','Private vault','Own passcode · not readable by AI, search or reports','','go:vault')}${li('shield','Agent boundaries','Choose what your Agent may read','','go:agent-bounds')}</div>
  <p class="lbl" style="margin-top:16px;line-height:1.6">PROTOTYPE PREFERENCES ONLY · DEVICE PERMISSIONS ARE NOT CHANGED</p>`};
 
 V['settings']=()=>{const a=ACC[S.acc];const pro=S.mode==='pro';
  const grp=(t,rows)=>`<div class="glabel">${t}</div><div class="list">${rows.map(([i,tt,d,to])=>`<button class="li" data-a="go:${to}"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${tt}</div></div>${d?`<span class="v">${d}</span>`:''}<span class="chev">${ic('right')}</span></button>`).join('')}</div>`;
  return `<h1 style="margin-top:8px">Settings</h1>
- <button class="card prof" style="margin-top:18px" data-a="go:profile"><span class="av">${im('portrait','','s')}</span><span class="sp"><span class="ser" style="font-size:26px;line-height:1">${esc(X.nick)}</span><br><span class="sub sm">Local account · since March 2023</span></span><span class="chev">${ic('right')}</span></button>
+ <button class="card prof" style="margin-top:18px" data-a="go:profile">${portraitOf(X.nick,62)}<span class="sp"><span class="ser" style="font-size:26px;line-height:1">${esc(X.nick)}</span><br><span class="sub sm">Local account · since March 2023</span></span><span class="chev">${ic('right')}</span></button>
  <div class="stats3">${[['1,284','journals'],['24','places'],['96','photos in Nov']].map(([a,b])=>`<div><b>${a}</b><span class="lbl">${b.toUpperCase()}</span></div>`).join('')}</div>
  <div class="glabel">Mode · one journal, two ways to read it</div>
  <div class="modecards" role="radiogroup" aria-label="Mode">${[['life','Lifestyle','Photographs and stories first'],['pro','Pro','Trends, metrics and controls']].map(([k,t,d])=>`<button role="radio" aria-checked="${S.mode===k}" class="${S.mode===k?'on':''}" data-a="mode:${k}"><div class="pv2">${k==='life'?im('ginkgo'):`<svg viewBox="0 0 160 74" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;background:var(--card)"><g fill="var(--ink)" opacity=".2">${[30,44,26,50,38,56,42].map((h,i)=>`<rect x="${14+i*20}" y="${64-h}" width="10" height="${h}" rx="2"/>`).join('')}</g><rect x="134" y="8" width="10" height="56" rx="2" fill="var(--acc)"/></svg>`}</div><div class="tx"><b>${t}</b>${d}</div></button>`).join('')}</div>
  ${grp('Personalization',[['sun','Appearance',`${{light:'Light',dark:'Dark',system:'System'}[S.scheme]} · ${a[0]}`,'appearance']])}
- ${grp('AI',[['pen','Writing tone',S.tone+' · '+X.len,'tone'],['spark','Writing &amp; models','','writing-model'],['chip','Models &amp; inference',S.gen==='gemma'?'On device':'Cloud','models']])}
- ${grp(pro?'Atlas &amp; data':'Data',pro?[['shield','Data &amp; privacy',`${pcount()}/4`,'report'],['phone','Device sources','2','sources'],['star','Lumina Atlas Pro','Jan 2027','subscription']]:[['shield','Data &amp; privacy',`${pcount()}/4`,'report'],['db','Data &amp; storage','1.42 GB','storage'],['check','Daily check-in','12 days','checkin'],['chat','Community &amp; saved','','community'],['sparkles','Note assistant','','assistant-tools'],['star','Lumina Atlas Pro','','subscription']])}
+ ${grp('AI',[['pen','Writing tone',S.tone+' · '+X.len,'tone'],['layers','Writing &amp; models','','writing-model'],['chip','Models &amp; inference',S.gen==='gemma'?'On device':'Cloud','models']])}
+ ${grp(pro?'Atlas &amp; data':'Data',pro?[['shield','Data &amp; privacy',`${pcount()}/4`,'report'],['lock','Private vault','','vault'],['phone','Device sources','2','sources'],['star','Lumina Atlas Pro','Jan 2027','subscription']]:[['shield','Data &amp; privacy',`${pcount()}/4`,'report'],['lock','Private vault','','vault'],['db','Data &amp; storage','1.42 GB','storage'],['moon','Sanctuary &amp; mood diary','','sanctuary'],['check','Daily check-in','12 days','checkin'],['chat','Community &amp; saved','','community'],['notes','Note assistant','','assistant-tools'],['star','Lumina Atlas Pro','','subscription']])}
  ${grp('Language &amp; region',[['globe','App language',LANGS.find(l=>l[0]===LG())[1],'lang'],['pin','Country &amp; region',cName(X.region),'region']])}
- ${grp('Support',[['help','Help &amp; FAQ','','help'],['chat','Send feedback','','feedback'],['share','Share Lumina','','invite'],['star','About Lumina','2.4.1','about']])}
- <div class="foot"><div style="color:var(--ink);display:inline-block">${emblem(28)}</div><div class="lbl" style="margin-top:6px">LUMINA ATLAS 2.4.1 · LOCAL FIRST · ON-DEVICE AI</div></div>
+ ${grp('Support',[['help','Help &amp; FAQ','','help'],['chat','Send feedback','','feedback'],['share','Share Lumina','','invite'],['star','About Lumina','2.8.1','about']])}
+ <div class="foot"><div style="color:var(--ink);display:inline-block">${emblem(28)}</div><div class="lbl" style="margin-top:6px">LUMINA ATLAS 2.8.1 · LOCAL FIRST · ON-DEVICE AI</div></div>
  <button class="signout" data-a="signout">Sign out</button>`};
 
 V['appearance']=()=>`${backbar()}<h1 style="margin-top:8px">Appearance</h1>
@@ -967,25 +970,26 @@ function render(nav){
  const s=S.signedIn?cur():'signin';
  const old=ph.querySelector('.scr:not(.leave)');const cut=dir==='cut',oldTop=old?old.scrollTop:0;if(nav&&old)SCROLLS.set(lastScreen,oldTop);
  const st=!nav&&old&&lastScreen===s?oldTop:nav&&(cut||keepTop)&&lastScreen!==s?SCROLLS.get(s)||0:0;keepTop=false;
- const anim=nav&&!cut&&old&&lastScreen!==null&&lastScreen!==s&&!RM(),zoom=anim?mxZoom(old,s):null,d=zoom?zoom.d:anim?dir:'fade';
+ const anim=nav&&!cut&&old&&lastScreen!==null&&lastScreen!==s&&!RM(),zoom=anim?mxZoom(old,s):null,bloom=anim&&!zoom?mxBloom(old,s):'',d=zoom?zoom.d:bloom||(anim?(s==='album'&&dir==='push'?'fade':dir):'fade'); // the gallery fills the width, so it opens in place
  // a screen you return to by swipe or by photo is shown as you left it, without its entrance
- const fresh=nav&&!cut&&d!=='unzoom';
+ const fresh=nav&&!cut&&d!=='unzoom'&&d!=='unbloom';
  const prevKids=(!nav&&old&&lastScreen===s&&!RM())?[...ph.children].filter(n=>n!==fxLayer&&!n.matches('.fx-ghost,.mxfly,.leave')):null;
  const snap=prevKids?mxMeasure(old):null,strips=prevKids?mxStrips(old):null;
  const wasNav=ph.querySelector(':scope>.nav:not(.fx-ghost)'),wasFab=ph.querySelector(':scope>.fab:not(.fx-ghost)'),arrive=nav&&!RM();
  const cam=s==='camera-life'||s==='camera-pro';
- const heroTop=s==='photo-note'&&entry(S.cur).img;
- const body=(V[s]||(()=>later(s)))();
- const bar=S.signedIn&&hasBar(s)?`<nav class="nav ${arrive&&!wasNav?'mx-in':''}" aria-label="${S.mode==='pro'?'Pro':'Lifestyle'} tabs"><i class="ind"></i>${BAR[S.mode].slice(0,2).map(b=>tabBtn(b,s)).join('')}<button class="shut" data-a="go:${S.mode==='pro'?'camera-pro':'camera-life'}" aria-label="Open camera">${ic('cam')}</button>${BAR[S.mode].slice(2).map(b=>tabBtn(b,s)).join('')}</nav>`:'';
- ph.innerHTML=`<div class="island"></div><div class="sb ${cam||heroTop?'w':s==='world'?'wb':''}" id="sb"><span class="num" style="font-family:Geist">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.3a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="currentColor"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
- <div class="scr ${cam?'full':''} ${heroTop?'top0':''} ${bar?'hasbar':''} ${fresh?'enter':''} ${fresh&&(!anim||d==='fade')?'in-fade':''} ${anim&&d!=='fade'?'in-'+d:''}" id="scr">${body}</div>
- ${s==='assistant-home'?`${qmenu()}<button class="fab ${arrive&&!wasFab?'mx-in':''}" data-a="qm" aria-expanded="${qm}" aria-label="${qm?'Close quick menu':'Open quick menu'}" style="${qm?'transform:rotate(180deg)':''}">${ic(qm?'minus':'plus')}</button>`:''}
+ const heroTop=s==='photo-note'&&entry(S.cur).img,imm=IMM.includes(s),dusk=imm&&s!=='agent';qLeave(s);
+ const body=(V[s]||(()=>later(s)))();if(s==='issue'&&nav)issP=0;
+ const bar=S.signedIn&&hasBar(s)?`<nav class="nav ${arrive&&!wasNav?'mx-in':''}" aria-label="${S.mode==='pro'?'Pro':'Lifestyle'} tabs"><i class="ind"></i>${BAR[S.mode].slice(0,2).map(b=>tabBtn(b,s)).join('')}${S.mode==='pro'?`<button class="agb" data-a="go:agent" aria-label="Lumen, your personal agent${agNew()?', has something to show you':''}">${orb(56)}</button>`:`<button class="shut" data-a="go:camera-life" aria-label="Open camera">${LENS_BTN}</button>`}${BAR[S.mode].slice(2).map(b=>tabBtn(b,s)).join('')}</nav>`:'';
+ if(!/^vault/.test(s))vLock(); // leaving the vault locks it
+ ph.innerHTML=`<div class="sb ${cam||heroTop||dusk?'w':imm?'t':s==='world'?'wb':''}" id="sb"><span class="num" style="font-family:Geist">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.3a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="currentColor"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
+ <div class="scr s-${s} ${cam?'full':''} ${imm?'imm':''} ${heroTop?'top0':''} ${bar?'hasbar':''} ${fresh?'enter':''} ${fresh&&(!anim||d==='fade')?'in-fade':''} ${anim&&d!=='fade'?'in-'+d:''}" id="scr">${body}</div>
+ ${s==='assistant-home'?`${qmenu()}<button class="fab ${arrive&&!wasFab?'mx-in':''}" data-a="qm" aria-expanded="${qm}" aria-label="${qm?'Close quick menu':'Open quick menu'}" style="${qm?'transform:rotate(45deg)':''}">${ic('plus')}</button>`:''}
  ${bar}
- ${sheet==='signout'?`<div class="scrim" data-a="closesheet"><div class="sheet" data-stop="1"><div class="grab"></div><div class="ser" style="font-size:28px;line-height:1.1">Sign out of Alex Rivera?</div><p class="sub sm" style="margin:8px 0 20px">Journals stay on this device under this account. Switching modes and switching accounts are separate.</p><button class="signout" style="margin-top:0" data-a="dosignout">Sign out</button><button class="btn line" style="margin-top:10px" data-a="closesheet">Cancel</button></div></div>`:''}
+ ${sheet==='signout'?`<div class="scrim" data-a="closesheet"><div class="sheet" data-stop="1"><div class="grab"></div><div class="ser" style="font-size:28px;line-height:1.1">Sign out of ${esc(X.nick)}?</div><p class="sub sm" style="margin:8px 0 20px">Journals stay on this device under this account. Switching modes and switching accounts are separate.</p><button class="signout" style="margin-top:0" data-a="dosignout">Sign out</button><button class="btn line" style="margin-top:10px" data-a="closesheet">Cancel</button></div></div>`:''}
  ${flash?'<div class="flash"></div>':''}
- <div class="homeind ${cam?'w':''}"></div>
+ <div class="homeind ${cam||dusk?'w':''}"></div>
  <div class="toast" role="status" aria-live="polite"></div><input type="file" id="afile" accept="audio/*" hidden><input type="file" id="mfile" accept="image/*" hidden>`;
- flash=false;trDom(ph);
+ flash=false;trDom(ph);lumMount();
  const sc=ph.querySelector('.scr:not(.leave)');if(sc){stagger(sc,fresh);if(st)sc.scrollTop=st;if(heroTop){const sb=document.getElementById('sb');const upd=y=>{sb.classList.toggle('w',!(y>440))};sc.addEventListener('scroll',()=>upd(sc.scrollTop),{passive:true});upd(st?sc.scrollTop:0)}}
  lastScreen=s;renderJump();
  if(s==='photo-note'&&editing){const t=document.getElementById('edt');t&&t.focus()}
@@ -994,8 +998,8 @@ function render(nav){
  ph.appendChild(fxLayer);
  if(anim)[[wasNav,'.nav'],[wasFab,'.fab']].forEach(([g,q])=>{if(!g||ph.querySelector(':scope>'+q))return;g.classList.remove('mx-in');g.classList.add('fx-ghost');g.inert=true;g.setAttribute('aria-hidden','true');ph.insertBefore(g,fxLayer);setTimeout(()=>g.remove(),290)});
  if(prevKids)fxDiff(prevKids,snap);else lastAct=null;
- if(anim){old.classList.add('leave','out-'+d);old.classList.remove('in-push','in-pop','in-fade','in-zoom','enter');old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));old.setAttribute('aria-hidden','true');old.inert=true;
-  if(d==='pop'||d==='fade'||d==='unzoom')sc.after(old);else sc.before(old);if(oldTop)old.scrollTop=oldTop;old.addEventListener('animationend',e=>{if(e.target===old)old.remove()});setTimeout(()=>old.remove(),800);if(zoom)mxLand(zoom,sc)}
+ if(anim){old.classList.add('leave','out-'+d);old.classList.remove('in-push','in-pop','in-fade','in-zoom','in-bloom','in-unbloom','enter');old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));old.setAttribute('aria-hidden','true');old.inert=true;
+  if(d==='pop'||d==='fade'||d==='unzoom'||d==='unbloom')sc.after(old);else sc.before(old);if(oldTop)old.scrollTop=oldTop;old.addEventListener('animationend',e=>{if(e.target===old)old.remove()});setTimeout(()=>old.remove(),800);if(zoom)mxLand(zoom,sc)}
  dir='fade';mxFrom=null;
 }
 const RM=()=>document.documentElement.dataset.motion==='reduced';
@@ -1006,7 +1010,7 @@ const RM=()=>document.documentElement.dataset.motion==='reduced';
    new items rise in, changed text fades in, and closed overlays play an exit. */
 const fxLayer=document.createElement('div');fxLayer.className='fxl';fxLayer.setAttribute('aria-hidden','true');
 let lastAct=null,mxPairs=[];
-const FXIGN=/^(fx-.*|mx-.*|rv|in|ok|enter|in-fade|in-push|in-pop|knobbed|bump)$/;
+const FXIGN=/^(fx-.*|mx-.*|rv|in|ok|enter|in-fade|in-push|in-pop|in-bloom|in-unbloom|knobbed|bump)$/;
 const ONC=/^(on|done|sel|act|active|open|cur|liked|fav|acc|checked|playing|pl|busy)$/;
 const STA=['aria-pressed','aria-checked','aria-selected','aria-expanded','aria-current'];
 // the diff asks for the same few class strings thousands of times, so each is parsed once (treat the arrays as read-only)
@@ -1033,7 +1037,7 @@ function fxDiff(prev,snap){
   g.addEventListener('animationend',e=>{if(e.target===g)g.remove()});setTimeout(()=>g.remove(),600)})});
  fxWalk(now,prev,false,reverts,marks);
  // the control that was just pressed answers with a squeeze, unless it already animates
- if(lastAct){const c=fxSame(lastAct)[lastAct.i];if(c&&!marks.some(m=>m[0]===c))marks.push([c,'fx-act'])}
+ if(lastAct){const c=fxSame(lastAct)[lastAct.i];if(c&&SPARK.test(c.dataset.a)&&lit(c)>lastAct.n)mxSpark(c);if(c&&!marks.some(m=>m[0]===c))marks.push([c,'fx-act'])}
  lastAct=null;
  if(snap)mxGlide(mxPairs,snap);mxSnap=null;
  fxApply(reverts,marks);
@@ -1117,8 +1121,8 @@ function afterRender(sc,nav,top){
 const tabBtn=([k,l,i],s)=>`<button class="tab ${s===k?'on':''}" data-a="tab:${k}" ${s===k?'aria-current="page"':''}>${ic(i)}${l}</button>`;
 
 const GROUPS=SECTIONS.map(([t,l])=>[t,l.map(x=>x[0])]);
-const proOnly=['summary','light-index','camera-pro','writing-model','health','favorites','fitness','run','devices','sessions','footprints','locations','pro-journal','ideas','editor-pro','draft','share-pro','past','subscription','support-plan'].concat([0,1,2,3,4].map(i=>'trend-'+i),[0,1,2,3].map(i=>'training-'+i),[...Array(10)].map((_,i)=>'spot-'+i),[0,1,2].map(i=>'memo-'+i));
-const lifeOnly=['assistant-home','camera-life','map','journal-calendar','editor-life','assistant-tools','assistant-chat'];
+const proOnly=['summary','light-index','camera-pro','writing-model','health','favorites','fitness','run','devices','sessions','footprints','locations','pro-journal','ideas','editor-pro','draft','share-pro','past','subscription','support-plan'].concat([0,1,2,3,4].map(i=>'trend-'+i),[0,1,2,3,4].map(i=>'training-'+i),['agent','agent-bounds','conn'],[...Array(10)].map((_,i)=>'spot-'+i),[0,1,2].map(i=>'memo-'+i));
+const lifeOnly=['assistant-home','camera-life','map','journal-calendar','editor-life','assistant-tools','assistant-chat','sanctuary','mood-check','mood-diary','breathe','let-go'];
 const ORDER=GROUPS.flatMap(g=>g[1]);
 const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d==='l'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
 let openSec=null;
@@ -1126,7 +1130,7 @@ function renderJump(){
  const c=S.signedIn?cur():'signin',ix=ORDER.indexOf(c);const si=SECTIONS.findIndex(x=>x[1].some(y=>y[0]===c));if(openSec===null||renderJump.last!==c){openSec=si;renderJump.last=c}
  const J=document.getElementById('jump'),pos=`${ix<0?'<b>—</b>':'<b>'+String(ix+1).padStart(2,'0')+'</b>'} / ${ORDER.length}${ix<0?'':' · '+LABEL[c][1]}`;
  if(!J.firstChild)J.innerHTML=`<div class="toc-h"><span class="pos">${pos}</span><button class="step" type="button" data-step="-1" aria-label="Previous screen">${arrow('l')}</button><button class="step" type="button" data-step="1" aria-label="Next screen">${arrow('r')}</button></div>
- <div class="toc-s">${SECTIONS.map(([t,l],gi)=>`<div class="tsec ${openSec===gi?'open':''} ${si===gi?'has':''}"><button class="tsh" type="button" data-sec="${gi}" aria-expanded="${openSec===gi}"><i>${['I','II','III','IV','V','VI','VII','VIII','IX','X'][gi]}</i><span class="sp">${t}</span><span class="cnt2">${l[0][1]}${l[1]?'–'+l[l.length-1][1]:''}</span><span class="pm">${ic('plus')}</span></button><div class="tsb"><div><div class="toc-g">${l.map(([sc,pn,nm])=>`<button type="button" class="tr ${c===sc?'on':''}" data-j="${sc}" ${c===sc?'aria-current="true"':''}><span class="no">${pn}</span><span>${nm}</span><span class="go">${arrow('r')}</span></button>`).join('')}</div></div></div></div>`).join('')}</div>`;
+ <div class="toc-s">${SECTIONS.map(([t,l],gi)=>`<div class="tsec ${openSec===gi?'open':''} ${si===gi?'has':''}"><button class="tsh" type="button" data-sec="${gi}" aria-expanded="${openSec===gi}"><i>${['I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][gi]}</i><span class="sp">${t}</span><span class="cnt2">${l[0][1]}${l[1]?'–'+l[l.length-1][1]:''}</span><span class="pm">${ic('plus')}</span></button><div class="tsb"><div><div class="toc-g">${l.map(([sc,pn,nm])=>`<button type="button" class="tr ${c===sc?'on':''}" data-j="${sc}" ${c===sc?'aria-current="true"':''}><span class="no">${pn}</span><span>${nm}</span><span class="go">${arrow('r')}</span></button>`).join('')}</div></div></div></div>`).join('')}</div>`;
  else{
   const p=J.querySelector('.pos');if(renderJump.pos!==pos){p.innerHTML=pos;fxPlay(p,'fx-txt')}
   const key=c+'|'+openSec;if(renderJump.key!==key){renderJump.key=key;
@@ -1137,7 +1141,7 @@ function renderJump(){
  motionUI();setSeg('c-mode',S.mode);setSeg('c-dark',dark?'dark':'light');
 }
 function setSeg(id,v){const g=document.getElementById(id);g.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});const on=g.querySelector('button.on'),k=g.querySelector('.knob');if(on){k.style.left=on.offsetLeft+'px';k.style.width=on.offsetWidth+'px'}}
-const isTabAny=s=>[...BAR.life,...BAR.pro].some(b=>b[0]===s);
+const isTabAny=s=>s==='agent'||BAR[S.mode].some(b=>b[0]===s);
 function jumpTo(sc){S.signedIn=true;
  if(proOnly.includes(sc))S.mode='pro';if(lifeOnly.includes(sc))S.mode='life';
  const r=root();
@@ -1145,7 +1149,8 @@ function jumpTo(sc){S.signedIn=true;
  const was=ORDER.indexOf(cur());dir=ORDER.indexOf(sc)>=was?'push':'pop';
  if(sc==='signin'){S.signedIn=false;S.stack=[root()];sheet=null;qm=false;save();render(true);return}
  const extra={'world':[S.mode==='pro'?'footprints':'map'],'keywords':['journal-calendar'],'find':['journal-calendar'],'week':['journal-calendar'],'editor-life':['photo-note'],'sync-conflict':['entry-detail'],'sources':['entry-detail'],'audio':['capture-hub'],'gallery':['share-pro'],'tags':['editor-life'],'event':['organize'],'post-options':['community'],'collection5':['community'],'later5':['community','collection5'],'saved5':['community','collection5'],'less5':['community','collection5'],'assistant-chat':['assistant-tools'],'favorites':['health'],'run':['fitness'],'devices':['fitness'],'sessions':['fitness'],'locations':['footprints'],'ideas':['pro-journal'],'editor-pro':['pro-journal'],'draft':['writing-model'],'share-pro':['editor-pro'],'past':['share-pro'],'profile':['settings'],'tone':['settings'],'lang':['settings'],'region':['settings'],'storage':['settings','report'],'export':['settings','report'],'subscription':['settings'],'support-plan':['settings','subscription'],'about':['settings'],'help':['settings'],'feedback':['settings'],'invite':['settings','about'],'media':['assistant-home'],'voice':['assistant-home'],'stars':['assistant-home'],'todos':['assistant-home'],'checkin':['assistant-home'],'community':['assistant-home'],'album':['assistant-home'],'tree-hole':['assistant-home'],'walk':['map'],'map':[],'journal-calendar':[],'footprints':[],'fitness':[],'health':['summary'],'pro-journal':['summary'],'assistant-tools':['assistant-home'],'thread':['threads'],'light-index':['summary'],'issue':[r],'marks':[r]};if(sc==='marks'){X.mk=0;X.mkok=''}
- if(/^trend-/.test(sc))extra[sc]=['health'];if(/^training-/.test(sc))extra[sc]=['fitness','sessions'];if(/^spot-/.test(sc))extra[sc]=['footprints'];if(/^memo-/.test(sc))extra[sc]=['pro-journal'];
+ Object.assign(extra,{fitness:['summary'],run:['summary','fitness'],devices:['summary','fitness'],sessions:['summary','fitness'],'camera-pro':['pro-journal'],agent:['summary'],'agent-bounds':['summary','agent'],sanctuary:['assistant-home'],'mood-check':['assistant-home','sanctuary'],'mood-diary':['assistant-home','sanctuary'],breathe:['assistant-home','sanctuary'],'let-go':['assistant-home','sanctuary'],week:S.mode==='pro'?['summary']:['journal-calendar'],'month-report':S.mode==='pro'?['summary']:['journal-calendar'],'cover-studio':['week'],vault:['settings','report'],'vault-item':['settings','vault'],community:S.mode==='pro'?[]:['assistant-home'],picks:['community'],compose:['community'],conn:['summary','devices']});
+ if(/^trend-/.test(sc))extra[sc]=['health'];if(/^training-/.test(sc))extra[sc]=['summary','sessions'];if(/^spot-/.test(sc))extra[sc]=['footprints'];if(/^memo-/.test(sc))extra[sc]=['pro-journal'];
  Object.assign(parents,extra);if(sc==='tags')X.tagFor='life';if(/^trend-(\d)/.test(sc))X.trend=+sc.slice(6);
  S.stack=[...(parents[sc]||[root()]).filter(x=>x!==sc),sc];if(S.stack.length>1&&S.stack[0]!==root()&&!isTabAny(S.stack[0]))S.stack.unshift(root());sheet=null;qm=false;save();render(true)}
 document.getElementById('jump').addEventListener('click',e=>{const sh=e.target.closest('[data-sec]');if(sh){const g=+sh.dataset.sec;openSec=openSec===g?-1:g;document.querySelectorAll('.tsec').forEach((n,k)=>{n.classList.toggle('open',k===openSec);n.querySelector('.tsh').setAttribute('aria-expanded',k===openSec)});return}
@@ -1154,7 +1159,7 @@ document.getElementById('jump').addEventListener('click',e=>{const sh=e.target.c
 document.getElementById('c-mode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.mode)return;S.mode=b.dataset.v;if(cur()!=='settings')S.stack=[root()];save();render(true)};
 document.getElementById('c-motion').onclick=e=>{const b=e.target.closest('button');if(!b)return;motionSet(b.dataset.v)};
 document.getElementById('c-dark').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.scheme=b.dataset.v;save();themeSwap(()=>render())};
-document.getElementById('c-reset').onclick=()=>{S=DEF();S.x=XDEF();qm=false;sheet=null;editing=false;save();render(true)};
+document.getElementById('c-reset').onclick=e=>{const b=e.target;if(vAny()&&!b.dataset.sure){b.dataset.sure=1;b.textContent='This also erases the private vault. Reset?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Reset demo data'},4000);return}delete b.dataset.sure;b.textContent='Reset demo data';resetAll();save();render(true)};
 
 let vt=null;
 const A={
@@ -1192,7 +1197,7 @@ const A={
  sel:i=>{S.sel=+i;save();render();const c=document.getElementById('chart');c&&c.focus({preventScroll:true})},
  tone:t=>{S.tone=t;save();render()},
  savedraft:()=>{S.hist.unshift(['Evening run',S.tone,'Nov 15 · 20:04']);S.hist=S.hist.slice(0,6);save();render();toast('Draft saved · '+S.tone)},
- restore:i=>{S.tone=S.hist[i][1];save();render();toast('Restored the '+S.tone+' style')},
+ restorestyle:i=>{S.tone=S.hist[i][1];save();render();toast('Restored the '+S.tone+' style')},
  clearhist:()=>{S.hist=[];save();render()},
  gen:k=>{S.gen=k;save();render();toast(k==='gemma'?'Notes are written on this device':'Cloud model on. Each request will be logged')},
  whisper:()=>{S.whisper=!S.whisper;save();render()},
@@ -1213,7 +1218,7 @@ ph.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;
  if(t.dataset.a==='closesheet'&&e.target.closest('[data-stop]')&&!e.target.closest('button'))return;
  const v=t.dataset.a,i=v.indexOf(':'),k=i<0?v:v.slice(0,i),arg=i<0?undefined:v.slice(i+1);
- mxFrom=t;lastAct={k:fxKey(t)};lastAct.i=fxSame(lastAct).indexOf(t);
+ mxFrom=t;lastAct={k:fxKey(t),n:lit(t)};lastAct.i=fxSame(lastAct).indexOf(t);
  A[k]&&A[k](arg);
  // actions that don't re-render (toasts, file pickers, copy) still answer the press
  if(lastAct&&t.isConnected)fxPlay(t,'fx-act');lastAct=null;

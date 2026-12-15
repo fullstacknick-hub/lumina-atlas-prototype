@@ -1,7 +1,13 @@
 /* ---------- motion, part two ----------
    render() and fxDiff() call into these. Anything that plays by itself checks RM() first;
    drags stay available under "reduce motion" because the finger drives them. */
-const EASE='cubic-bezier(.16,1,.3,1)';
+/* --- springs: solved once, then handed to CSS and WAAPI as linear() curves ---
+   z is the damping ratio. 1 never overshoots; lower swings further past the end before it settles. */
+const spring=(z,n=44)=>{const s=[];for(let i=0;i<=n;i++){const t=i/n;let x;if(z>=1){const w=9.2;x=1-Math.exp(-w*t)*(1+w*t)}else{const w=6.9/z,d=w*Math.sqrt(1-z*z);x=1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))}s.push(+(i===n?1:x).toFixed(4))}return `linear(${s.join(',')})`};
+const SPR=CSS.supports('animation-timing-function','linear(0,1)')?{glide:spring(1),soft:spring(.86),snap:spring(.7),pop:spring(.5)}:{glide:'cubic-bezier(.16,1,.3,1)',soft:'cubic-bezier(.2,1.05,.3,1)',snap:'cubic-bezier(.34,1.3,.64,1)',pop:'cubic-bezier(.34,1.56,.64,1)'};
+[document.documentElement,ph].forEach(n=>{n.style.setProperty('--spring',SPR.snap);n.style.setProperty('--out',SPR.glide);n.style.setProperty('--soft',SPR.soft);n.style.setProperty('--pop',SPR.pop)});
+const EASE=SPR.glide;
+
 const mxK=()=>ph.offsetWidth/ph.getBoundingClientRect().width||1; // the phone may be scaled to fit
 const mxA=(el,kf,o)=>RM()||!el.animate?null:el.animate(kf,{easing:EASE,...o});
 
@@ -9,7 +15,7 @@ const mxA=(el,kf,o)=>RM()||!el.animate?null:el.animate(kf,{easing:EASE,...o});
 let mxFrom=null,mxOrigin=null;
 // called before the DOM is replaced; decides whether this navigation can be a zoom
 function mxZoom(old,s){
- const from=mxFrom;mxFrom=null;
+ const from=mxFrom;
  if(dir==='push'&&s==='photo-note'){
   mxOrigin=null;const g=from&&old.contains(from)&&entry(S.cur).img&&from.querySelector('img.lz');if(!g)return null;
   const box=g.parentElement,r=box.getBoundingClientRect();if(r.width<30)return null;
@@ -19,6 +25,13 @@ function mxZoom(old,s){
   const g=old.querySelector('.hero img');if(!g)return null;
   return {d:'unzoom',src:g.getAttribute('src'),r:g.parentElement.getBoundingClientRect(),rad:'0px',pos:g.style.objectPosition,old:g}}
  return null}
+/* --- full-screen rooms open out of the thing you touched, and close back into it --- */
+const BLOOM=['agent','sanctuary','breathe','let-go','camera-life','camera-pro'],mxOrg={};
+function mxBloom(old,s){const set=o=>Object.entries(o).forEach(([k,v])=>ph.style.setProperty(k,v));
+ if(dir==='push'&&BLOOM.includes(s)){const f=mxFrom&&mxFrom.isConnected?mxFrom.querySelector('.lens')||mxFrom:null;delete mxOrg[s];if(!f)return '';const b=ph.getBoundingClientRect(),k=mxK(),r=f.getBoundingClientRect();if(r.width<20)return '';
+  const px=v=>Math.max(0,v*k).toFixed(1)+'px',rad=f.matches('.agb,.lens')?'60px':getComputedStyle(f).borderTopLeftRadius||'20px';
+  set(mxOrg[s]={'--bt':px(r.top-b.top),'--bl':px(r.left-b.left),'--bb':px(b.bottom-r.bottom),'--brt':px(b.right-r.right),'--brd':rad});mxOrg[s].from=lastScreen;return 'bloom'}
+ const o=dir==='pop'&&mxOrg[lastScreen];if(o&&o.from===s){const{from,...v}=o;set(v);return 'unbloom'}return ''}
 // called once the new screen is laid out
 function mxLand(z,sc){
  let g;if(z.d==='zoom')g=sc.querySelector('.hero img');
@@ -83,10 +96,18 @@ function mxWords(el){
  setTimeout(()=>{if(el.isConnected)el.textContent=t},1500)}
 
 /* --- after every render --- */
-let mxFocus=null;
+let mxFocus=null,mxTab=null;
 function mxAfter(sc,nav,top){
  if(!sc)return;
+ if(cur()==='agent')agDeck(sc);
+ // the page title moves up into the bar once it has scrolled away
+ const tb=sc.querySelector(':scope>.bar'),h=tb&&sc.querySelector(':scope>h1');if(h){const t=document.createElement('span');t.className='mx-ttl';t.textContent=h.textContent;t.setAttribute('aria-hidden','true');tb.appendChild(t);const at=h.offsetTop+h.offsetHeight-46,f=()=>t.classList.toggle('mx-on',sc.scrollTop>at);sc.addEventListener('scroll',f,{passive:true});f()}
+ // moving between tabs slides a little in the direction you moved
+ const ti=BAR[S.mode].findIndex(x=>x[0]===lastScreen);if(nav){if(ti>=0&&mxTab&&mxTab[0]===S.mode&&mxTab[1]!==ti&&sc.classList.contains('in-fade')){sc.classList.add('mx-dirx');sc.style.setProperty('--dx',ti>mxTab[1]?1:-1)}
+  const ind=ph.querySelector(':scope>.nav>.ind');if(ti>=0&&mxTab&&mxTab[1]!==ti&&ind)mxA(ind,[{scale:'1 1'},{scale:'1.34 .86',offset:.22},{scale:'1 1'}],{duration:620,easing:'ease-out'});mxTab=ti>=0?[S.mode,ti]:mxTab}
  const bar=sc.querySelector('.bar');if(bar){const f=y=>bar.classList.toggle('mx-stuck',y>6);sc.addEventListener('scroll',()=>f(sc.scrollTop),{passive:true});f(top)}
+ // the quick-menu button steps out of the way while you read down
+ const fb=ph.querySelector(':scope>.fab:not(.fx-ghost)');if(fb&&!qm){let y0=top;sc.addEventListener('scroll',()=>{const y=sc.scrollTop;if(Math.abs(y-y0)>10){fb.classList.toggle('mx-tuck',y>y0&&y>120);y0=y}},{passive:true})}
  if(nav)mxFocus=null;const fo=sc.querySelector('.focus');if(fo&&mxFocus)Object.assign(fo.style,mxFocus);
  mxEdge.classList.toggle('on',mxCanBack())}
 // a blocked submit shakes the field it is about
@@ -134,6 +155,31 @@ function mxEnd(e){const d=mxD;if(!d||e.pointerId!==d.id||d.settle)return;if(!d.o
  mxTween(300,p=>{if(mxD!==d)return false;if(!d.el.isConnected){mxStop(d);return false}mxMove(d,from+(to-from)*p);if(p===1)fin()})}
 addEventListener('pointerup',mxEnd);addEventListener('pointercancel',mxEnd);
 
+/* --- horizontal strips: drag with a mouse, as a finger would --- */
+// one glide at a time per strip; snapping is off while it runs so the two never fight
+let mxSn=0;
+function mxSlide(el,to,ms=420){const from=el.scrollLeft,run=el._slide=++mxSn,end=()=>{el._slide=0;el.style.scrollSnapType=''};
+ if(RM()||Math.abs(to-from)<1){el.scrollLeft=to;end();return}el.style.scrollSnapType='none';
+ mxTween(ms,p=>{if(el._slide!==run)return false;el.scrollLeft=from+(to-from)*p;if(p===1)end()})}
+let mxS=null,mxSlid=false;
+const mxStripAt=t=>{for(let n=t;n&&n!==ph;n=n.parentElement)if(n.matches(MXSTRIP+',.hscr')&&n.scrollWidth>n.clientWidth+2&&/auto|scroll/.test(getComputedStyle(n).overflowX))return n;return null};
+ph.addEventListener('pointerdown',e=>{mxSlid=false;mxS=null;if(e.pointerType!=='mouse'||e.button>0||mxD||e.target.closest('input,textarea,select,.cmap'))return;
+ const el=mxStripAt(e.target);if(!el)return;el._slide=0;mxS={el,x:e.clientX,y:e.clientY,from:el.scrollLeft,k:mxK(),t:e.timeStamp,last:e.clientX,v:0,on:false,id:e.pointerId}});
+addEventListener('pointermove',e=>{const d=mxS;if(!d||e.pointerId!==d.id)return;if(!d.el.isConnected||!(e.buttons&1)){mxS=null;return}
+ const dx=(e.clientX-d.x)*d.k,dy=(e.clientY-d.y)*d.k;if(!d.on){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){mxS=null;return}if(Math.abs(dx)<6)return;d.on=mxSlid=true;d.el.style.scrollSnapType='none';d.el.classList.add('mx-grab');getSelection()?.removeAllRanges()}
+ const dt=Math.max(1,e.timeStamp-d.t);d.v=d.v*.6+(e.clientX-d.last)*d.k/dt*.4;d.last=e.clientX;d.t=e.timeStamp;d.el.scrollLeft=d.from-dx;d.over=d.from-dx-d.el.scrollLeft});
+function mxSlideEnd(e){const d=mxS;if(!d||e.pointerId!==d.id)return;mxS=null;if(!d.on)return;const el=d.el;el.classList.remove('mx-grab');el.style.scrollSnapType='';
+ // pulled past its end: a strip can offer what comes next
+ if(el.dataset.pull&&Math.abs(d.over||0)>56&&e.type==='pointerup'){const a=el.dataset.pull.split('|')[d.over<0?0:1];if(a){const i=a.indexOf(':');A[a.slice(0,i)](a.slice(i+1));return}}
+ const still=e.timeStamp-d.t>70,max=el.scrollWidth-el.clientWidth;let to=Math.max(0,Math.min(max,el.scrollLeft-(still?0:Math.max(-2.2,Math.min(2.2,d.v))*230)));
+ if(getComputedStyle(el).scrollSnapType!=='none'){const r=el.getBoundingClientRect(),pad=parseFloat(getComputedStyle(el).scrollPaddingLeft)||0,at=[...el.children].map(c=>Math.max(0,Math.min(max,(c.getBoundingClientRect().left-r.left)*d.k+el.scrollLeft-pad)));
+  if(el.id==='iss'){const n=Math.round(d.from/el.clientWidth),m=el.scrollLeft-d.from;issGo(Math.abs(m)>el.clientWidth*.22||Math.abs(d.v)>.45&&!still?n+Math.sign(m):n);return}
+  to=at.reduce((b,x)=>Math.abs(x-to)<Math.abs(b-to)?x:b,at[0]||0)}
+ mxSlide(el,to)}
+addEventListener('pointerup',mxSlideEnd);addEventListener('pointercancel',mxSlideEnd);
+// letting go of a drag on top of a card must not open it
+addEventListener('click',e=>{if(mxSlid&&e.detail){e.stopPropagation();e.preventDefault()}mxSlid=false},true);
+
 /* --- appearance and accent open outward from the tap --- */
 let mxPt=null;addEventListener('pointerdown',e=>{mxPt={x:e.clientX,y:e.clientY,t:performance.now()}},true);
 function themeSwap(fn){
@@ -149,3 +195,17 @@ function motionUI(){setSeg('c-motion',RM()?'reduced':'full');document.getElement
 function motionSet(v){try{localStorage.setItem('lumina-motion',v)}catch(_){}
  document.documentElement.dataset.motion=v;if(atOn)atStop();render(true)}
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',motionUI);
+
+/* --- surfaces lean towards the finger --- */
+const TILT='.cover,.memory,.jc,.sanc,.qroom,.agmc,.insp>button,.rcv,.pkc,.stgrid>button,.lookb button,.qwarm button,.tpg button';let mxT=null;
+const mxUntilt=()=>{if(!mxT)return;mxT.classList.remove('mx-tilt');mxT=null};
+ph.addEventListener('pointerdown',e=>{if(RM()||e.button>0)return;const t=e.target.closest(TILT);if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,a=r.width>200?5:8;t.style.setProperty('--rx',(-y*a).toFixed(2)+'deg');t.style.setProperty('--ry',(x*a).toFixed(2)+'deg');t.classList.add('mx-tilt');mxT=t},{passive:true});
+['pointerup','pointercancel','scroll'].forEach(t=>addEventListener(t,mxUntilt,{passive:true,capture:true}));
+
+/* --- a yes gives off a little light --- */
+const SPARK=/^(fav|like|mylike|todo|checkin|rx|linkas|save)/;
+const lit=el=>onness(el)+el.matches('.done')+el.querySelectorAll('.on,.done').length; // how "yes" a control looks; a spark needs it to go up
+function mxSpark(el){if(RM()||!el)return;const b=ph.getBoundingClientRect(),k=mxK(),r=(el.querySelector('svg')||el).getBoundingClientRect(),x=(r.left+r.width/2-b.left)*k,y=(r.top+r.height/2-b.top)*k;
+ const ring=document.createElement('s');ring.className='mx-ring';ring.style.left=x+'px';ring.style.top=y+'px';fxLayer.appendChild(ring);ring.animate([{scale:.3,opacity:.7},{scale:1.5,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>ring.remove();
+ for(let i=0;i<9;i++){const n=document.createElement('s'),a=i/9*6.283+Math.random()*.5,d=24+Math.random()*20,z=3+Math.random()*3.5;n.className='mx-fleck';Object.assign(n.style,{left:x+'px',top:y+'px',width:z+'px',height:z+'px',background:['var(--acc)','#ffb45c','#ffe2a8'][i%3]});fxLayer.appendChild(n);
+  n.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(${(Math.cos(a)*d).toFixed(1)}px,${(Math.sin(a)*d).toFixed(1)}px) scale(1)`,opacity:1,offset:.55},{transform:`translate(${(Math.cos(a)*d*1.16).toFixed(1)}px,${(Math.sin(a)*d*1.16+9).toFixed(1)}px) scale(0)`,opacity:0}],{duration:620+Math.random()*200,easing:'cubic-bezier(.15,.8,.35,1)'}).onfinish=()=>n.remove()}}

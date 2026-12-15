@@ -26,13 +26,17 @@ Object.assign(P,{
 });
 
 /* ---------- extra state ---------- */
-const XDEF=()=>({calView:'month',calSel:'Nov 15',kq:'',khist:['coffee','river','library'],fsort:'Newest',fq:'',
+const XDEF=()=>({wk:0,calM:10,rpM:10,fold:{},rep:{},cv:{kind:'w',obj:'mag'},pcf:'mat',issF:'none',body:{h:'',w:'',unit:'cm'},
+ myposts:[],dr:{cap:'',img:null,loc:'',place:false},picks:{on:false,topics:[],time:'08:00'},vauto:60,vcloud:false,
+ ag:{src:{journal:true,photos:true,places:true,health:true,workouts:true,history:true},kept:[],gone:[],fix:{},chat:[],tab:'today'},
+ conn:{apple:{on:true,dir:'in',w:true,r:true,h:true},garmin:{on:true,dir:'in',w:true,r:true,h:true},komoot:{on:true,dir:'in',w:true,r:true,h:false}},connId:'strava',wst:{},
+ moods:null,calView:'month',calSel:'Nov 15',kq:'',khist:['coffee','river','library'],fsort:'Newest',fq:'',
  todos:[{t:'Fix the desk lamp',d:false},{t:'Mail the postcards to Grandma',d:true},{t:'Pick a sunny day for a bike ride',d:false},{t:'Print the ginkgo photo, 5×7',d:false}],
  tl:{},tend:{},thide:[],thr:0,mapT:null,quiet:false,ckd:10,pc:{id:'e0',to:'Grandma',msg:null,flip:false},pcPlace:true,sent:[],iss:0,issNote:'',lix:'e0',mk:0,mkok:'',
  sdraft:{b:'',by:'date',date:'2026-12-24',place:'North Park'},
  seals:[{by:'date',on:'2026-11-15',made:'2026-11-01',b:'By the time you read this the ginkgos will have turned. Did you go and look, or did you only mean to?'},{by:'place',on:'Old Library',made:'2026-11-06',b:'Third table from the tall window. You said you would finish the book here. Sit down and read one chapter before you take a photo.'},{by:'date',on:'2027-03-01',made:'2026-11-08',b:'Is the lamp fixed yet?'}],
  ck:30,checked:false,media:[],rec:false,recT:0,linked:{photos:true,voice:true,loc:true,text:true},cover:'night',
- tags:{life:['rain','café','window'],pro:['run','river','evening']},tagFor:'life',comTab:'near',follow:['Mina'],liked:[],later:[],saved:[],hidden:[],post:0,
+ tags:{life:['rain','café','window'],pro:['run','river','evening']},tagFor:'life',comTab:'you',follow:['Mina'],liked:[],later:[],saved:[],hidden:[],post:0,
  wh:'All',whispers:[],titleIdx:0,chatTone:'Warm',chat:[],favs:{steps:true,hr:true,sleep:true},tsel:[6,6,6,6,6],trend:0,devPri:'Apple Watch',
  fp:'map',fpq:'',locq:'',spot:0,train:0,memo:0,lang:'en',region:'US',wsel:null,len:'Medium',
  share:{ig:true,th:true,long:false,gpx:false},past:[],plan:'annual',faq:0,fb:{s:'Good',t:''},conflict:null,
@@ -46,8 +50,8 @@ const seg2=(items,cur,act,style='')=>`<div class="seg" style="${style}">${items.
 const H=(t,sub='',right='')=>`${backbar(right)}<h1 style="margin-top:6px">${t}</h1>${sub?`<p class="sub sm" style="margin:6px 0 0">${sub}</p>`:''}`;
 const TH=(t,sub='',right='')=>`<div class="row" style="padding-top:8px;align-items:flex-end"><div class="sp"><h1>${t}</h1>${sub?`<div class="sub sm" style="margin-top:4px">${sub}</div>`:''}</div>${right}</div>`;
 const li=(i,t,d='',v='',to='',extra='')=>`<button class="li" ${to?`data-a="${to}"`:''}>${i?`<span class="ico">${ic(i)}</span>`:''}<div class="sp"><div class="t">${t}</div>${d?`<div class="d">${d}</div>`:''}</div>${v?`<span class="v">${v}</span>`:''}${extra}${to?`<span class="chev">${ic('right')}</span>`:''}</button>`;
-const erow=(e,extra='')=>`<button class="li" data-a="open:${e.id}">${e.img?pf(e.img,'width:52px;height:52px;border-radius:12px;flex:none'):`<span class="txtthumb">${esc(e.title[0])}</span>`}<div class="sp"><div class="t ser" style="font-size:19px;line-height:1.15">${esc(e.title)}</div><div class="d">${e.d} · ${esc(e.loc.split(' · ')[0])}${extra}</div></div><span class="chev">${ic('right')}</span></button>`;
-const byId=id=>S.entries.find(e=>e.id===id);
+const erow=(e,extra='')=>`<button class="li" data-a="open:${e.id}">${e.img?pf(e.img,'width:52px;height:52px;border-radius:12px;flex:none'):tNote(e)}<div class="sp"><div class="t ser" style="font-size:19px;line-height:1.15">${esc(e.title)}</div><div class="d">${e.d} · ${esc(e.loc.split(' · ')[0])}${extra}</div></div><span class="chev">${ic('right')}</span></button>`;
+const byId=id=>S.entries.find(e=>e.id===id)||S.arch.find(e=>e.id===id);
 const cover=(k,kicker,title,sub,h=220)=>`<div class="pf cov" style="height:${h}px">${im(k)}<div class="covsh"></div><div class="covt"><div class="lbl" style="color:rgba(255,255,255,.78)">${kicker}</div><div class="ser" style="font-size:30px;line-height:1.05;margin-top:4px">${title}</div>${sub?`<div class="sm" style="opacity:.88;margin-top:6px">${sub}</div>`:''}</div></div>`;
 const chk=on=>`<span class="ck ${on?'on':''}">${ic('check')}</span>`;
 const radio=on=>`<span class="radio ${on?'on':''}"><i></i></span>`;
@@ -57,14 +61,16 @@ const radio=on=>`<span class="radio ${on?'on':''}"><i></i></span>`;
 const ATL=E0.filter(e=>e.img).map(e=>[e.id]).reverse();
 const atXY=id=>placeXY(placeKey((byId(id)||E0.find(e=>e.id===id)).loc)||'park');
 let atOn=false;
-const mapT=()=>X.mapT===null?ATL.length-1:X.mapT;
+// always a position on the timeline, whatever was saved
+const atFit=t=>Math.max(0,Math.min(ATL.length-1,t));
+const mapT=()=>Number.isFinite(X.mapT)?atFit(X.mapT):ATL.length-1;
 const atIcon=()=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="${atOn?'M7 5h3.6v14H7zM13.4 5H17v14h-3.6z':'M8 5l11 7-11 7z'}"/></svg>`;
 // light at each hour: [hour, r,g,b, strength]; positions between pins blend, so playback never strobes
 const SKY=[[5,40,52,96,.4],[7,255,170,110,.26],[9.5,255,236,200,.08],[14,255,255,255,0],[16,255,206,130,.16],[17.6,240,120,70,.3],[19,70,62,120,.4],[22,22,30,66,.52]];
 const skyAt=h=>{h=Math.max(5,Math.min(22,h));let i=1;while(SKY[i][0]<h)i++;const a=SKY[i-1],b=SKY[i],k=(h-a[0])/(b[0]-a[0]);return [1,2,3,4].map(j=>a[j]+(b[j]-a[j])*k)};
 const duskSt=t=>{const i=Math.min(ATL.length-2,Math.floor(t)),k=t-i,h=n=>skyAt(hourOf(byId(ATL[n][0])||E0[0])),a=h(i),b=h(i+1),c=a.map((v,j)=>v+(b[j]-v)*k);return `background:rgba(${c.slice(0,3).map(Math.round).join(',')},${c[3].toFixed(3)})`};
 const atCap=t=>{const n=Math.floor(t+.001),e=byId(ATL[n][0]);return `${e.d.toUpperCase()} · ${e.t} · ${n+1} OF ${ATL.length}`};
-function atSet(t){const was=X.mapSel,moved=mapT();X.mapT=t;const n=Math.floor(t+.001);X.mapSel=ATL[n][0];
+function atSet(t){t=atFit(Number.isFinite(t)?t:0);const was=X.mapSel,moved=mapT();X.mapT=t;const n=Math.floor(t+.001);X.mapSel=ATL[n][0];
  const at=ph.querySelector('.scr:not(.leave) .atlas');if(!at)return;
  document.getElementById('dusk').setAttribute('style',duskSt(t));
  at.querySelectorAll('.pin').forEach((p,i)=>{p.classList.toggle('wait',i>t+.001);p.classList.toggle('on',i===n)});
@@ -76,7 +82,7 @@ function atStop(){atOn=false;const b=document.getElementById('atplay');if(b){b.i
 function atPlay(){const end=ATL.length-1;if(mapT()>=end-.01)atSet(0);A.mzoom('atlas,fit');atOn=true;const b=document.getElementById('atplay');b.innerHTML=atIcon();b.setAttribute('aria-label','Pause');
  let last=performance.now(),hold=0;const run=atPlay.id=(atPlay.id||0)+1;
  const step=now=>{if(!atOn||run!==atPlay.id)return;if(cur()!=='map'||!document.getElementById('atr')){atOn=false;return}
-  const dt=Math.min(now-last,100);last=now;
+  const dt=Math.max(0,Math.min(now-last,100));last=now; // the first frame can carry a time before play was pressed
   if(RM()){hold+=dt;if(hold>900){hold=0;atSet(Math.min(end,Math.floor(mapT()+.001)+1))}}
   else if(hold>0)hold-=dt;else{const t=mapT(),n=Math.floor(t+.001)+1,nt=Math.min(end,t+dt/850);if(nt>=n){atSet(n);hold=420}else atSet(nt)}
   if(mapT()>=end-.001){atStop();return}requestAnimationFrame(step)};requestAnimationFrame(step)}
@@ -95,24 +101,27 @@ V['map']=()=>{const e=byId(X.mapSel)||S.entries[0];const also=S.entries.filter(x
 
 /* ---------- P05 Calendar ---------- */
 const NOV=Array.from({length:42},(_,i)=>{const d=i-5;return d});
-V['journal-calendar']=()=>{const sel=S.entries.filter(e=>e.d===X.calSel);const all=[...S.entries];
+V['journal-calendar']=()=>{const sel=allE().filter(e=>e.d===X.calSel);
+ const M=monthOf(X.calM),mon=M.es,rows=Math.ceil((M.first+M.days)/7)*7,nav=stepper('calm',X.calM>MMIN,X.calM<MMAX,'month');
  const head=TH('Calendar','Review by date',`<button class="icb" data-a="go:keywords" aria-label="Search">${ic('search')}</button><button class="icb" data-a="go:find" aria-label="Sort and filter">${ic('filter')}</button>`);
  const segc=seg2([['month','Month'],['timeline','Timeline']],X.calView,'calview','margin-top:16px');
  if(X.calView==='timeline'){
   return `${head}${segc}
+  <div class="row" style="margin-top:14px"><b class="sp" style="font-size:15px">${M.name} 2026</b>${nav}</div>
   <button class="card wk" data-a="go:week" style="margin-top:14px">${pf('ginkgo','width:64px;height:64px;border-radius:12px;flex:none')}<div class="sp"><div class="lbl">WEEKLY RECAP</div><div class="ser" style="font-size:22px;line-height:1.1;margin-top:3px">This week in Lumina</div><div class="sub xs">Nov 9 — 15 · ${weekEntries().length} notes</div></div><span class="chev">${ic('right')}</span></button>
-  <div class="tl">${all.map((e,i)=>`<button class="tli" data-a="open:${e.id}"><div class="tlw"><b class="num">${e.d.split(' ')[1]}</b><span class="lbl">${e.t}</span></div><div class="tld"></div><div class="tlc">${e.img?pf(e.img,'height:150px;border-radius:14px'):''}<div class="ser" style="font-size:21px;line-height:1.12;margin-top:${e.img?8:0}px">${esc(e.title)}</div><div class="sub xs" style="margin-top:2px">${esc(e.loc)}</div><p class="sm sub clamp2" style="margin:6px 0 0">${esc(e.body)}</p></div></button>`).join('')}</div>`}
+  <div class="tl">${mon.map((e,i)=>`<button class="tli" data-a="open:${e.id}"><div class="tlw"><b class="num">${e.d.split(' ')[1]}</b><span class="lbl">${e.t}</span></div><div class="tld"></div><div class="tlc">${e.img?pf(e.img,'height:150px;border-radius:14px'):''}<div class="ser" style="font-size:21px;line-height:1.12;margin-top:${e.img?8:0}px">${esc(e.title)}</div><div class="sub xs" style="margin-top:2px">${esc(e.loc)}</div><p class="sm sub clamp2" style="margin:6px 0 0">${esc(e.body)}</p></div></button>`).join('')}</div>`}
  return `${head}${segc}
- <div class="card cal" style="margin-top:14px"><div class="row"><b class="sp" style="font-size:15px">November 2026</b><span class="lbl">${plural(photoCount(all),'photo').toUpperCase()} · ${all.length} ENTRIES</span></div>
+ <div class="card cal" style="margin-top:14px"><div class="row"><div class="sp"><b style="font-size:15px">${M.name} 2026</b><div class="lbl" style="margin-top:2px">${plural(photoCount(mon),'photo').toUpperCase()} · ${mon.length} ENTRIES</div></div>${nav}</div>
   <div class="cg7 lbl" style="margin-top:12px">${wkL().map(d=>`<span>${d}</span>`).join('')}</div>
-  <div class="cg7 days">${NOV.map((d,i)=>{if(d<1||d>30)return `<span class="cd dim" style="--i:${i}">${d<1?31+d:d-30}</span>`;const key='Nov '+d;const es=S.entries.filter(e=>e.d===key);const ph=es.find(e=>e.img);
+  <div class="cg7 days">${Array.from({length:rows},(_,i)=>{const dt=new Date(2026,X.calM,i-M.first+1),d=dt.getDate();if(dt.getMonth()!==X.calM)return `<span class="cd dim" style="--i:${i}">${d}</span>`;const key=dkey(dt),es=mon.filter(e=>e.d===key);if(dt>TODAY)return `<span class="cd later" style="--i:${i}">${d}</span>`;const ph=es.find(e=>e.img);
    return `<button class="cd ${X.calSel===key?'on':''} ${es.length&&!ph?'tx':''}" style="--i:${i}" data-a="calsel:${key}">${ph?pf(ph.img,'','cdp'):''}<span>${d}</span></button>`}).join('')}</div></div>
- ${sel.length?sel.map(e=>`<button class="card selc" data-a="open:${e.id}" style="margin-top:12px">${e.img?pf(e.img,'width:62px;height:62px;border-radius:12px;flex:none'):`<span class="txtthumb" style="width:62px;height:62px">${esc(e.title[0])}</span>`}<div class="sp"><div class="lbl">${X.calSel.toUpperCase()} · SELECTED</div><div class="ser" style="font-size:21px;line-height:1.1;margin-top:3px">${esc(e.title)}</div><div class="sub xs">${esc(e.loc)} · ${e.t}</div></div></button>`).join('')
+ ${sel.length?sel.map(e=>`<button class="card selc" data-a="open:${e.id}" style="margin-top:12px">${e.img?pf(e.img,'width:62px;height:62px;border-radius:12px;flex:none'):tNote(e).replace('style=""','style="--ts:62px"')}<div class="sp"><div class="lbl">${X.calSel.toUpperCase()} · SELECTED</div><div class="ser" style="font-size:21px;line-height:1.1;margin-top:3px">${esc(e.title)}</div><div class="sub xs">${esc(e.loc)} · ${e.t}</div></div></button>`).join('')
  :`<div class="card sm sub" style="margin-top:12px">Nothing written on ${X.calSel}. <button class="lnk" data-a="calsel:Nov 15">Back to Nov 15</button></div>`}
- <div class="sec"><h2>Journal review</h2><span class="lbl">${all.length} ENTRIES</span></div>
- <div class="list">${all.map(e=>erow(e)).join('')}</div>
+ <button class="card selc" style="margin-top:12px" data-a="reportm:${X.calM}"><span class="ico2">${ic('book')}</span><div class="sp"><b>${M.name} report</b><div class="sub xs">Heatmap, themes and places, yours to edit</div></div><span class="chev">${ic('right')}</span></button>
+ <div class="sec"><h2>Journal review</h2><span class="lbl">${mon.length} ENTRIES</span></div>
+ <div class="list">${mon.map(e=>erow(e)).join('')}</div>
  <div class="sec"><h2>Places this month</h2></div>
- <div class="pl3">${[['coffee','Corner shop'],['ginkgo','North Park'],['oldtown','Old Town café']].map(([k,t])=>`<button data-a="tab:map">${pf(k,'height:74px;border-radius:12px')}<span class="xs">${t}</span></button>`).join('')}</div>`};
+ <div class="pl3">${tally(mon.filter(e=>e.img),placeOf).slice(0,3).map(([p])=>[mon.find(e=>e.img&&placeOf(e)===p).img,esc(p)]).map(([k,t])=>`<button data-a="tab:map">${pf(k,'height:74px;border-radius:12px')}<span class="xs">${t}</span></button>`).join('')}</div>`};
 
 /* ---------- P06 Search Journals ---------- */
 const match=(e,q)=>{q=q.toLowerCase();if(q==='text-only')return !e.img;if(q==='photos')return !!e.img;return [e.title,e.loc,e.d,e.t,e.body,e.cats.join(' '),(e.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)};
@@ -139,21 +148,13 @@ V['album']=()=>{const ph=S.entries.filter(e=>e.img);
  return `${H('Light gallery','Swipe left or right to flip through journals.')}
  <div class="gal" id="gal">${ph.map((e,i)=>`<button class="gcard" data-a="open:${e.id}" style="--i:${i}">${pf(e.img,'height:400px;border-radius:22px','','l')}<div class="ser" style="font-size:25px;line-height:1.08;margin-top:12px">${esc(e.title)}</div><div class="lbl" style="margin-top:4px">${e.d.toUpperCase()} · ${esc(e.loc.split(' · ')[0].toUpperCase())}</div><p class="sm sub clamp2" style="margin:6px 0 0">${esc(e.body)}</p></button>`).join('')}</div>
  <div class="gdots">${ph.map((e,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>
- <button class="card selc" style="margin-top:14px" data-a="${S.mode==='pro'?'go:pro-journal':'tab:journal-calendar'}"><span class="ico2">${ic('cal')}</span><div class="sp"><b>All journals</b><div class="sub xs">${S.mode==='pro'?'Pro journal':'Review by date'}</div></div><span class="chev">${ic('right')}</span></button>`};
-
-/* ---------- P09 This Week ---------- */
-V['week']=()=>{const wk=weekEntries();
- return `${H('This week in Lumina')}
- <div style="margin-top:16px">${cover('ginkgo','WEEK 46 · 2026','Nov 9 — Nov 15',`${wk.length} notes · ${photoCount(wk)} photographs · ${placeCount(wk)} places`,190)}</div>
- <div class="card" style="margin-top:14px"><div class="row"><span class="lbl sp">RECAP</span>${pv('ai','Written by Gemma 3')}</div><div class="ser" style="font-size:23px;line-height:1.1;margin:8px 0">From desk to ginkgo walk</div><p class="sm" style="margin:0;line-height:1.6">Monday night belonged to photos under the lamp. Midweek you crossed the bridge into a headwind, kept a slow morning at the café, and watched the rain from Southgate Lane. The week ended outside: the long way home by the river, and two laps under the ginkgos.</p></div>
- <button class="card selc" style="margin-top:12px" data-a="go:issue">${pf('ginkgo','width:44px;height:58px;border-radius:4px;flex:none')}<div class="sp"><b>The November issue</b><div class="sub xs">The whole month as a magazine</div></div><span class="chev">${ic('right')}</span></button>
- <div class="sec"><h2>Every note</h2><span class="lbl">NEWEST FIRST</span></div>
- <div class="list">${wk.map(e=>erow(e,' · '+e.t)).join('')}</div>`};
+ <button class="btn" style="margin-top:16px" data-a="sendgal">${ic('send')}Send this photo</button>
+ <button class="card selc" style="margin-top:12px" data-a="${S.mode==='pro'?'go:pro-journal':'tab:journal-calendar'}"><span class="ico2">${ic('cal')}</span><div class="sp"><b>All journals</b><div class="sub xs">${S.mode==='pro'?'Pro journal':'Review by date'}</div></div><span class="chev">${ic('right')}</span></button>`};
 
 /* ---------- P10 Favorites ---------- */
 V['stars']=()=>{const f=S.entries.filter(e=>e.fav);
  return `${H('My favorites',f.length?`${f.length} saved journal${f.length>1?'s':''}, in the order you saved them.`:'')}
- ${f.length?`<div class="list" style="margin-top:16px">${f.map(e=>`<div class="li">${e.img?pf(e.img,'width:52px;height:52px;border-radius:12px;flex:none'):`<span class="txtthumb">${esc(e.title[0])}</span>`}<button class="sp" style="text-align:left" data-a="open:${e.id}"><div class="t ser" style="font-size:19px">${esc(e.title)}</div><div class="d">${e.d} · ${esc(e.loc.split(' · ')[0])}</div></button><button class="icb heart on" data-a="unfav:${e.id}" aria-label="Remove from favorites">${fic('heart')}</button></div>`).join('')}</div>
+ ${f.length?`<div class="list" style="margin-top:16px">${f.map(e=>`<div class="li">${e.img?pf(e.img,'width:52px;height:52px;border-radius:12px;flex:none'):tNote(e)}<button class="sp" style="text-align:left" data-a="open:${e.id}"><div class="t ser" style="font-size:19px">${esc(e.title)}</div><div class="d">${e.d} · ${esc(e.loc.split(' · ')[0])}</div></button><button class="icb heart on" data-a="unfav:${e.id}" aria-label="Remove from favorites">${fic('heart')}</button></div>`).join('')}</div>
  <p class="lbl" style="margin-top:12px">PERSONAL JOURNALS ONLY · COMMUNITY BOOKMARKS LIVE IN COMMUNITY ACTIVITY</p>`
  :`<div class="emptyst"><div class="eh">${ic('heart')}</div><b>No favorited journals yet</b><p class="sub sm">Open a journal and tap the heart in the top right. It will wait for you here.</p><button class="btn sm" data-a="tab:assistant-home">Go to Quick Notes</button></div>`}`};
 
@@ -175,17 +176,17 @@ V['checkin']=()=>{const done=[1,2,3,4,5,7,8,9,11,12,13,14].concat(X.checked?[15]
   <div class="cg7 lbl" style="margin-top:14px">${wkL().map(d=>`<span>${d}</span>`).join('')}</div>
   <div class="cg7 ckd">${days.map(([d,i])=>{if(d<1||d>30)return `<span class="ckc dim">${d<1?31+d:d-30}</span>`;if(d>15)return `<span class="ckc" style="--i:${i}">${d}</span>`;const on=done.includes(d),q=quiet.includes(d);return `<button class="ckc ${on?'on':''} ${q?'quiet':''} ${d===D?'sel':''}" style="--i:${i}" data-a="ckday:${d}" aria-pressed="${d===D}" aria-label="November ${d}, ${on?'checked in':q?'quiet day':'today'}">${d}</button>`}).join('')}</div>
   <div class="row sm sub ckk"><span><i class="f"></i>Checked in</span><span><i></i>Quiet day</span></div></div>
- <div class="card ckpg ${isQ?'q':''}" style="margin-top:12px"><div class="lbl">NOV ${D}${isQ?' · A QUIET DAY':''}</div>${isQ?`<p class="ser">${es.length?'You didn’t check in, and that’s fine. The day still left something behind.':'A blank page. It belongs in the book too.'}</p>`:!done.includes(D)?`<p class="ser">Today is still open.</p>`:''}${es.map(e=>`<button class="row" data-a="open:${e.id}">${e.img?pf(e.img,'width:44px;height:44px;border-radius:10px;flex:none'):`<span class="txtthumb" style="width:44px;height:44px;font-size:21px">${esc(e.title[0])}</span>`}<span class="sp"><span class="ser" style="font-size:18px;display:block;line-height:1.15">${esc(e.title)}</span><span class="lbl">${e.t}</span></span><span class="chev">${ic('right')}</span></button>`).join('')}</div>
+ <div class="card ckpg ${isQ?'q':''}" style="margin-top:12px"><div class="lbl">NOV ${D}${isQ?' · A QUIET DAY':''}</div>${isQ?`<p class="ser">${es.length?'You didn’t check in, and that’s fine. The day still left something behind.':'A blank page. It belongs in the book too.'}</p>`:!done.includes(D)?`<p class="ser">Today is still open.</p>`:''}${es.map(e=>`<button class="row" data-a="open:${e.id}">${e.img?pf(e.img,'width:44px;height:44px;border-radius:10px;flex:none'):tNote(e).replace('style=""','style="--ts:44px"')}<span class="sp"><span class="ser" style="font-size:18px;display:block;line-height:1.15">${esc(e.title)}</span><span class="lbl">${e.t}</span></span><span class="chev">${ic('right')}</span></button>`).join('')}</div>
  <div class="row" style="margin-top:14px;gap:8px"><button class="btn ${X.checked?'line':'acc'}" data-a="checkin">${X.checked?ic('check')+'Checked in':'Check in today'}</button><button class="btn line" data-a="quiet" aria-pressed="${X.quiet}">${X.quiet?ic('check')+'Resting today':'Keep today quiet'}</button></div>
  <div class="sec"><h2>What November holds</h2></div>
  <div class="list">${li('sun','Earliest note',esc(first.title),first.t,'open:'+first.id)}${li('moon','Latest note',esc(last.title),last.t,'open:'+last.id)}${li('pin','Places',`${placeCount(S.entries)} so far, counting home as one`,'','tab:map')}${li('book','November issue','Read the month as a magazine','','go:issue')}</div>`};
 
 /* ---------- P13 Media Library ---------- */
 V['media']=()=>`${H('Media library','Imported photos and audio are kept for this preview session only.')}
- <div class="list" style="margin-top:16px">${li('img','Import photo','JPEG, HEIF or PNG from this device','','mimport')}${li('music','Import audio','M4A, MP3 or WAV','','importaudio')}${li('rec','Record','Opens the voice recorder','','go:voice')}</div>
+ <div class="list tobl" style="margin-top:16px">${[[tPrint(['tulips','bike']),'Import photo','JPEG, HEIF or PNG from this device','mimport'],[tSound(15,1),'Import audio','M4A, MP3 or WAV','importaudio'],[tObj('trc','<i></i>'),'Record','Opens the voice recorder','go:voice']].map(([i,t,d,a])=>`<button class="li" data-a="${a}">${i}<div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div><span class="chev">${ic('right')}</span></button>`).join('')}</div>
  <div class="sec"><h2>Session assets · <span class="num">${X.media.length}</span></h2></div>
- ${X.media.length?`<div class="list">${X.media.map(m=>`<div class="li">${m.kind==='photo'?`<span class="mthumb" style="background-image:url(${m.url})"></span>`:`<span class="ico">${ic('wave')}</span>`}<div class="sp"><div class="t">${esc(m.name)}</div><div class="d">${m.kind==='photo'?'Photo':'Audio'} · ${m.size}</div>${m.kind==='audio'&&m.url?`<audio controls src="${m.url}" style="width:100%;height:32px;margin-top:6px"></audio>`:''}</div></div>`).join('')}</div>`
- :`<div class="emptyst" style="padding-top:26px"><div class="eh">${ic('lib')}</div><p class="sub sm">Nothing imported yet. Imports here do not create journal entries.</p></div>`}`;
+ ${X.media.length?`<div class="list">${X.media.map(m=>`<div class="li">${m.kind==='photo'?`<span class="mthumb" style="background-image:url(${m.url})"></span>`:tSound(15,3)}<div class="sp"><div class="t">${esc(m.name)}</div><div class="d">${m.kind==='photo'?'Photo':'Audio'} · ${m.size}</div>${m.kind==='audio'&&m.url?`<audio controls src="${m.url}" style="width:100%;height:32px;margin-top:6px"></audio>`:''}</div></div>`).join('')}</div>`
+ :`<div class="emptyst" style="padding-top:26px"><div class="ehp">${tPrint(['desk','books','pottery'])}</div><p class="sub sm">Nothing imported yet. Imports here do not create journal entries.</p></div>`}`;
 
 /* ---------- P14 Voice Recorder ---------- */
 V['voice']=()=>`${H('Voice recorder')}

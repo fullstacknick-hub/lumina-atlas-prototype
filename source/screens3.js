@@ -104,7 +104,7 @@ const SPOTS=[
  {n:'Linden District',a:'Linden District',cap:'Nov 10 · Rainy night alley',img:'street',rel:['e2'],v:3,p:'alley'}];
 V['footprints']=()=>{const q=X.fpq.toLowerCase();const sp=SPOTS.map((s,i)=>({...s,i})).filter(s=>!q||(s.n+' '+s.cap).toLowerCase().includes(q));
  return `${TH('Footprints','',seg2([['map','Map'],['album','Album']],X.fp,'fp','width:150px'))}
- <label class="sbox" style="margin-top:14px">${ic('search')}<input id="fpq" type="search" value="${esc(X.fpq)}" placeholder="Search places" aria-label="Search places"><button class="icb" type="button" data-a="go:locations" aria-label="Voice search">${ic('mic')}</button></label>
+ <label class="sbox" style="margin-top:14px">${ic('search')}<input id="fpq" type="search" value="${esc(X.fpq)}" placeholder="Search places" aria-label="Search places"><button class="icb" type="button" data-a="go:world" aria-label="World atlas">${ic('globe')}</button><button class="icb" type="button" data-a="go:locations" aria-label="Voice search">${ic('mic')}</button></label>
  ${X.fp==='map'?`${mapBox('footprints',350,'Map of visited places',sp.map((s,k)=>{const [x,y]=placeXY(s.p);return `<button class="clu" data-x="${x}" data-y="${y}" data-v="${s.v}" data-l="${esc(s.n)}" style="--i:${k};--s:${(0.8+s.v/30).toFixed(2)}" data-a="mspot:${s.i}" aria-label="${esc(s.n)}"><span class="num">${s.v}</span></button>`}).join(''))}`
  :`<div class="alb">${sp.map((s,k)=>`<button style="--i:${k}" data-a="spot:${s.i}">${pf(s.img,'height:120px;border-radius:14px')}<b>${esc(s.a)}</b><span class="lbl">${s.v} VISITS</span></button>`).join('')}</div>`}
  <div class="sec"><h2>Frequent places</h2><button class="lnk" data-a="go:locations">Location index ${ic('right','style="width:14px;height:14px"')}</button></div>
@@ -179,7 +179,7 @@ V['share-pro']=()=>{const sh=X.share;const n=Object.values(sh).filter(Boolean).l
   <div class="ser" style="font-size:22px;margin-top:10px">The Long Way Home</div><div class="lbl">SOUTHGATE LANE · AREA ONLY</div></div>
  <div class="okb">${ic('shield')}<span class="sp sm"><b>Location &amp; photo redaction active</b><br>Exact GPS and EXIF are removed from every copy.</span></div>
  <div class="glabel">Target platforms</div>
- <div class="list">${[['ig','Instagram','Square crop · caption'],['th','Threads','Text first · 1 photo'],['long','Long-image card','One tall image for any app'],['gpx','GPX','Route only, start/end fuzzed']].map(([k,t,d])=>`<button class="li" data-a="shareto:${k}">${chk(sh[k])}<div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div></button>`).join('')}</div>
+ <div class="list" data-nt>${[['ig','Instagram','Square crop · caption'],['th','Threads','Text first · 1 photo'],['long','Long-image card','One tall image for any app'],['gpx','GPX','Route only, start/end fuzzed']].map(([k,t,d])=>`<button class="li" data-a="shareto:${k}">${chk(sh[k])}<div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div></button>`).join('')}</div>
  <button class="btn acc" style="margin-top:16px" ${n?'':'disabled'} data-a="publish">${n?`Publish to ${n} selected platform${n>1?'s':''}`:'Select a platform'}</button>
  <p class="lbl" style="text-align:center;margin-top:10px">GENERATES A LOCAL PREVIEW · NOTHING IS POSTED</p>`};
 

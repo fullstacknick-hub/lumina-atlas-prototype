@@ -198,10 +198,10 @@ function paintCity(cv,v,w,h,opt={}){
 
 /* ---------- views: pan, zoom, pins ---------- */
 const MV={},ZMAX=1.5; // MV holds where each map was left: centre in metres, z in pixels per metre
-const clampV=(v,w,h)=>{const z=Math.max(w/(WORLD.x1-WORLD.x0),h/(WORLD.y1-WORLD.y0),Math.min(ZMAX,v.z)),c=(a,lo,hi,s)=>Math.max(lo+s/2/z,Math.min(hi-s/2/z,a));return{x:c(v.x,WORLD.x0,WORLD.x1,w),y:c(v.y,WORLD.y0,WORLD.y1,h),z}};
+const clampV=(v,w,h,id)=>{if(id==='world')return clampW(v,w,h);const z=Math.max(w/(WORLD.x1-WORLD.x0),h/(WORLD.y1-WORLD.y0),Math.min(ZMAX,v.z)),c=(a,lo,hi,s)=>Math.max(lo+s/2/z,Math.min(hi-s/2/z,a));return{x:c(v.x,WORLD.x0,WORLD.x1,w),y:c(v.y,WORLD.y0,WORLD.y1,h),z}};
 const fitTo=(pts,w,h,[t,r,b,l]=[64,34,58,34],zmax=.9)=>{const q=bbox(pts),z=Math.min((w-l-r)/Math.max(1,q[2]-q[0]),(h-t-b)/Math.max(1,q[3]-q[1]),zmax);return clampV({x:(q[0]+q[2])/2+(r-l)/2/z,y:(q[1]+q[3])/2+(b-t)/2/z,z},w,h)};
 const mapEl=id=>ph.querySelector(`.scr:not(.leave) .cmap[data-map="${id}"]`);
-const mapHome=(id,w,h)=>id==='atlas'?fitTo(ATL.map(([k])=>atXY(k)),w,h):fitTo(SPOTS.map(s=>placeXY(s.p)),w,h,[40,78,44,34]);
+const mapHome=(id,w,h)=>id==='world'?wHome(w,h):id==='atlas'?fitTo(ATL.map(([k])=>atXY(k)),w,h):fitTo(SPOTS.map(s=>placeXY(s.p)),w,h,[40,78,44,34]);
 const mIcon=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const mapBox=(id,h,label,inner='',under='')=>`<div class="atlas cmap" data-map="${id}" style="height:${h}px" tabindex="0" role="group" aria-label="${label}. Arrow keys move the map, plus and minus zoom."><canvas class="mb" aria-hidden="true"></canvas>${under}<canvas class="mo" aria-hidden="true"></canvas>${inner}
  <div class="mscale lbl" aria-hidden="true"><b></b><i></i></div><div class="mctl"><button data-a="mzoom:${id},in" aria-label="Zoom in">${mIcon('M12 5v14M5 12h14')}</button><button data-a="mzoom:${id},out" aria-label="Zoom out">${mIcon('M5 12h14')}</button><button data-a="mzoom:${id},fit" aria-label="Show every place">${mIcon('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button></div></div>`;
@@ -216,7 +216,7 @@ function paintTrail(el,v,w,h){const[g]=mapCtx(el.querySelector('.mo'),w,h);g.cle
  for(let i=Math.max(0,Math.ceil(t)-5);i<ATL.length-1;i++){const p=Math.max(0,Math.min(1,t-i));if(!p)break;const R=routeXY(atXY(ATL[i][0]),atXY(ATL[i+1][0]));if(R.len<1)continue;const q=along(R,R.len*p).map(sx),path=p2(q);
   g.globalAlpha=Math.max(0,1-Math.max(0,t-i-1)*.24);g.setLineDash([]);g.strokeStyle=halo;g.lineWidth=5.6;g.stroke(path);g.setLineDash([.1,5.2]);g.strokeStyle=acc;g.lineWidth=3.3;g.stroke(path);if(p<1)tip=q[q.length-1]}
  g.setLineDash([]);g.globalAlpha=1;if(tip){g.beginPath();g.arc(tip[0],tip[1],6,0,7);g.fillStyle=acc;g.fill();g.lineWidth=2.4;g.strokeStyle='#fff';g.stroke()}}
-function mapPaint(el){const w=el.clientWidth,h=el.clientHeight,id=el.dataset.map,cv=el.querySelector('.mb');if(!w||!h||!cv)return;
+function mapPaint(el){const w=el.clientWidth,h=el.clientHeight,id=el.dataset.map,cv=el.querySelector('.mb');if(!w||!h||!cv)return;if(id==='world'){worldPaint(el);return}
  if(id==='mini'){const q=placeXY(el.dataset.p),hid=el.dataset.p==='home'&&S.priv.home;paintCity(cv,clampV({x:q[0],y:q[1],z:hid?.2:.34},w,h),w,h,{home:true,keep:[[w/2-16,h/2-16,w/2+16,h/2+7],[0,h-34,210,h]]});return}
  if(id==='run'){paintCity(cv,runView(w,h),w,h);return}
  const v=MV[id]=clampV(MV[id]||mapHome(id,w,h),w,h);paintCity(cv,v,w,h,{home:true,keep:[[w-60,h-152,w,h],[0,h-36,w-60,h]]});paintTrail(el,v,w,h);mapPins(el,v,w,h);
@@ -224,11 +224,11 @@ function mapPaint(el){const w=el.clientWidth,h=el.clientHeight,id=el.dataset.map
 const mapMount=root=>root&&root.querySelectorAll('.cmap').forEach(mapPaint);
 const mapRepaint=()=>mapMount(ph.querySelector('.scr:not(.leave)'));
 const mapTick=id=>{if(mapTick[id])return;mapTick[id]=requestAnimationFrame(()=>{mapTick[id]=0;const el=mapEl(id);if(el)mapPaint(el)})};
-function mapEase(id,to,ms=560){const el=mapEl(id);if(!el)return;const w=el.clientWidth,h=el.clientHeight,a=MV[id]||mapHome(id,w,h),b=clampV(to,w,h),run=mapEase.n=(mapEase.n||0)+1;if(RM()){MV[id]=b;mapPaint(el);return}
+function mapEase(id,to,ms=560){const el=mapEl(id);if(!el)return;const w=el.clientWidth,h=el.clientHeight,a=MV[id]||mapHome(id,w,h),b=clampV(to,w,h,id),run=mapEase.n=(mapEase.n||0)+1;if(RM()){MV[id]=b;mapPaint(el);return}
  const t0=performance.now(),f=now=>{if(run!==mapEase.n)return;const e=mapEl(id);if(!e)return;const k=Math.min(1,Math.max(0,(now-t0)/ms)),u=1-(1-k)**3,z=a.z*(b.z/a.z)**u,m=Math.abs(b.z/a.z-1)<.001?u:(1/z-1/a.z)/(1/b.z-1/a.z);MV[id]={x:a.x+(b.x-a.x)*m,y:a.y+(b.y-a.y)*m,z};mapPaint(e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 // bring a place into view only if it is off the edge
 function mapSee(id,q){const el=mapEl(id),v=MV[id];if(!el||!v)return;const w=el.clientWidth,h=el.clientHeight,x=(q[0]-v.x)*v.z+w/2,y=(q[1]-v.y)*v.z+h/2;if(x<20||x>w-20||y<48||y>h-20)mapEase(id,{x:q[0],y:q[1],z:v.z})}
-const zoomAt=(id,f,x,y)=>{const el=mapEl(id),v=MV[id],w=el.clientWidth,h=el.clientHeight,n=clampV({...v,z:v.z*f},w,h),dx=x-w/2,dy=y-h/2;return clampV({x:v.x+dx/v.z-dx/n.z,y:v.y+dy/v.z-dy/n.z,z:n.z},w,h)};
+const zoomAt=(id,f,x,y)=>{const el=mapEl(id),v=MV[id],w=el.clientWidth,h=el.clientHeight,n=clampV({...v,z:v.z*f},w,h,id),dx=x-w/2,dy=y-h/2;return clampV({x:v.x+dx/v.z-dx/n.z,y:v.y+dy/v.z-dy/n.z,z:n.z},w,h,id)};
 // opens a gathered marker by zooming in; false when its members share one spot
 function mapOpen(id,n){const m=n&&n._m,c=mapEl(id);if(!c||!m||m.length<2)return false;const b=m.map(n=>[+n.dataset.x,+n.dataset.y]);let d=1e9;b.forEach((a,i)=>b.slice(i+1).forEach(e=>{const l=hyp(a[0]-e[0],a[1]-e[1]);if(l>1)d=Math.min(d,l)}));if(d===1e9||d*ZMAX<38)return false;
  const f=fitTo(b,c.clientWidth,c.clientHeight,[84,64,60,64],ZMAX);mapEase(id,{...f,z:Math.max(MV[id].z*1.2,Math.min(f.z,60/d))});return true}
@@ -239,8 +239,8 @@ ph.addEventListener('pointerdown',e=>{mapMoved=false;const el=e.target.closest('
 addEventListener('pointermove',e=>{const d=mapD;if(!d||!d.p.has(e.pointerId))return;const el=mapEl(d.id);if(!el||(mxD&&mxD.on)){mapD=null;return}
  const k=mxK(),o=d.p.get(e.pointerId),n=[e.clientX,e.clientY],v=MV[d.id],w=el.clientWidth,h=el.clientHeight;if(!mapMoved&&d.p.size<2&&hyp(n[0]-d.o[0],n[1]-d.o[1])*k<5)return;
  mapMoved=true;el.classList.add('mx-pan');
- if(d.p.size>1){const r=el.getBoundingClientRect(),q=[...d.p].find(([i])=>i!==e.pointerId)[1],f=hyp(n[0]-q[0],n[1]-q[1])/Math.max(1,hyp(o[0]-q[0],o[1]-q[1])),u=zoomAt(d.id,f,((n[0]+q[0])/2-r.left)*k,((n[1]+q[1])/2-r.top)*k);MV[d.id]=clampV({x:u.x-(n[0]-o[0])*k/2/u.z,y:u.y-(n[1]-o[1])*k/2/u.z,z:u.z},w,h)}
- else{const dx=(n[0]-o[0])*k,dy=(n[1]-o[1])*k,dt=Math.max(1,e.timeStamp-d.t);d.vx=d.vx*.6+dx/dt*.4;d.vy=d.vy*.6+dy/dt*.4;d.t=e.timeStamp;MV[d.id]=clampV({x:v.x-dx/v.z,y:v.y-dy/v.z,z:v.z},w,h)}
+ if(d.p.size>1){const r=el.getBoundingClientRect(),q=[...d.p].find(([i])=>i!==e.pointerId)[1],f=hyp(n[0]-q[0],n[1]-q[1])/Math.max(1,hyp(o[0]-q[0],o[1]-q[1])),u=zoomAt(d.id,f,((n[0]+q[0])/2-r.left)*k,((n[1]+q[1])/2-r.top)*k);MV[d.id]=clampV({x:u.x-(n[0]-o[0])*k/2/u.z,y:u.y-(n[1]-o[1])*k/2/u.z,z:u.z},w,h,d.id)}
+ else{const dx=(n[0]-o[0])*k,dy=(n[1]-o[1])*k,dt=Math.max(1,e.timeStamp-d.t);d.vx=d.vx*.6+dx/dt*.4;d.vy=d.vy*.6+dy/dt*.4;d.t=e.timeStamp;MV[d.id]=clampV({x:v.x-dx/v.z,y:v.y-dy/v.z,z:v.z},w,h,d.id)}
  d.p.set(e.pointerId,n);mapTick(d.id)});
 const mapUp=e=>{const d=mapD;if(!d||!d.p.delete(e.pointerId))return;if(d.p.size){d.vx=d.vy=0;return}mapD=null;const el=mapEl(d.id);if(!el)return;el.classList.remove('mx-pan');
  if(mapMoved&&e.timeStamp-d.t<60&&hyp(d.vx,d.vy)>.25&&!RM()){const v=MV[d.id];mapEase(d.id,{x:v.x-d.vx*190/v.z,y:v.y-d.vy*190/v.z,z:v.z},620)}};
@@ -250,7 +250,7 @@ addEventListener('click',e=>{if(mapMoved&&e.detail&&e.target.closest&&e.target.c
 const mapAt=(el,e)=>{const r=el.getBoundingClientRect(),k=mxK();return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
 ph.addEventListener('dblclick',e=>{const el=e.target.closest('.cmap');if(!el||!MV[el.dataset.map]||e.target.closest('button'))return;mapEase(el.dataset.map,zoomAt(el.dataset.map,2,...mapAt(el,e)),380)});
 // plain scrolling still scrolls the page; pinch or Ctrl + wheel zooms the map
-ph.addEventListener('wheel',e=>{const el=e.target.closest('.cmap');if(!el||!MV[el.dataset.map]||!e.ctrlKey)return;e.preventDefault();const id=el.dataset.map;mapEase.n=(mapEase.n||0)+1;MV[id]=zoomAt(id,Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.008),...mapAt(el,e));mapTick(id)},{passive:false});
+ph.addEventListener('wheel',e=>{const el=e.target.closest('.cmap');if(!el||!MV[el.dataset.map]||(!e.ctrlKey&&el.dataset.map!=='world'))return;e.preventDefault();const id=el.dataset.map;mapEase.n=(mapEase.n||0)+1;MV[id]=zoomAt(id,Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.008),...mapAt(el,e));mapTick(id)},{passive:false});
 ph.addEventListener('keydown',e=>{const el=e.target;if(!el.classList.contains('cmap'))return;const id=el.dataset.map,v=MV[id],s={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!v)return;
  if(s)mapEase(id,{x:v.x+s[0]*80/v.z,y:v.y+s[1]*80/v.z,z:v.z},260);else if(/^[+=-]$/.test(e.key))A.mzoom(id+','+(e.key==='-'?'out':'in'));else return;e.preventDefault();e.stopPropagation()});
 addEventListener('resize',mapRepaint);

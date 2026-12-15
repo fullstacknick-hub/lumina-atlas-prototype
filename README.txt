@@ -1,4 +1,4 @@
-LUMINA ATLAS · Interactive prototype (all 99 screens) · v2.5.0
+LUMINA ATLAS · Interactive prototype (all 100 screens) · v2.6.0
 ==============================================================
 
 HOW TO OPEN
@@ -8,10 +8,10 @@ HOW TO OPEN
   only needed for the web fonts (Instrument Serif, Geist, Geist Mono).
 
 WHAT'S IN THIS FOLDER
-  index.html     The complete prototype: 99 screens, shared state, motion.
+  index.html     The complete prototype: 100 screens, shared state, motion.
   img/           Photographs as WebP (l = 800 px, s = 400 px).
   screenshots/   One PNG per screen, named by spec number (P01 to P92,
-                 captured at v2.4.1; P93 to P99 are not captured yet).
+                 captured at v2.4.1; P93 to P100 are not captured yet).
   CLAUDE.md      Project overview, conventions and update log. Start here.
   source/        Editable source. Run "python3 build.py" from a folder that
                  has the same layout as the original project to rebuild.
@@ -34,8 +34,25 @@ EVENT MOTION
   - Going back returns to where you were on the page.
   - Theme and accent changes open outward from the tap.
 
+WORLD ATLAS
+  The globe button in Memory Atlas and Footprints opens a map of the real
+  world. Drag to move, pinch, scroll or use + and - to zoom, and tap a
+  country to choose it. To choose from a list, pull the tab on the right
+  edge inward (or tap it), then open a continent or search. "Set as my
+  country" also sets Country & region in Settings. It works offline.
+
+LANGUAGES
+  20 languages: English, Chinese (Simplified and Traditional), Hindi,
+  Spanish, Arabic, French, Bengali, Portuguese, Russian, Urdu, Indonesian,
+  German, Japanese, Swahili, Turkish, Vietnamese, Korean, Persian, Italian.
+  Change it in Settings > App language, or under Demo controls. Menus,
+  titles, explanations, messages, dates and country names are translated.
+  Journal entries, posts and other sample writing stay as written, and
+  some small technical labels are still in English.
+  Arabic, Urdu and Persian read right to left.
+
 MAPS
-  All maps show one fictional city, drawn on the spot, so they work offline.
+  All city maps show one fictional city, drawn on the spot, so they work offline.
   In Memory Atlas and Footprints: drag to move, use + and - (or pinch,
   Ctrl + scroll, double-click) to zoom, and the corner button to see every
   place. Markers that sit close together gather under one with a count; tap
@@ -55,6 +72,10 @@ PHOTO CREDITS
   Photographs are from Unsplash, chosen through Lorem Picsum and used
   under the Unsplash License. Each photographer is named, with a link,
   in the "Photo credits" section at the bottom of index.html.
+
+MAP DATA
+  Country outlines: Natural Earth 1:50m (public domain), through the
+  world-atlas package.
 
 SAMPLE DATA
   Health figures, workouts, community posts, access logs and model

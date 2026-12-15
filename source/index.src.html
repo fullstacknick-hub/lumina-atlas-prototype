@@ -72,7 +72,7 @@ aside h2{font:600 14px/1.3 Geist,sans-serif;margin:30px 0 12px}
 .cr a{color:inherit}
 .cr b{color:var(--pgink);font-weight:500}
 @media(max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr)}.stagecol{position:static;display:flex;justify-content:center}}
-@media(max-width:559px){.wrap{padding:0 0 32px;gap:28px}.stagecol{display:block}aside{padding:0 16px}aside h1{font-size:48px}}
+@media(max-width:559px){.wrap{padding:0 0 32px;gap:28px}.stagecol{display:block}.stage{overflow:hidden}aside{padding:0 16px}aside h1{font-size:48px}}
 
 /* ---------- device ---------- */
 .device{position:absolute;left:0;top:0;width:428px;height:900px;transform-origin:0 0;border-radius:68px;padding:13px;
@@ -154,7 +154,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .ph.dark .seg button.on{background:#3b3a37}
 /* lists */
 .list{background:var(--card);border-radius:20px;overflow:hidden}
-.li{display:flex;align-items:center;gap:12px;padding:13px 16px;min-height:54px;width:100%;text-align:left}
+.li{display:flex;align-items:center;gap:12px;padding:13px 16px;min-height:54px;width:100%;text-align:start}
 .li+.li{box-shadow:inset 0 1px 0 var(--line)}
 .li .t{font-weight:500;font-size:15px;line-height:1.35}
 .li .d{font-size:12.5px;color:var(--sub);line-height:1.45;margin-top:1px}
@@ -197,7 +197,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .search{display:flex;align-items:center;gap:8px;height:44px;border-radius:14px;background:var(--card);padding:0 14px;margin-top:16px;color:var(--faint)}
 .search input{border:0;background:none;outline:0;flex:1;font-size:16px;color:var(--ink);height:100%}
 .search input::placeholder{color:var(--faint)}
-.cover{position:relative;display:block;width:100%;height:440px;border-radius:24px;overflow:hidden;margin-top:16px;color:#fff;text-align:left}
+.cover{position:relative;display:block;width:100%;height:440px;border-radius:24px;overflow:hidden;margin-top:16px;color:#fff;text-align:start}
 .cover img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
 .cover .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,transparent 26%,transparent 52%,rgba(0,0,0,.72) 100%)}
 .cover .tl{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;font:500 11px/1 "Geist Mono",monospace;opacity:.92}
@@ -217,7 +217,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .day .n{font:400 24px/1 "Instrument Serif",serif;margin-top:6px}
 .day.on .pf{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acc)}
 .day .empty{height:100px;border-radius:14px;background:var(--card);display:grid;place-items:center;color:var(--faint);font-size:11px;padding:8px;line-height:1.3}
-.memory{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:20px;background:var(--card);width:100%;text-align:left}
+.memory{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:20px;background:var(--card);width:100%;text-align:start}
 .memory .pf{height:96px;border-radius:12px}
 .cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}
 .cats::-webkit-scrollbar{display:none}
@@ -226,7 +226,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .cats button .c{font-family:"Geist Mono",monospace;font-size:10.5px;opacity:.6;margin-left:5px}
 .mas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:start}
 .mas .col{display:grid;gap:12px}
-.jc{display:block;width:100%;text-align:left}
+.jc{display:block;width:100%;text-align:start}
 .jc .pf{border-radius:16px}
 .jc .meta{display:flex;justify-content:space-between;margin:9px 2px 3px}
 .jc h3{font:400 20px/1.12 "Instrument Serif",serif;margin:0 2px 4px}
@@ -304,7 +304,7 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .minimap{position:relative;height:176px;border-radius:18px;overflow:hidden;background:var(--card)}
 .rel{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
 .rel::-webkit-scrollbar{display:none}
-.rel button{flex:none;width:140px;text-align:left}
+.rel button{flex:none;width:140px;text-align:start}
 .rel .pf{height:104px;border-radius:14px}
 .rel b{display:block;font:400 17px/1.15 "Instrument Serif",serif;margin-top:6px}
 
@@ -354,12 +354,12 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .chart:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
 .big{font:500 44px/1 "Geist Mono",monospace;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .tiles2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:12px}
-.tiles2 button{background:var(--card);padding:14px;text-align:left;display:grid;gap:4px}
+.tiles2 button{background:var(--card);padding:14px;text-align:start;display:grid;gap:4px}
 .tiles2 .vv{font:500 24px/1 "Geist Mono",monospace;letter-spacing:-.03em}
 .tiles2 svg{display:block;width:100%;height:30px;margin-top:4px}
 .zones{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:10px 0 8px}
 .zl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font:500 10px/1.3 "Geist Mono",monospace;color:var(--faint)}
-.shield{display:flex;gap:14px;align-items:center;width:100%;text-align:left}
+.shield{display:flex;gap:14px;align-items:center;width:100%;text-align:start}
 .ring{width:54px;height:54px;flex:none}
 .tone{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tone button{flex:none;height:34px;padding:0 13px;border-radius:17px;font-size:13px;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
@@ -376,13 +376,13 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .week{display:flex;gap:3px;align-items:flex-end;height:36px}
 .week i{flex:1;background:var(--ink);opacity:.18;border-radius:2px}
 /* settings */
-.prof{display:flex;gap:14px;align-items:center;width:100%;text-align:left}
+.prof{display:flex;gap:14px;align-items:center;width:100%;text-align:start}
 .av{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;position:relative}
 .av img{width:100%;height:100%;object-fit:cover}
 .stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding-top:14px;box-shadow:inset 0 1px 0 var(--line);text-align:center}
 .stats3 b{display:block;font:400 26px/1 "Instrument Serif",serif}
 .modecards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.modecards button{border-radius:16px;overflow:hidden;background:var(--bg);text-align:left;box-shadow:inset 0 0 0 1px var(--line);display:grid}
+.modecards button{border-radius:16px;overflow:hidden;background:var(--bg);text-align:start;box-shadow:inset 0 0 0 1px var(--line);display:grid}
 .modecards button.on{box-shadow:inset 0 0 0 2px var(--acc)}
 .modecards .pv2{height:74px;position:relative;overflow:hidden}
 .modecards .tx{padding:10px 12px 12px;font-size:12px;color:var(--sub);line-height:1.4}
@@ -502,9 +502,9 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
 <div class="wrap">
  <div class="stagecol"><div class="stage" id="stage"><div class="device" id="dev"><i class="pw"></i><div class="ph" id="ph"></div></div></div></div>
  <aside>
-  <div class="kick">Capstone prototype · all 99 screens · v2.5.0</div>
+  <div class="kick">Capstone prototype · all 100 screens · v2.6.0</div>
   <h1>Lumina Atlas<br><i>a field journal of light</i></h1>
-  <p class="lede">Every entry begins as a photograph: time, place and light caught by the device, words added by you, and a few careful suggestions from on-device AI that always say where they came from. Tap through the phone, or open any of the 99 screens from the contents below. Every screen shares one model, so a correction, a favorite or a privacy switch appears everywhere at once.</p>
+  <p class="lede">Every entry begins as a photograph: time, place and light caught by the device, words added by you, and a few careful suggestions from on-device AI that always say where they came from. Tap through the phone, or open any of the 100 screens from the contents below. Every screen shares one model, so a correction, a favorite or a privacy switch appears everywhere at once.</p>
   <h2>Contents</h2>
   <nav class="toc" id="jump" aria-label="Prototype screens"></nav>
   <h2>Demo controls</h2>
@@ -512,6 +512,7 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
    <div class="cg">Mode <div class="pseg" id="c-mode" role="radiogroup" aria-label="Mode"><span class="knob"></span><button type="button" role="radio" data-v="life">Lifestyle</button><button type="button" role="radio" data-v="pro">Pro</button></div></div>
    <div class="cg">Appearance <div class="pseg" id="c-dark" role="radiogroup" aria-label="Appearance"><span class="knob"></span><button type="button" role="radio" data-v="light">Light</button><button type="button" role="radio" data-v="dark">Dark</button></div></div>
    <div class="cg">Motion <div class="pseg" id="c-motion" role="radiogroup" aria-label="Motion" aria-describedby="c-motion-n"><span class="knob"></span><button type="button" role="radio" data-v="full">Full</button><button type="button" role="radio" data-v="reduced">Reduced</button></div></div>
+   <label class="cg">Language <select class="lsel" id="c-lang"></select></label>
    <button id="c-reset" class="reset" type="button">Reset demo data</button>
   </div>
   <p class="note" id="c-motion-n" style="margin-top:12px" hidden>This device asks for less motion. The prototype plays its animations anyway; choose Reduced to turn them off.</p>
@@ -619,7 +620,8 @@ const SECTIONS=[
  ['Footprints · places',[['footprints','P53','Footprints'],['locations','P54','Location Index'],['spot-0','P55','Southgate Lane · Corner Café'],['spot-1','P56','North Park · Ginkgo Walk'],['spot-2','P57','Willow River Promenade'],['spot-3','P58','Library No. 3'],['spot-4','P59','Old Town Bakery'],['spot-5','P60','Riverside Path · East'],['spot-6','P61','Old Library · Reading Room'],['spot-7','P62','Willow River Bridge'],['spot-8','P63','Old Town Café'],['spot-9','P64','Linden District']]],
  ['Pro notes · writing & sharing',[['pro-journal','P65','Pro Journal'],['ideas','P66','Note Ideas'],['editor-pro','P67','Pro Note Editor'],['writing-model','P68','Writing & Models'],['models','P69','Models & Inference'],['draft','P70','Writing Draft'],['memo-0','P71','Southgate Lane Note'],['memo-1','P72','North Park Note'],['memo-2','P73','Library Note'],['share-pro','P74','Publish & Share'],['past','P75','Share Preview History']]],
  ['Settings · account & data',[['settings','P76','Me & Settings'],['signin','P77','Local Sign-In & Sign-Up'],['profile','P78','Profile'],['appearance','P79','Appearance & Theme'],['tone','P80','Writing Tone'],['lang','P81','App Language'],['region','P82','Country & Region'],['report','P83','Data & Privacy'],['privacy','P84','Privacy Dashboard'],['storage','P85','Data & Storage'],['export','P86','Export Notes'],['subscription','P87','Subscription'],['support-plan','P88','Subscription Details'],['about','P89','About Lumina'],['help','P90','Help & FAQ'],['feedback','P91','Feedback'],['invite','P92','Share App']]],
- ['Giving it back · look back & pass on',[['threads','P93','Threads'],['thread','P94','Thread'],['postcard','P95','Postcard'],['issue','P96','The Monthly Issue'],['light-index','P97','Light Index'],['sealed','P98','Sealed Notes'],['marks','P99','The Three Marks']]]];
+ ['Giving it back · look back & pass on',[['threads','P93','Threads'],['thread','P94','Thread'],['postcard','P95','Postcard'],['issue','P96','The Monthly Issue'],['light-index','P97','Light Index'],['sealed','P98','Sealed Notes'],['marks','P99','The Three Marks']]],
+ ['World · countries & regions',[['world','P100','World Atlas']]]];
 SECTIONS.forEach(([t,l])=>l.forEach(([k,p,n])=>LABEL[k]=[p,n]));
 const LATER={map:['Memory Atlas','P04','map'],'journal-calendar':['Calendar','P05','cal'],footprints:['Footprints','P53','pin'],fitness:['Fitness','P45','run'],voice:['Voice Recorder','P14','mic'],stars:['My Favorites','P10','heart'],todos:['To-Do List','P11','list'],checkin:['Daily Check-In','P12','check'],community:['Stroll Community','P26','chat'],album:['Light Gallery','P08','img'],event:['Old Town Walk','P25','map'],health:['Health Data','P38','pulse'],sources:['Data Sources','P47','phone'],export:['Export Notes','P86','share'],'pro-journal':['Pro Journal','P65','notes'],run:['Run Detail','P46','run'],storage:['Data & Storage','P85','db'],profile:['Profile','P78','user'],lang:['App Language','P81','globe'],region:['Country & Region','P82','pin'],about:['About Lumina','P89','star'],help:['Help & FAQ','P90','help'],feedback:['Feedback','P91','chat'],subscription:['Subscription','P87','star'],search:['Search Journals','P06','search']};
 const BAR={life:[['assistant-home','Journal','notes'],['map','Atlas','map'],['journal-calendar','Calendar','cal'],['settings','Me','user']],pro:[['summary','Overview','pulse'],['footprints','Footprints','pin'],['fitness','Fitness','run'],['settings','Settings','gear']]};
@@ -897,7 +899,7 @@ V['models']=()=>`${backbar()}<h1 style="margin-top:8px">Models &amp; inference</
 V['report']=()=>{const logs=[...(S.gen==='gemini'?[['NOW','Cloud model','Draft note text · '+(S.priv.cloudstrip?'coordinates stripped':'coordinates included'),'cloud']]:[]),['09:41','Photos','Wrote a description for 1 photo · on device','img'],['08:32','Location','Tagged a journal place · '+(S.priv.home?'home radius hidden':'exact'),'pin'],['SAT','Microphone','Transcribed a 0:42 voice memo · Whisper','mic'],['SAT','Workouts','Linked a run to an evening note','run'],['THU','Photos','Organized 3 photos into an entry','img']];
  return `${backbar()}<h1 style="margin-top:8px">Data &amp; privacy</h1>
  <p class="sub sm" style="margin:4px 0 0">What Lumina touched in the last seven days, and why.</p>
- <div class="card" style="margin-top:18px"><div class="row"><span class="lbl sp">ACCESS EVENTS · 7 DAYS</span><span class="num sm">${logs.length+17}</span></div><div class="week" style="margin-top:10px">${[4,2,5,1,3,6,2].map((h,i)=>`<i style="height:${h*5+4}px;${i===6?'opacity:1;background:var(--acc)':''}"></i>`).join('')}</div><div class="row lbl" style="margin-top:6px;justify-content:space-between">${['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')}</div></div>
+ <div class="card" style="margin-top:18px"><div class="row"><span class="lbl sp">ACCESS EVENTS · 7 DAYS</span><span class="num sm">${logs.length+17}</span></div><div class="week" style="margin-top:10px">${[4,2,5,1,3,6,2].map((h,i)=>`<i style="height:${h*5+4}px;${i===6?'opacity:1;background:var(--acc)':''}"></i>`).join('')}</div><div class="row lbl" style="margin-top:6px;justify-content:space-between">${wkL().map(d=>`<span>${d}</span>`).join('')}</div></div>
  <div class="list" style="margin-top:12px">
   <button class="li" data-a="go:privacy"><span class="ico">${ic('shield')}</span><div class="sp"><div class="t">Privacy protection</div><div class="d"><span class="num">${pcount()}/4</span> active · processing and redaction</div></div><span class="chev">${ic('right')}</span></button>
   <button class="li" data-a="go:devices"><span class="ico">${ic('phone')}</span><div class="sp"><div class="t">Device sources</div><div class="d">iPhone 18 Pro · Apple Watch Series 11</div></div><span class="chev">${ic('right')}</span></button>
@@ -928,7 +930,7 @@ V['settings']=()=>{const a=ACC[S.acc];const pro=S.mode==='pro';
  ${grp('Personalization',[['sun','Appearance',`${{light:'Light',dark:'Dark',system:'System'}[S.scheme]} · ${a[0]}`,'appearance']])}
  ${grp('AI',[['pen','Writing tone',S.tone+' · '+X.len,'tone'],['spark','Writing &amp; models','','writing-model'],['chip','Models &amp; inference',S.gen==='gemma'?'On device':'Cloud','models']])}
  ${grp(pro?'Atlas &amp; data':'Data',pro?[['shield','Data &amp; privacy',`${pcount()}/4`,'report'],['phone','Device sources','2','sources'],['star','Lumina Atlas Pro','Jan 2027','subscription']]:[['shield','Data &amp; privacy',`${pcount()}/4`,'report'],['db','Data &amp; storage','1.42 GB','storage'],['check','Daily check-in','12 days','checkin'],['chat','Community &amp; saved','','community'],['sparkles','Note assistant','','assistant-tools'],['star','Lumina Atlas Pro','','subscription']])}
- ${grp('Language &amp; region',[['globe','App language','English','lang'],['pin','Country &amp; region','United States','region']])}
+ ${grp('Language &amp; region',[['globe','App language',LANGS.find(l=>l[0]===LG())[1],'lang'],['pin','Country &amp; region',cName(X.region),'region']])}
  ${grp('Support',[['help','Help &amp; FAQ','','help'],['chat','Send feedback','','feedback'],['share','Share Lumina','','invite'],['star','About Lumina','2.4.1','about']])}
  <div class="foot"><div style="color:var(--ink);display:inline-block">${emblem(28)}</div><div class="lbl" style="margin-top:6px">LUMINA ATLAS 2.4.1 · LOCAL FIRST · ON-DEVICE AI</div></div>
  <button class="signout" data-a="signout">Sign out</button>`};
@@ -961,7 +963,7 @@ const SCROLLS=new Map(); // where each screen was left, so going back returns th
 function applyTheme(){const dark=S.scheme==='dark'||(S.scheme==='system'&&sysDark());const a=ACC[S.acc];
  ph.classList.toggle('dark',dark);ph.style.setProperty('--acc',a[1]);ph.style.setProperty('--acci',dark?a[3]:a[2]);document.documentElement.style.setProperty('--acc',a[1])}
 function render(nav){
- applyTheme();
+ applyTheme();applyLang();
  const s=S.signedIn?cur():'signin';
  const old=ph.querySelector('.scr:not(.leave)');const cut=dir==='cut',oldTop=old?old.scrollTop:0;if(nav&&old)SCROLLS.set(lastScreen,oldTop);
  const st=!nav&&old&&lastScreen===s?oldTop:nav&&(cut||keepTop)&&lastScreen!==s?SCROLLS.get(s)||0:0;keepTop=false;
@@ -975,7 +977,7 @@ function render(nav){
  const heroTop=s==='photo-note'&&entry(S.cur).img;
  const body=(V[s]||(()=>later(s)))();
  const bar=S.signedIn&&hasBar(s)?`<nav class="nav ${arrive&&!wasNav?'mx-in':''}" aria-label="${S.mode==='pro'?'Pro':'Lifestyle'} tabs"><i class="ind"></i>${BAR[S.mode].slice(0,2).map(b=>tabBtn(b,s)).join('')}<button class="shut" data-a="go:${S.mode==='pro'?'camera-pro':'camera-life'}" aria-label="Open camera">${ic('cam')}</button>${BAR[S.mode].slice(2).map(b=>tabBtn(b,s)).join('')}</nav>`:'';
- ph.innerHTML=`<div class="island"></div><div class="sb ${cam||heroTop?'w':''}" id="sb"><span class="num" style="font-family:Geist">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.3a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="currentColor"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
+ ph.innerHTML=`<div class="island"></div><div class="sb ${cam||heroTop?'w':s==='world'?'wb':''}" id="sb"><span class="num" style="font-family:Geist">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.3a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="currentColor"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
  <div class="scr ${cam?'full':''} ${heroTop?'top0':''} ${bar?'hasbar':''} ${fresh?'enter':''} ${fresh&&(!anim||d==='fade')?'in-fade':''} ${anim&&d!=='fade'?'in-'+d:''}" id="scr">${body}</div>
  ${s==='assistant-home'?`${qmenu()}<button class="fab ${arrive&&!wasFab?'mx-in':''}" data-a="qm" aria-expanded="${qm}" aria-label="${qm?'Close quick menu':'Open quick menu'}" style="${qm?'transform:rotate(180deg)':''}">${ic(qm?'minus':'plus')}</button>`:''}
  ${bar}
@@ -983,7 +985,7 @@ function render(nav){
  ${flash?'<div class="flash"></div>':''}
  <div class="homeind ${cam?'w':''}"></div>
  <div class="toast" role="status" aria-live="polite"></div><input type="file" id="afile" accept="audio/*" hidden><input type="file" id="mfile" accept="image/*" hidden>`;
- flash=false;
+ flash=false;trDom(ph);
  const sc=ph.querySelector('.scr:not(.leave)');if(sc){stagger(sc,fresh);if(st)sc.scrollTop=st;if(heroTop){const sb=document.getElementById('sb');const upd=y=>{sb.classList.toggle('w',!(y>440))};sc.addEventListener('scroll',()=>upd(sc.scrollTop),{passive:true});upd(st?sc.scrollTop:0)}}
  lastScreen=s;renderJump();
  if(s==='photo-note'&&editing){const t=document.getElementById('edt');t&&t.focus()}
@@ -1075,7 +1077,7 @@ function fxApply(reverts,marks){
  marks.forEach(([n,c])=>fxPlay(n,c));
 }
 // swap a results container in place, animating only the rows that are new
-function fxPatch(el,html){if(!el)return;if(RM()){el.innerHTML=html;return}const snap=mxMeasure(el),o=[...el.children].filter(c=>!c.classList.contains('fx-ghost'));el.innerHTML=html;
+function fxPatch(el,html){if(!el)return;if(RM()){el.innerHTML=html;trDom(el);return}const snap=mxMeasure(el),o=[...el.children].filter(c=>!c.classList.contains('fx-ghost'));el.innerHTML=html;trDom(el);
  const reverts=[],marks=[];mxSnap=snap;mxPairs=[];fxWalk([...el.children],o,false,reverts,marks);mxGlide(mxPairs,snap);mxSnap=null;fxApply(reverts,marks)}
 ph.addEventListener('pointerdown',e=>{if(RM()||e.button>0)return;const t=e.target.closest('button,[data-a],a,label,summary,[role=tab],[role=switch]');if(!t||!ph.contains(t))return;
  if(!fxLayer.isConnected)ph.appendChild(fxLayer);const r=ph.getBoundingClientRect(),k=ph.offsetWidth/r.width||1,i=document.createElement('i');
@@ -1124,7 +1126,7 @@ function renderJump(){
  const c=S.signedIn?cur():'signin',ix=ORDER.indexOf(c);const si=SECTIONS.findIndex(x=>x[1].some(y=>y[0]===c));if(openSec===null||renderJump.last!==c){openSec=si;renderJump.last=c}
  const J=document.getElementById('jump'),pos=`${ix<0?'<b>—</b>':'<b>'+String(ix+1).padStart(2,'0')+'</b>'} / ${ORDER.length}${ix<0?'':' · '+LABEL[c][1]}`;
  if(!J.firstChild)J.innerHTML=`<div class="toc-h"><span class="pos">${pos}</span><button class="step" type="button" data-step="-1" aria-label="Previous screen">${arrow('l')}</button><button class="step" type="button" data-step="1" aria-label="Next screen">${arrow('r')}</button></div>
- <div class="toc-s">${SECTIONS.map(([t,l],gi)=>`<div class="tsec ${openSec===gi?'open':''} ${si===gi?'has':''}"><button class="tsh" type="button" data-sec="${gi}" aria-expanded="${openSec===gi}"><i>${['I','II','III','IV','V','VI','VII','VIII','IX'][gi]}</i><span class="sp">${t}</span><span class="cnt2">${l[0][1]}–${l[l.length-1][1]}</span><span class="pm">${ic('plus')}</span></button><div class="tsb"><div><div class="toc-g">${l.map(([sc,pn,nm])=>`<button type="button" class="tr ${c===sc?'on':''}" data-j="${sc}" ${c===sc?'aria-current="true"':''}><span class="no">${pn}</span><span>${nm}</span><span class="go">${arrow('r')}</span></button>`).join('')}</div></div></div></div>`).join('')}</div>`;
+ <div class="toc-s">${SECTIONS.map(([t,l],gi)=>`<div class="tsec ${openSec===gi?'open':''} ${si===gi?'has':''}"><button class="tsh" type="button" data-sec="${gi}" aria-expanded="${openSec===gi}"><i>${['I','II','III','IV','V','VI','VII','VIII','IX','X'][gi]}</i><span class="sp">${t}</span><span class="cnt2">${l[0][1]}${l[1]?'–'+l[l.length-1][1]:''}</span><span class="pm">${ic('plus')}</span></button><div class="tsb"><div><div class="toc-g">${l.map(([sc,pn,nm])=>`<button type="button" class="tr ${c===sc?'on':''}" data-j="${sc}" ${c===sc?'aria-current="true"':''}><span class="no">${pn}</span><span>${nm}</span><span class="go">${arrow('r')}</span></button>`).join('')}</div></div></div></div>`).join('')}</div>`;
  else{
   const p=J.querySelector('.pos');if(renderJump.pos!==pos){p.innerHTML=pos;fxPlay(p,'fx-txt')}
   const key=c+'|'+openSec;if(renderJump.key!==key){renderJump.key=key;
@@ -1142,7 +1144,7 @@ function jumpTo(sc){S.signedIn=true;
  const parents={'photo-note':[r],'camera-life':['assistant-home'],'camera-pro':['summary'],'capture-hub':[r],'organize':[r,'capture-hub'],'entry-detail':[r,'capture-hub','organize'],'correction':[r,'entry-detail'],'models':['settings','writing-model'],'report':['summary'],'privacy':['summary','report'],'appearance':['settings'],'writing-model':['settings']};
  const was=ORDER.indexOf(cur());dir=ORDER.indexOf(sc)>=was?'push':'pop';
  if(sc==='signin'){S.signedIn=false;S.stack=[root()];sheet=null;qm=false;save();render(true);return}
- const extra={'keywords':['journal-calendar'],'find':['journal-calendar'],'week':['journal-calendar'],'editor-life':['photo-note'],'sync-conflict':['entry-detail'],'sources':['entry-detail'],'audio':['capture-hub'],'gallery':['share-pro'],'tags':['editor-life'],'event':['organize'],'post-options':['community'],'collection5':['community'],'later5':['community','collection5'],'saved5':['community','collection5'],'less5':['community','collection5'],'assistant-chat':['assistant-tools'],'favorites':['health'],'run':['fitness'],'devices':['fitness'],'sessions':['fitness'],'locations':['footprints'],'ideas':['pro-journal'],'editor-pro':['pro-journal'],'draft':['writing-model'],'share-pro':['editor-pro'],'past':['share-pro'],'profile':['settings'],'tone':['settings'],'lang':['settings'],'region':['settings'],'storage':['settings','report'],'export':['settings','report'],'subscription':['settings'],'support-plan':['settings','subscription'],'about':['settings'],'help':['settings'],'feedback':['settings'],'invite':['settings','about'],'media':['assistant-home'],'voice':['assistant-home'],'stars':['assistant-home'],'todos':['assistant-home'],'checkin':['assistant-home'],'community':['assistant-home'],'album':['assistant-home'],'tree-hole':['assistant-home'],'walk':['map'],'map':[],'journal-calendar':[],'footprints':[],'fitness':[],'health':['summary'],'pro-journal':['summary'],'assistant-tools':['assistant-home'],'thread':['threads'],'light-index':['summary'],'issue':[r],'marks':[r]};if(sc==='marks'){X.mk=0;X.mkok=''}
+ const extra={'world':[S.mode==='pro'?'footprints':'map'],'keywords':['journal-calendar'],'find':['journal-calendar'],'week':['journal-calendar'],'editor-life':['photo-note'],'sync-conflict':['entry-detail'],'sources':['entry-detail'],'audio':['capture-hub'],'gallery':['share-pro'],'tags':['editor-life'],'event':['organize'],'post-options':['community'],'collection5':['community'],'later5':['community','collection5'],'saved5':['community','collection5'],'less5':['community','collection5'],'assistant-chat':['assistant-tools'],'favorites':['health'],'run':['fitness'],'devices':['fitness'],'sessions':['fitness'],'locations':['footprints'],'ideas':['pro-journal'],'editor-pro':['pro-journal'],'draft':['writing-model'],'share-pro':['editor-pro'],'past':['share-pro'],'profile':['settings'],'tone':['settings'],'lang':['settings'],'region':['settings'],'storage':['settings','report'],'export':['settings','report'],'subscription':['settings'],'support-plan':['settings','subscription'],'about':['settings'],'help':['settings'],'feedback':['settings'],'invite':['settings','about'],'media':['assistant-home'],'voice':['assistant-home'],'stars':['assistant-home'],'todos':['assistant-home'],'checkin':['assistant-home'],'community':['assistant-home'],'album':['assistant-home'],'tree-hole':['assistant-home'],'walk':['map'],'map':[],'journal-calendar':[],'footprints':[],'fitness':[],'health':['summary'],'pro-journal':['summary'],'assistant-tools':['assistant-home'],'thread':['threads'],'light-index':['summary'],'issue':[r],'marks':[r]};if(sc==='marks'){X.mk=0;X.mkok=''}
  if(/^trend-/.test(sc))extra[sc]=['health'];if(/^training-/.test(sc))extra[sc]=['fitness','sessions'];if(/^spot-/.test(sc))extra[sc]=['footprints'];if(/^memo-/.test(sc))extra[sc]=['pro-journal'];
  Object.assign(parents,extra);if(sc==='tags')X.tagFor='life';if(/^trend-(\d)/.test(sc))X.trend=+sc.slice(6);
  S.stack=[...(parents[sc]||[root()]).filter(x=>x!==sc),sc];if(S.stack.length>1&&S.stack[0]!==root()&&!isTabAny(S.stack[0]))S.stack.unshift(root());sheet=null;qm=false;save();render(true)}
@@ -1242,7 +1244,7 @@ const prefetch=async()=>{const get=src=>new Promise(r=>{if(LOADED.has(src))retur
 if(document.fonts)document.fonts.addEventListener("loadingdone",()=>renderJump()); // switch knobs are measured from text
 const dev=document.getElementById('dev'),stage=document.getElementById('stage');
 function fit(){const narrow=innerWidth<560;dev.classList.toggle('bare',narrow);const W=narrow?402:428,H=narrow?874:900;
- const s=Math.min(1,(narrow?innerWidth:Math.min(innerWidth-32,W))/W,narrow?1:(innerHeight-48)/H);
+ const s=Math.min(1,(narrow?document.documentElement.clientWidth:Math.min(innerWidth-32,W))/W,narrow?1:(innerHeight-48)/H);
  dev.style.transform=`scale(${s})`;stage.style.width=W*s+'px';stage.style.height=H*s+'px'}
 const ro=new ResizeObserver(fit);ro.observe(document.body);fit();
 render(true);

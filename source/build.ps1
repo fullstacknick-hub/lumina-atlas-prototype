@@ -7,12 +7,30 @@ $ErrorActionPreference = 'Stop'
 $enc = New-Object System.Text.UTF8Encoding $false
 function Read-Src($n) { [IO.File]::ReadAllText((Join-Path $PSScriptRoot $n), $enc) }
 
+# every language must have the same number of words in each group as the English keys
+$n = 0; $want = @(); $at = 0
+foreach ($l in (Read-Src 'lang-data.js') -split "`n") {
+ if ($l -match '^const TK|^.?[a-zA-Z-]+.?:\[\s*$') { $n++; $at = 0; $name = $l.Trim() }
+ elseif ($l -match "^'.*\|") { $c = $l.Split('|').Count; if ($n -eq 1) { $want += $c } elseif ($c -ne $want[$at]) { throw "lang-data.js: $name group $($at + 1) has $c entries, expected $($want[$at])" }; $at++ }
+}
+
+# lang/*.txt: one topic per file, English first, then one line per language with the same number of entries
+$langs = $null
+$tx = foreach ($f in (Get-ChildItem (Join-Path $PSScriptRoot 'lang') -Filter *.txt | Sort-Object Name)) {
+ $L = @([IO.File]::ReadAllText($f.FullName, $enc).Trim() -split "\r?\n"); $c = $L[0].Split('|').Count; $h = [regex]::Matches($L[0], '#').Count
+ $ids = ($L | ForEach-Object { $_.Split('|')[0] }) -join ','; if (-not $langs) { $langs = $ids }
+ if ($ids -ne $langs -or $L.Count -ne 20) { throw "lang/$($f.Name): languages are $ids" }
+ foreach ($x in $L) { if ($x.Split('|').Count -ne $c -or [regex]::Matches($x, '#').Count -ne $h) { throw "lang/$($f.Name): $($x.Split('|')[0]) does not match the English line" } }
+ '`' + (($L -join "`n").Replace('\', '\\').Replace('`', '\`').Replace('${', '\${')) + '`'
+}
+$tx = "const TX=[`n" + ($tx -join ",`n") + "];`n"
+
 $s = Read-Src 'index.src.html'
 $prev = [IO.File]::ReadAllText($Out, $enc)
 $m = [regex]::Match($prev, 'const PH=\{.*?\};(?=\r?\n)')
 if (-not $m.Success) { throw 'Could not find the PH photo table in the existing index.html' }
 
-$scr = (@('map.js', 'screens1.js', 'screens2.js', 'screens3.js', 'screens4.js', 'screens5.js') | ForEach-Object { (Read-Src $_) + "`n" }) -join ''
+$scr = $tx + (@('lang-data.js', 'lang.js', 'world-data.js', 'map.js', 'screens1.js', 'screens2.js', 'screens3.js', 'screens4.js', 'screens5.js', 'world.js') | ForEach-Object { (Read-Src $_) + "`n" }) -join ''
 $s = $s.Replace('/*ICONS*/', (Read-Src 'icons.js')).Replace('/*PHOTOS*/', $m.Value)
 $s = $s.Replace('/*SCREENS*/', $scr).Replace('/*ACTIONS*/', (Read-Src 'actions.js'))
 $s = $s.Replace('/*SCREENSCSS*/', (Read-Src 'screens.css'))

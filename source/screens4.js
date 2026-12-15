@@ -22,17 +22,6 @@ V['tone']=()=>{const base=TONES[S.tone];const s=base.split(/(?<=\.)\s/);const tx
  <div class="card" style="margin-top:16px"><div class="row"><span class="lbl sp">SAMPLE PREVIEW</span>${pv('ai','Sample')}</div><div class="ser" style="font-size:22px;margin-top:8px">A pause in Southgate</div><p class="preview" key="${S.tone}${X.len}" style="margin-top:8px">${esc(txt)}</p></div>
  <div class="list" style="margin-top:12px">${li('sparkles','Writing &amp; models','Model choice, on-device privacy &amp; history','','go:writing-model')}</div>`};
 
-/* ---------- P81 Language / P82 Region ---------- */
-const LANGP={English:['Today','Recent notes','Neighbourhood map'],Spanish:['Hoy','Notas recientes','Mapa del barrio'],Japanese:['今日','最近のノート','近所の地図']};
-V['lang']=()=>`${H('App language')}
- <div class="list" style="margin-top:16px">${Object.keys(LANGP).map(l=>`<button class="li" data-a="lang:${l}">${radio(X.lang===l)}<div class="sp t">${l}</div><span class="v">${{English:'English',Spanish:'Español',Japanese:'日本語'}[l]}</span></button>`).join('')}</div>
- <div class="card" style="margin-top:14px"><div class="lbl">DISPLAY PREVIEW</div><div class="langp" key="${X.lang}">${LANGP[X.lang].map((t,i)=>`<span style="--i:${i}">${t}</span>`).join('')}</div></div>
- <p class="lbl" style="margin-top:12px">PREVIEWS THE PREFERENCE ONLY · OTHER SCREENS STAY IN ENGLISH</p>`;
-const REG={'United States':['Sunday, Nov 15, 2026','8:32 AM','11/15/2026'],'United Kingdom':['Sunday 15 Nov 2026','08:32','15/11/2026'],Canada:['Sunday, November 15, 2026','8:32 a.m.','2026-11-15'],Japan:['2026年11月15日(日)','8:32','2026/11/15']};
-V['region']=()=>`${H('Country &amp; region')}
- <div class="list" style="margin-top:16px">${Object.keys(REG).map(r=>`<button class="li" data-a="region:${r}">${radio(X.region===r)}<div class="sp t">${r}</div></button>`).join('')}</div>
- <div class="card" style="margin-top:14px"><div class="lbl">DATE FORMAT PREVIEW</div><div class="langp" key="${X.region}">${REG[X.region].map((t,i)=>`<span class="num" style="--i:${i}">${t}</span>`).join('')}</div></div>
- <p class="lbl" style="margin-top:12px">FIXED SAMPLE DATE · YOUR DEVICE LOCALE IS NOT CHANGED</p>`;
 
 /* ---------- P85 Data & Storage ---------- */
 V['storage']=()=>`${H('Data &amp; storage')}

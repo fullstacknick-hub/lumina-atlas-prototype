@@ -55,6 +55,7 @@ Object.assign(A,{
  tone:t=>{S.tone=t;rr()},
  len:v=>{X.len=v;rr()},
  lang:l=>{X.lang=l;rr()},
+ ...worldActs,
  region:r=>{X.region=r;rr()},
  exp:k=>{X.exp=k;rr()},
  download:()=>{const es=S.entries;let txt,type,name;if(X.exp==='md'){txt='# Lumina Atlas · journal export\n\n'+es.map(e=>`## ${e.title}\n${e.dw||''} ${e.d} 2026, ${e.t} · ${e.loc}\n\n${e.body||'(no text)'}\n`).join('\n');type='text/markdown';name='lumina-journals.md'}else{txt=JSON.stringify(es.map(({id,d,t,title,loc,body,cats,tags})=>({id,date:d+' 2026',time:t,title,place:loc,body,categories:cats,tags})),null,2);type='application/json';name='lumina-journals.json'}

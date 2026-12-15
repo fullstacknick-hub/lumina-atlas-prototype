@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumina Atlas prototype</title>
 <meta name="claude:search" content="A high-fidelity interactive prototype of Lumina Atlas, a photo-led life journal app, shown in a phone frame beside its design rationale. Browse real photographs as journal entries, capture with a camera, review AI suggestions labeled by source, correct them, and switch to a data-dense Pro mode with health trends and privacy controls. Feels like a photography monograph crossed with a precision instrument; a capstone UX case study and app mockup.">
+<!-- fonts load without blocking: a slow font host must not hold back the page or its local photos -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>(d=>{let p=null;try{p=localStorage.getItem("lumina-motion")}catch(e){}d.dataset.motion=p||"full"})(document.documentElement)</script>
 <style>
 :root{color-scheme:light dark;--pg:light-dark(#f1f0ef,#111110);--pgink:light-dark(#21201c,#eeeeec);--pgsub:light-dark(#63635e,#b5b3ad);--pgline:light-dark(#dad9d6,#31312e);--pgcard:light-dark(#fdfdfc,#191918)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -146,7 +149,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .tg[aria-checked=true]{background:var(--acc)}
 .tg[aria-checked=true]::after{transform:translateX(20px)}
 .seg{display:flex;background:var(--card);border-radius:13px;padding:3px;gap:2px}
-.seg button{flex:1;min-height:34px;border-radius:10px;font-size:13px;color:var(--sub);white-space:nowrap;font-weight:500}
+.seg button{flex:1;min-height:34px;border-radius:10px;font-size:13px;color:var(--sub);white-space:nowrap;font-weight:500;text-align:center}
 .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 .5px var(--line)}
 .ph.dark .seg button.on{background:#3b3a37}
 /* lists */
@@ -175,7 +178,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .shut{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;margin:auto;box-shadow:0 0 0 4px var(--bg),0 8px 18px -6px var(--acc);transition:transform .12s}
 .shut:active{transform:scale(.92)}
 .shut svg.i{width:25px;height:25px;stroke-width:1.8}
-.toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,24px) scale(.94);opacity:0;background:rgba(17,17,16,.9);color:#eeeeec;font-size:13px;padding:10px 16px;border-radius:14px;z-index:90;transition:opacity .25s,transform .5s var(--spring);pointer-events:none;max-width:340px;text-align:center;backdrop-filter:blur(10px)}
+.toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,24px) scale(.94);opacity:0;background:rgba(17,17,16,.9);color:#eeeeec;font-size:13px;padding:10px 16px;border-radius:14px;z-index:90;transition:opacity .25s,transform .5s var(--spring);pointer-events:none;max-width:340px;width:max-content;text-align:center;backdrop-filter:blur(10px)}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,.38);z-index:80;display:flex;align-items:flex-end}
 .sheet{background:var(--bg);width:100%;border-radius:30px 30px 0 0;padding:10px 20px 40px}
@@ -415,7 +418,7 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 @keyframes fadeIn{from{opacity:0}}
 @keyframes fadeOut{to{opacity:0;transform:scale(.985)}}
 /* images: blur-up */
-img.lz{background-size:cover;background-position:center;filter:blur(14px);transform:scale(1.08);transition:filter .7s var(--out),transform .9s var(--out)}
+img.lz{background-size:cover;background-position:center;filter:blur(14px);transform:scale(1.08);transition:filter .3s var(--out),transform .45s var(--out)}
 img.lz.ok{filter:none;transform:none}
 .cover img.lz.ok{transform:none}
 .enter .cover img.lz.ok,.enter .hero img.lz.ok{animation:kb 9s var(--out) both}
@@ -490,25 +493,29 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
 .fxl{position:absolute;inset:0;pointer-events:none;z-index:95;overflow:hidden;border-radius:inherit}
 .fxl i{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--acc);opacity:.22;animation:rip .6s var(--out) forwards}
 @keyframes rip{from{transform:scale(.2)}to{transform:scale(1.25);opacity:0}}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:ease}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv,.prv{opacity:1;transform:none}img.lz{filter:none;transform:none}}
+/*MOTIONCSS*/
+:root[data-motion=reduced] *{transition:none!important;animation:none!important}
+:root[data-motion=reduced] *::before,:root[data-motion=reduced] *::after{transition:none!important;animation:none!important}
+:root[data-motion=reduced] :is(.rv,.prv){opacity:1;transform:none}:root[data-motion=reduced] img.lz{filter:none;transform:none}
 </style>
 </head>
 <body>
 <div class="wrap">
  <div class="stagecol"><div class="stage" id="stage"><div class="device" id="dev"><i class="pw"></i><div class="ph" id="ph"></div></div></div></div>
  <aside>
-  <div class="kick">Capstone prototype · all 92 screens · v2.4.1</div>
+  <div class="kick">Capstone prototype · all 99 screens · v2.5.0</div>
   <h1>Lumina Atlas<br><i>a field journal of light</i></h1>
-  <p class="lede">Every entry begins as a photograph: time, place and light caught by the device, words added by you, and a few careful suggestions from on-device AI that always say where they came from. Tap through the phone, or open any of the 92 screens from the contents below. Every screen shares one model, so a correction, a favorite or a privacy switch appears everywhere at once.</p>
+  <p class="lede">Every entry begins as a photograph: time, place and light caught by the device, words added by you, and a few careful suggestions from on-device AI that always say where they came from. Tap through the phone, or open any of the 99 screens from the contents below. Every screen shares one model, so a correction, a favorite or a privacy switch appears everywhere at once.</p>
   <h2>Contents</h2>
   <nav class="toc" id="jump" aria-label="Prototype screens"></nav>
   <h2>Demo controls</h2>
   <div class="ctl">
    <div class="cg">Mode <div class="pseg" id="c-mode" role="radiogroup" aria-label="Mode"><span class="knob"></span><button type="button" role="radio" data-v="life">Lifestyle</button><button type="button" role="radio" data-v="pro">Pro</button></div></div>
    <div class="cg">Appearance <div class="pseg" id="c-dark" role="radiogroup" aria-label="Appearance"><span class="knob"></span><button type="button" role="radio" data-v="light">Light</button><button type="button" role="radio" data-v="dark">Dark</button></div></div>
+   <div class="cg">Motion <div class="pseg" id="c-motion" role="radiogroup" aria-label="Motion" aria-describedby="c-motion-n"><span class="knob"></span><button type="button" role="radio" data-v="full">Full</button><button type="button" role="radio" data-v="reduced">Reduced</button></div></div>
    <button id="c-reset" class="reset" type="button">Reset demo data</button>
   </div>
+  <p class="note" id="c-motion-n" style="margin-top:12px" hidden>This device asks for less motion. The prototype plays its animations anyway; choose Reduced to turn them off.</p>
   <p class="note" style="margin-top:12px">Photographs are real, open-licensed images credited below. Health figures, access logs and model settings are sample data; no camera, sensor or model is connected.</p>
 
   <section class="rat">
@@ -518,6 +525,9 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
    <p>Lifestyle and Pro read the same entries, assets, theme and privacy state. Lifestyle opens on a single full-bleed cover story, a week strip and a two-column feed where photographs set the rhythm. Pro opens on numbers: a seven or thirty-day chart, four small-multiple trends, heart-rate zones and a privacy ring. Switching modes in Settings keeps you on Settings and changes the floating bar beneath your thumb, so the relationship is shown rather than explained.</p>
    <h3>Provenance you can read at a glance</h3>
    <p>Three marks, used everywhere and never mixed in one sentence. A round slate dot means the device captured it: time, GPS to ±3 m, EXIF. A sage diamond means you wrote or corrected it. A dashed amber tag with a four-point star means AI inferred it, and the dashed edge is deliberate: an unfinished outline for an unconfirmed claim. Journal Detail carries a full provenance ledger, and assisted drafts highlight the AI-written spans inside your own prose.</p>
+   <h3>Giving it back</h3>
+   <p>Capturing is only half of a journal. Threads notices when notes return to the same person, object or place, shows the words that made it think so, and draws the connection as a dashed amber line. Your yes turns that line solid and green; your no removes it. Postcards, the monthly issue and sealed notes return entries to people, including a later you. The Atlas can play the month back pin by pin.</p>
+   <p>Check-in stopped counting streaks. A day without an entry is shown as a blank page, because a slow journal should never make you feel behind.</p>
    <h3>Human in the loop</h3>
    <p>Suggestions wait for consent. The suggested event link shows its evidence (two photos within 40 m and overlapping minutes) and does nothing until you confirm; both answers are reversible. The weather inference on The Long Way Home sits in its own "not a device fact" panel with Correct and Remove. Correct Entry shows a before and after, and confirming relabels the value as provided by you on the entry, in Organize and in the ledger.</p>
    <h3>Designed for partial failure</h3>
@@ -543,7 +553,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /*PHOTOS*/
 const LOADED=new Set();window.__ld=(el)=>{el.classList.add('ok');LOADED.add(el.getAttribute('src'))};
 const im=(k,alt='',sz='l')=>{const p=PH[k];if(!p)return '';if(p.pending)return `<span class="ph-pend" role="img" aria-label="Photo to come: ${esc(p.alt)}"><span>${esc(p.alt)}</span></span>`;const src=p.src||(`img/${sz}/${k}.webp`);const ok=LOADED.has(src)||p.src;
- return `<img class="lz ${ok?'ok':''}" src="${esc(src)}" alt="${esc(alt||p.alt||'')}" ${sz==='l'?'fetchpriority="high"':'loading="lazy"'} decoding="async" onload="__ld(this)" style="object-position:${p.pos||'50% 50%'};${p.q&&!ok?`background-image:url(${p.q})`:''}">`};
+ return `<img class="lz ${ok?'ok':''}" src="${esc(src)}" alt="${esc(alt||p.alt||'')}" ${sz==='l'?'fetchpriority="high"':ok?'':'loading="lazy"'} decoding="${ok?'sync':'async'}" onload="__ld(this)" style="object-position:${p.pos||'50% 50%'};${p.q&&!ok?`background-image:url(${p.q})`:''}">`};
 const pf=(k,style='',cls='',sz='s')=>`<div class="pf ${cls}" style="${style}">${im(k,'',sz)}</div>`;
 
 /* ================= data ================= */
@@ -596,7 +606,7 @@ const backbar=(right='',label='Back')=>`<div class="bar"><button class="back" da
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function toast(m){const t=ph.querySelector('.toast');if(!t)return;const was=t.classList.contains('on');t.textContent=m;t.classList.add('on');if(was)fxPlay(t,'bump');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
 function go(s){dir='push';S.stack.push(s);qm=false;editing=false;save();render(true)}
-function back(){dir='pop';if(S.stack.length>1)S.stack.pop();qm=false;editing=false;save();render(true)}
+function back(){dir='pop';keepTop=true;if(S.stack.length>1)S.stack.pop();qm=false;editing=false;save();render(true)}
 function tab(s){dir='fade';S.stack=[s];qm=false;editing=false;save();render(true)}
 const root=()=>S.mode==='pro'?'summary':'assistant-home';
 
@@ -609,7 +619,8 @@ const SECTIONS=[
  ['Pro · overview, fitness & metrics',[['summary','P36','Data Overview'],['camera-pro','P37','Pro Camera'],['health','P38','Health Data'],['favorites','P39','Edit Health Favorites'],['trend-0','P40','Steps Trend'],['trend-1','P41','Resting Heart Rate'],['trend-2','P42','Sleep Trend'],['trend-3','P43','Cardio Fitness'],['trend-4','P44','Running Pace'],['fitness','P45','Fitness'],['run','P46','Run Detail'],['devices','P47','Data Sources'],['sessions','P48','Workout Log'],['training-0','P49','Outdoor Run Brief'],['training-1','P50','Morning Walk Brief'],['training-2','P51','Night Run Brief'],['training-3','P52','Cycling Brief']]],
  ['Footprints · places',[['footprints','P53','Footprints'],['locations','P54','Location Index'],['spot-0','P55','Southgate Lane · Corner Café'],['spot-1','P56','North Park · Ginkgo Walk'],['spot-2','P57','Willow River Promenade'],['spot-3','P58','Library No. 3'],['spot-4','P59','Old Town Bakery'],['spot-5','P60','Riverside Path · East'],['spot-6','P61','Old Library · Reading Room'],['spot-7','P62','Willow River Bridge'],['spot-8','P63','Old Town Café'],['spot-9','P64','Linden District']]],
  ['Pro notes · writing & sharing',[['pro-journal','P65','Pro Journal'],['ideas','P66','Note Ideas'],['editor-pro','P67','Pro Note Editor'],['writing-model','P68','Writing & Models'],['models','P69','Models & Inference'],['draft','P70','Writing Draft'],['memo-0','P71','Southgate Lane Note'],['memo-1','P72','North Park Note'],['memo-2','P73','Library Note'],['share-pro','P74','Publish & Share'],['past','P75','Share Preview History']]],
- ['Settings · account & data',[['settings','P76','Me & Settings'],['signin','P77','Local Sign-In & Sign-Up'],['profile','P78','Profile'],['appearance','P79','Appearance & Theme'],['tone','P80','Writing Tone'],['lang','P81','App Language'],['region','P82','Country & Region'],['report','P83','Data & Privacy'],['privacy','P84','Privacy Dashboard'],['storage','P85','Data & Storage'],['export','P86','Export Notes'],['subscription','P87','Subscription'],['support-plan','P88','Subscription Details'],['about','P89','About Lumina'],['help','P90','Help & FAQ'],['feedback','P91','Feedback'],['invite','P92','Share App']]]];
+ ['Settings · account & data',[['settings','P76','Me & Settings'],['signin','P77','Local Sign-In & Sign-Up'],['profile','P78','Profile'],['appearance','P79','Appearance & Theme'],['tone','P80','Writing Tone'],['lang','P81','App Language'],['region','P82','Country & Region'],['report','P83','Data & Privacy'],['privacy','P84','Privacy Dashboard'],['storage','P85','Data & Storage'],['export','P86','Export Notes'],['subscription','P87','Subscription'],['support-plan','P88','Subscription Details'],['about','P89','About Lumina'],['help','P90','Help & FAQ'],['feedback','P91','Feedback'],['invite','P92','Share App']]],
+ ['Giving it back · look back & pass on',[['threads','P93','Threads'],['thread','P94','Thread'],['postcard','P95','Postcard'],['issue','P96','The Monthly Issue'],['light-index','P97','Light Index'],['sealed','P98','Sealed Notes'],['marks','P99','The Three Marks']]]];
 SECTIONS.forEach(([t,l])=>l.forEach(([k,p,n])=>LABEL[k]=[p,n]));
 const LATER={map:['Memory Atlas','P04','map'],'journal-calendar':['Calendar','P05','cal'],footprints:['Footprints','P53','pin'],fitness:['Fitness','P45','run'],voice:['Voice Recorder','P14','mic'],stars:['My Favorites','P10','heart'],todos:['To-Do List','P11','list'],checkin:['Daily Check-In','P12','check'],community:['Stroll Community','P26','chat'],album:['Light Gallery','P08','img'],event:['Old Town Walk','P25','map'],health:['Health Data','P38','pulse'],sources:['Data Sources','P47','phone'],export:['Export Notes','P86','share'],'pro-journal':['Pro Journal','P65','notes'],run:['Run Detail','P46','run'],storage:['Data & Storage','P85','db'],profile:['Profile','P78','user'],lang:['App Language','P81','globe'],region:['Country & Region','P82','pin'],about:['About Lumina','P89','star'],help:['Help & FAQ','P90','help'],feedback:['Feedback','P91','chat'],subscription:['Subscription','P87','star'],search:['Search Journals','P06','search']};
 const BAR={life:[['assistant-home','Journal','notes'],['map','Atlas','map'],['journal-calendar','Calendar','cal'],['settings','Me','user']],pro:[['summary','Overview','pulse'],['footprints','Footprints','pin'],['fitness','Fitness','run'],['settings','Settings','gear']]};
@@ -628,7 +639,7 @@ V['assistant-home']=()=>{
  const dw=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  return `<div class="mast"><div><div class="lbl">SUNDAY · 15 NOVEMBER 2026</div><div class="wm" style="margin-top:6px">Lumina<i>.</i></div></div><button class="icb" data-a="go:stars" aria-label="My Favorites">${ic('heart')}</button></div>
  <div class="dateline sm sub">${ic('pin','style="width:15px;height:15px"')}<span>North Park</span><span class="faint">·</span><span class="num xs">9°C clear</span><span class="sp"></span>${pv('dv','Device')}</div>
- <label class="search">${ic('search')}<input id="q" type="search" placeholder="Search 20 journals, places, moods" value="${esc(S.q)}" data-in="q" aria-label="Search journals"></label>
+ <label class="search">${ic('search')}<input id="q" type="search" placeholder="Search ${S.entries.length} journals from November" value="${esc(S.q)}" data-in="q" aria-label="Search journals"></label>
  ${S.q||S.cat!=='All'?'':`<button class="cover" data-a="open:${today.id}">${im(today.img)}<div class="sh"></div><div class="tl"><span>TODAY · No. ${String(today.n).padStart(3,'0')}</span><span>${today.t} · ${esc(today.loc.split(' · ')[0])}</span></div><div class="bt"><h3>${esc(today.title)}</h3><p>${esc(today.body)}</p></div></button>`}
  <div class="tools">
   <button data-a="import">${ic('img')}Photo</button>
@@ -636,15 +647,18 @@ V['assistant-home']=()=>{
   <button data-a="go:voice">${ic('rec')}Record</button>
   <button data-a="go:media">${ic('lib')}Library</button>
  </div>
+ ${(()=>{const i=THREADS.findIndex((_,k)=>!kept(k)&&!X.thide.includes(k));return i<0?`<button class="tease" data-a="go:threads"><span class="lbl">THREADS</span><span class="ser">Your stories from November</span></button>`:`<button class="tease" data-a="go:threads"><span class="lbl ai">✦ A THREAD, MAYBE</span><span class="ser">${THREADS[i].t}</span>${tline(i)}</button>`})()}
  <div class="auto"><div class="sp"><b>Write a journal after each photo</b><div class="sub xs" style="margin-top:2px">${S.auto?'On · Gemma 3 drafts on device, marked AI until you edit':'Off · the camera keeps the photo only'}</div></div>${tg(S.auto,'auto','Write a journal with AI after each photo')}</div>
- <div class="sec"><h2>This week</h2><span class="lbl">NOV 9 — 15 · 9 NOTES</span></div>
+ <div class="sec"><h2>This week</h2><span class="lbl">NOV 9 — 15 · ${weekEntries().length} NOTES</span></div>
  <div class="strip">${days.map((d,i)=>{const e=S.entries.find(x=>x.d===d&&x.img);return `<button class="day ${S.day===d?'on':''}" data-a="${e?'open:'+e.id:'toast:No photo that day'}">${e?pf(e.img,'height:100px;border-radius:14px'):`<div class="empty">text only</div>`}<div class="n">${d.split(' ')[1]}</div><div class="lbl">${dw[i].toUpperCase()}</div></button>`}).join('')}</div>
  <div class="sec"><h2>One year ago</h2><span class="lbl">NOV 15 · 2025</span></div>
  <button class="memory" data-a="open:e11">${pf('tulips','height:96px;border-radius:12px')}<div><div class="lbl">A YEAR AGO TODAY</div><div class="ser" style="font-size:22px;line-height:1.1;margin:4px 0">The first tulips on Southgate Lane</div><div class="sub xs">Southgate Lane · 3 photos · you wrote 112 words</div></div></button>
+ <div class="sec"><h2>Look back</h2></div>
+ <div class="lookb"><button data-a="go:issue"><span class="lbi">${im('ginkgo','','s')}<b class="ser">Lumina</b></span><b class="ser">November issue</b></button><button data-a="pcnew:${today.id}"><span class="lbi pcmini"><span>${im(today.img,'','s')}</span></span><b class="ser">Send a postcard</b></button><button data-a="go:sealed"><span class="lbi sealmini"><i>${ic('lock')}</i></span><b class="ser">Sealed notes</b></button></div>
  <div class="sec"><h2>Recent journals</h2><button class="lnk" data-a="go:album">Gallery ${ic('right','style="width:14px;height:14px"')}</button></div>
  <div class="cats" role="tablist">${CATS.map(c=>{const n=c==='All'?S.entries.length:S.entries.filter(e=>e.cats.includes(c)).length;return `<button role="tab" aria-selected="${S.cat===c}" class="${S.cat===c?'on':''}" data-a="cat:${c}">${c}<span class="c">${n}</span></button>`}).join('')}</div>
  <div id="feed">${feed()}</div>
- <div class="foot lbl">${S.entries.length} JOURNALS · ${S.entries.filter(e=>e.img).length} PHOTOGRAPHS · ALL ON THIS DEVICE</div>
+ <div class="foot lbl">${S.entries.length} JOURNALS · ${photoCount(S.entries)} PHOTOGRAPHS THIS MONTH</div>
  <input type="file" id="file" accept="image/*" hidden>`;
 };
 function feed(){
@@ -681,7 +695,7 @@ V['photo-note']=()=>{
  ${editing?`<textarea class="ed" id="edt" aria-label="Journal text">${esc(e.body)}</textarea><div class="row" style="margin-top:10px"><button class="btn line" data-a="cancel">Cancel</button><button class="btn" data-a="saveedit">Save changes</button></div>`
  :`<p class="read">${e.body?esc(e.body):'<span class="sub">No words yet. Tap the pencil to write, or turn on auto-write before your next photo.</span>'}</p>`}
  <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:16px">${(e.tags||[]).map(t=>`<span class="pv nt">#${esc(t)}</span>`).join('')}${e.edited?pv('us','Edited'):''}<span class="pv nt">${ic('lock','style="width:11px;height:11px"')}Private</span></div>
- <div class="sec"><h2>Provenance</h2><span class="lbl">WHO SAID WHAT</span></div>
+ <div class="sec"><h2>Provenance</h2><button class="lnk" data-a="marks">What the marks mean</button></div>
  <div class="ledger">
   <div class="lg"><span class="k">Time</span><span class="v num sm">${e.d} 2026, ${e.t}</span>${pv('dv','Device')}</div>
   <div class="lg"><span class="k">Place</span><span class="v">${esc(e.loc)} <span class="faint num xs">±3m</span></span>${pv('dv','GPS')}</div>
@@ -693,8 +707,10 @@ V['photo-note']=()=>{
  ${e.img?`<div class="kv">${['Focal','Aperture','Shutter'].map((k,i)=>`<div><span class="lbl">${k.toUpperCase()}</span><b>${ex[i]}</b></div>`).join('')}</div>`:''}
  <div class="sec"><h2>Where</h2><span class="lbl">${esc(e.loc.split(' · ')[0].toUpperCase())}</span></div>
  <div class="minimap"><svg viewBox="0 0 362 150" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 108 C70 92 120 120 190 98 S300 60 372 76" stroke="var(--card2)" stroke-width="22" fill="none"/><path d="M-10 108 C70 92 120 120 190 98 S300 60 372 76" stroke="#8fb4cf" stroke-width="14" fill="none" opacity=".45"/>${[[20,20,90,48],[124,10,70,40],[210,18,120,34],[30,130,110,30],[230,108,120,40]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--card2)"/>`).join('')}<path d="M0 66 H362 M150 0 V150" stroke="var(--bg)" stroke-width="5"/><path d="M60 140 C110 120 140 80 175 68" stroke="var(--acc)" stroke-width="2.5" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="175" cy="68" r="14" fill="var(--acc)" opacity=".18"/><circle cx="175" cy="68" r="6" fill="var(--acc)" stroke="#fff" stroke-width="2"/></svg><span class="lbl" style="position:absolute;left:12px;bottom:10px">STYLIZED MAP · ±3 M</span></div>
+ ${threadsFor(e.id).length?`<div class="sec"><h2>Part of a thread</h2></div><div class="tlist">${threadsFor(e.id).map(tcard).join('')}</div>`:''}
  ${same.length?`<div class="sec"><h2>From the same light</h2><span class="lbl">${same.length} RELATED</span></div><div class="rel">${same.map(x=>`<button data-a="open:${x.id}">${pf(x.img,'height:104px;border-radius:14px')}<b>${esc(x.title)}</b><span class="lbl">${x.d.toUpperCase()}</span></button>`).join('')}</div>`:''}
- <button class="btn acc" style="margin-top:26px" data-a="go:${S.mode==='pro'?'camera-pro':'camera-life'}">${ic('cam')}Take another photo</button>`;
+ ${e.img?`<button class="btn line" style="margin-top:26px" data-a="pcnew:${e.id}">${ic('send')}Send as a postcard</button>`:'<div style="height:18px"></div>'}
+ <button class="btn acc" style="margin-top:8px" data-a="go:${S.mode==='pro'?'camera-pro':'camera-life'}">${ic('cam')}Take another photo</button>`;
 };
 
 const vtxt={failed:'On-device transcription stopped at 0:18. The recording itself is intact.',retrying:'Transcribing again on device with Whisper…',done:'“Streetlights just came on. The whole river is full of little lights. I’m taking the long way.”',skipped:'Kept as audio only. You can transcribe it later.'};
@@ -823,6 +839,7 @@ V['summary']=()=>{
   <button data-a="metric:cap"><span class="lbl">CAPTURES</span><span class="vv">${23+S.shots}</span><span class="xs sub">Photos, notes, voice</span>${spark(series('cap').v,'var(--acc)')}</button>
  </div>
  <button class="card shield" style="margin-top:12px" data-a="go:report"><svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="var(--card2)" stroke-width="5"/><circle class="rg" cx="27" cy="27" r="22" fill="none" stroke="${pc===4?'var(--usi)':'var(--aib)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash*pc/4} ${dash}" transform="rotate(-90 27 27)"/><text x="27" y="31" text-anchor="middle" font-family="Geist Mono" font-size="12" fill="var(--ink)">${pc}/4</text></svg><span class="sp"><b>Data &amp; privacy</b><br><span class="sm sub">${pc} of 4 protections active${pc<4?' · review':''}</span><br><span class="lbl">LAST ACCESS · PHOTOS · TODAY 09:41</span></span><span class="chev">${ic('right')}</span></button>
+ <button class="card selc" style="margin-top:12px" data-a="go:light-index"><span class="ico2">${ic('sun')}</span><div class="sp"><b>Light index</b><div class="sub xs">When in the day you notice things</div></div><span class="chev">${ic('right')}</span></button>
  <div class="sec"><h2>Last workout</h2><button class="lnk" data-a="go:health">Health data ${ic('right','style="width:14px;height:14px"')}</button></div>
  <button class="card" style="width:100%;text-align:left;padding:0;overflow:hidden" data-a="go:run">${pf('trail','height:120px','','l')}<div style="padding:14px 16px">
   <div class="row"><b class="sp">Willow River Trail</b><span class="lbl">NOV 14 · 19:02</span></div>
@@ -940,60 +957,72 @@ const later=s=>{const [t,p,i]=LATER[s]||['Coming soon','P—','clock'];return `$
  <button class="btn sm" data-a="${isTab(s)?'tab:'+root():'back'}" style="margin:auto">${isTab(s)?'Go to '+(S.mode==='pro'?'Overview':'Journal'):'Go back'}</button></div></div>`};
 
 /* ================= render ================= */
-let lastScreen=null,dir='fade',navX=null;
+let lastScreen=null,dir='fade',navX=null,keepTop=false;
+const SCROLLS=new Map(); // where each screen was left, so going back returns there
 function applyTheme(){const dark=S.scheme==='dark'||(S.scheme==='system'&&sysDark());const a=ACC[S.acc];
  ph.classList.toggle('dark',dark);ph.style.setProperty('--acc',a[1]);ph.style.setProperty('--acci',dark?a[3]:a[2]);document.documentElement.style.setProperty('--acc',a[1])}
 function render(nav){
  applyTheme();
  const s=S.signedIn?cur():'signin';
- const old=ph.querySelector('.scr:not(.leave)');const st=(!nav&&old&&lastScreen===s)?old.scrollTop:0;const oldTop=old?old.scrollTop:0;
- const anim=nav&&old&&lastScreen!==null&&lastScreen!==s&&!RM();const d=anim?dir:'fade';
- const prevKids=(!nav&&old&&lastScreen===s&&!RM())?[...ph.children].filter(n=>n!==fxLayer):null;
+ const old=ph.querySelector('.scr:not(.leave)');const cut=dir==='cut',oldTop=old?old.scrollTop:0;if(nav&&old)SCROLLS.set(lastScreen,oldTop);
+ const st=!nav&&old&&lastScreen===s?oldTop:nav&&(cut||keepTop)&&lastScreen!==s?SCROLLS.get(s)||0:0;keepTop=false;
+ const anim=nav&&!cut&&old&&lastScreen!==null&&lastScreen!==s&&!RM(),zoom=anim?mxZoom(old,s):null,d=zoom?zoom.d:anim?dir:'fade';
+ // a screen you return to by swipe or by photo is shown as you left it, without its entrance
+ const fresh=nav&&!cut&&d!=='unzoom';
+ const prevKids=(!nav&&old&&lastScreen===s&&!RM())?[...ph.children].filter(n=>n!==fxLayer&&!n.matches('.fx-ghost,.mxfly,.leave')):null;
+ const snap=prevKids?mxMeasure(old):null,strips=prevKids?mxStrips(old):null;
+ const wasNav=ph.querySelector(':scope>.nav:not(.fx-ghost)'),wasFab=ph.querySelector(':scope>.fab:not(.fx-ghost)'),arrive=nav&&!RM();
  const cam=s==='camera-life'||s==='camera-pro';
  const heroTop=s==='photo-note'&&entry(S.cur).img;
  const body=(V[s]||(()=>later(s)))();
- const bar=S.signedIn&&hasBar(s)?`<nav class="nav" aria-label="${S.mode==='pro'?'Pro':'Lifestyle'} tabs"><i class="ind"></i>${BAR[S.mode].slice(0,2).map(b=>tabBtn(b,s)).join('')}<button class="shut" data-a="go:${S.mode==='pro'?'camera-pro':'camera-life'}" aria-label="Open camera">${ic('cam')}</button>${BAR[S.mode].slice(2).map(b=>tabBtn(b,s)).join('')}</nav>`:'';
+ const bar=S.signedIn&&hasBar(s)?`<nav class="nav ${arrive&&!wasNav?'mx-in':''}" aria-label="${S.mode==='pro'?'Pro':'Lifestyle'} tabs"><i class="ind"></i>${BAR[S.mode].slice(0,2).map(b=>tabBtn(b,s)).join('')}<button class="shut" data-a="go:${S.mode==='pro'?'camera-pro':'camera-life'}" aria-label="Open camera">${ic('cam')}</button>${BAR[S.mode].slice(2).map(b=>tabBtn(b,s)).join('')}</nav>`:'';
  ph.innerHTML=`<div class="island"></div><div class="sb ${cam||heroTop?'w':''}" id="sb"><span class="num" style="font-family:Geist">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.3a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="currentColor"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
- <div class="scr ${cam?'full':''} ${heroTop?'top0':''} ${bar?'hasbar':''} ${nav?'enter':''} ${nav&&(!anim||d==='fade')?'in-fade':''} ${anim&&d!=='fade'?'in-'+d:''}" id="scr">${body}</div>
- ${s==='assistant-home'?`${qmenu()}<button class="fab" data-a="qm" aria-expanded="${qm}" aria-label="${qm?'Close quick menu':'Open quick menu'}" style="${qm?'transform:rotate(180deg)':''}">${ic(qm?'minus':'plus')}</button>`:''}
+ <div class="scr ${cam?'full':''} ${heroTop?'top0':''} ${bar?'hasbar':''} ${fresh?'enter':''} ${fresh&&(!anim||d==='fade')?'in-fade':''} ${anim&&d!=='fade'?'in-'+d:''}" id="scr">${body}</div>
+ ${s==='assistant-home'?`${qmenu()}<button class="fab ${arrive&&!wasFab?'mx-in':''}" data-a="qm" aria-expanded="${qm}" aria-label="${qm?'Close quick menu':'Open quick menu'}" style="${qm?'transform:rotate(180deg)':''}">${ic(qm?'minus':'plus')}</button>`:''}
  ${bar}
  ${sheet==='signout'?`<div class="scrim" data-a="closesheet"><div class="sheet" data-stop="1"><div class="grab"></div><div class="ser" style="font-size:28px;line-height:1.1">Sign out of Alex Rivera?</div><p class="sub sm" style="margin:8px 0 20px">Journals stay on this device under this account. Switching modes and switching accounts are separate.</p><button class="signout" style="margin-top:0" data-a="dosignout">Sign out</button><button class="btn line" style="margin-top:10px" data-a="closesheet">Cancel</button></div></div>`:''}
  ${flash?'<div class="flash"></div>':''}
  <div class="homeind ${cam?'w':''}"></div>
  <div class="toast" role="status" aria-live="polite"></div><input type="file" id="afile" accept="audio/*" hidden><input type="file" id="mfile" accept="image/*" hidden>`;
  flash=false;
- const sc=ph.querySelector('.scr:not(.leave)');if(sc){sc.scrollTop=st;if(heroTop){const sb=document.getElementById('sb');const upd=()=>{const t=sc.scrollTop>440;sb.classList.toggle('w',!t)};sc.addEventListener('scroll',upd,{passive:true});upd()}}
+ const sc=ph.querySelector('.scr:not(.leave)');if(sc){stagger(sc,fresh);if(st)sc.scrollTop=st;if(heroTop){const sb=document.getElementById('sb');const upd=y=>{sb.classList.toggle('w',!(y>440))};sc.addEventListener('scroll',()=>upd(sc.scrollTop),{passive:true});upd(st?sc.scrollTop:0)}}
  lastScreen=s;renderJump();
  if(s==='photo-note'&&editing){const t=document.getElementById('edt');t&&t.focus()}
- afterRender(sc,nav);
+ if(strips)mxStripsBack(sc,strips);
+ const top=sc&&(st||editing)?sc.scrollTop:0;afterRender(sc,fresh,top);mxAfter(sc,nav,top);
  ph.appendChild(fxLayer);
- if(prevKids)fxDiff(prevKids);else lastAct=null;
- if(anim){old.classList.add('leave','out-'+d);old.classList.remove('in-push','in-pop','in-fade','enter');old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));old.setAttribute('aria-hidden','true');old.inert=true;
-  if(d==='pop'||d==='fade')sc.after(old);else sc.before(old);old.scrollTop=oldTop;old.addEventListener('animationend',e=>{if(e.target===old)old.remove()});setTimeout(()=>old.remove(),800)}
- dir='fade';
+ if(anim)[[wasNav,'.nav'],[wasFab,'.fab']].forEach(([g,q])=>{if(!g||ph.querySelector(':scope>'+q))return;g.classList.remove('mx-in');g.classList.add('fx-ghost');g.inert=true;g.setAttribute('aria-hidden','true');ph.insertBefore(g,fxLayer);setTimeout(()=>g.remove(),290)});
+ if(prevKids)fxDiff(prevKids,snap);else lastAct=null;
+ if(anim){old.classList.add('leave','out-'+d);old.classList.remove('in-push','in-pop','in-fade','in-zoom','enter');old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));old.setAttribute('aria-hidden','true');old.inert=true;
+  if(d==='pop'||d==='fade'||d==='unzoom')sc.after(old);else sc.before(old);if(oldTop)old.scrollTop=oldTop;old.addEventListener('animationend',e=>{if(e.target===old)old.remove()});setTimeout(()=>old.remove(),800);if(zoom)mxLand(zoom,sc)}
+ dir='fade';mxFrom=null;
 }
-const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=()=>document.documentElement.dataset.motion==='reduced';
 /* ---------- event motion ----------
    Every action re-renders the phone from state, so nothing would ever transition.
    fxDiff pairs the new DOM with the previous frame and animates what changed:
    state flips replay their CSS transitions (old attrs -> reflow -> new attrs) plus a pop,
    new items rise in, changed text fades in, and closed overlays play an exit. */
 const fxLayer=document.createElement('div');fxLayer.className='fxl';fxLayer.setAttribute('aria-hidden','true');
-let lastAct=null;
-const FXIGN=/^(fx-.*|rv|in|ok|enter|in-fade|in-push|in-pop|knobbed|bump)$/;
+let lastAct=null,mxPairs=[];
+const FXIGN=/^(fx-.*|mx-.*|rv|in|ok|enter|in-fade|in-push|in-pop|knobbed|bump)$/;
 const ONC=/^(on|done|sel|act|active|open|cur|liked|fav|acc|checked|playing|pl|busy)$/;
 const STA=['aria-pressed','aria-checked','aria-selected','aria-expanded','aria-current'];
-const clsOf=el=>(el.getAttribute('class')||'').split(/\s+/).filter(c=>c&&!FXIGN.test(c));
-const stOf=el=>clsOf(el).join(' ')+'|'+STA.map(a=>el.getAttribute(a)).join(',')+'|'+(el.getAttribute('style')||'').replace(/--[\w-]+:[^;]*;?/g,'');
+// the diff asks for the same few class strings thousands of times, so each is parsed once (treat the arrays as read-only)
+const CLS=new Map();
+const clsOf=el=>{const k=el.getAttribute('class')||'';let l=CLS.get(k);if(!l)CLS.set(k,l=k.split(/\s+/).filter(c=>c&&!FXIGN.test(c)));return l};
+const stySig=s=>!s?'':s.includes('--')?s.replace(/--[\w-]+:[^;]*;?/g,''):s;
+const stOf=el=>clsOf(el).join(' ')+'|'+STA.map(a=>el.getAttribute(a)).join(',')+'|'+stySig(el.getAttribute('style'));
 const onness=el=>clsOf(el).filter(c=>ONC.test(c)).length+STA.filter(a=>{const v=el.getAttribute(a);return v&&v!=='false'}).length;
 // content signature: list rows carry index-based actions (todo:3), so match on what they show
 const fxSig=el=>el.tagName+'.'+clsOf(el).join('.')+'|'+(el.tagName==='IMG'?el.getAttribute('src'):el.textContent.trim().slice(0,240));
 // controls sharing an action are told apart by tag and first class, so a scrim never stands in for its button
 const fxKey=n=>n.getAttribute('data-a')+'|'+n.tagName+'|'+(clsOf(n)[0]||'');
 const fxSame=k=>[...ph.querySelectorAll('[data-a]')].filter(n=>!n.classList.contains('fx-ghost')&&fxKey(n)===k.k);
-function fxPlay(el,c){if(!el||!el.classList||RM())return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);
+function fxPlay(el,c){if(!el||!el.classList||RM())return;if(el.classList.contains(c)){el.classList.remove(c);void el.offsetWidth}el.classList.add(c);
  const done=e=>{if(e&&e.target!==el)return;el.classList.remove(c);el.removeEventListener('animationend',done)};el.addEventListener('animationend',done);setTimeout(done,1200)}
-function fxDiff(prev){
+function fxDiff(prev,snap){
+ mxSnap=snap||null;mxPairs=[];
  const now=[...ph.children].filter(n=>n!==fxLayer),reverts=[],marks=[];
  // keep a visible toast alive across the re-render instead of letting it vanish
  const ot=prev.find(n=>n.classList.contains('toast')),nt=ph.querySelector('.toast');
@@ -1005,6 +1034,7 @@ function fxDiff(prev){
  // the control that was just pressed answers with a squeeze, unless it already animates
  if(lastAct){const c=fxSame(lastAct)[lastAct.i];if(c&&!marks.some(m=>m[0]===c))marks.push([c,'fx-act'])}
  lastAct=null;
+ if(snap)mxGlide(mxPairs,snap);mxSnap=null;
  fxApply(reverts,marks);
 }
 // pair new children with old ones (same content first, then same kind) and queue what changed
@@ -1017,17 +1047,27 @@ function fxWalk(nk,ok,svg,reverts,marks){
    let j=loose.findIndex(o=>o&&o.tagName===n.tagName&&(da?o.getAttribute('data-a')===da:clsOf(o)[0]===c0));
    if(j<0&&!da)j=loose.findIndex(o=>o&&o.tagName===n.tagName&&!o.getAttribute('data-a'));
    if(j>=0){pairs[i]=[loose[j],false];loose[j]=null}});
+  if(mxSnap&&!svg&&nk.length)mxLeave(loose.filter(Boolean),nk[0].parentElement,mxSnap);
   let fresh=0;
   nk.forEach((n,i)=>{const p=pairs[i];
-   if(!p){if(!svg&&nk.length<200&&getComputedStyle(n).animationName==='none'&&n.getClientRects().length){n.style.setProperty('--fx',Math.min(fresh++,8));marks.push([n,'fx-new'])}return}
-   const o=p[0];
-   if(stOf(o)!==stOf(n)){reverts.push([n,o]);const d=onness(n)-onness(o);
+   if(!p){if(svg){mxGrow(n);return}if(n.matches('.bub.ai'))mxWords(n);if(nk.length<200&&getComputedStyle(n).animationName==='none'&&n.getClientRects().length)marks.push([n,'fx-new',Math.min(fresh++,8)]);return}
+   const o=p[0],same=stOf(o)===stOf(n);if(svg)mxShape(n,o);
+   else if(mxSnap&&n.tagName!=='IMG')mxPairs.push([n,o,same&&!n.matches('.sk,.scr,.pin,.mxw')]);
+   if(!same){reverts.push([n,o]);const d=onness(n)-onness(o);
     // a pure style shift (layout, widths) only replays its transition; a state flip also pops
     if(!svg&&(d||clsOf(o).join(' ')!==clsOf(n).join(' ')))marks.push([n,d>0?'fx-on':d<0?'fx-off':'fx-act'])}
+   else if(!p[1]&&!svg&&mxNumbers(n,o)){}
+   else if(!p[1]&&!svg&&n.matches('.preview')&&n.textContent!==o.textContent)mxWords(n);
    else if(!p[1]&&!svg&&!n.children.length&&n.textContent.trim()!==o.textContent.trim())marks.push([n,'fx-txt']);
-   if(n.children.length&&o.children.length)fxWalk([...n.children],[...o.children],svg||n.tagName==='svg',reverts,marks)});
+   if(n.children.length&&o.children.length)fxWalk([...n.children],[...o.children].filter(c=>!c.classList.contains('fx-ghost')),svg||n.tagName==='svg',reverts,marks)});
 }
+// style text without the stagger indexes, which only feed animation delays
+const fxCss=el=>el.style.cssText.replace(/--(?:i|li|fx):[^;]*;\s*/g,'').trim();
+const fxIdle=([n,o])=>clsOf(n).join(' ')===clsOf(o).join(' ')&&STA.every(a=>n.getAttribute(a)===o.getAttribute(a))&&fxCss(n)===fxCss(o);
 function fxApply(reverts,marks){
+ marks.forEach(([n,,i])=>{if(i!==undefined)n.style.setProperty('--fx',i)});
+ // pairs that differ only in how the style attribute is written have nothing to replay; skipping them saves a full layout
+ reverts=reverts.filter(p=>!fxIdle(p));
  // replay CSS transitions: paint the old state for one style pass, then restore the new one
  const keep=reverts.map(([n,o])=>{const s={cls:n.getAttribute('class'),style:n.getAttribute('style'),a:STA.map(a=>n.getAttribute(a))};
   const ign=(s.cls||'').split(/\s+/).filter(c=>FXIGN.test(c));n.setAttribute('class',[...clsOf(o),...ign].join(' '));
@@ -1036,51 +1076,63 @@ function fxApply(reverts,marks){
  marks.forEach(([n,c])=>fxPlay(n,c));
 }
 // swap a results container in place, animating only the rows that are new
-function fxPatch(el,html){if(!el)return;if(RM()){el.innerHTML=html;return}const o=[...el.children];el.innerHTML=html;
- const reverts=[],marks=[];fxWalk([...el.children],o,false,reverts,marks);fxApply(reverts,marks)}
-// theme and accent changes cross-fade the whole page
-function themeSwap(fn){if(document.startViewTransition&&!RM())document.startViewTransition(fn);else fn()}
+function fxPatch(el,html){if(!el)return;if(RM()){el.innerHTML=html;return}const snap=mxMeasure(el),o=[...el.children].filter(c=>!c.classList.contains('fx-ghost'));el.innerHTML=html;
+ const reverts=[],marks=[];mxSnap=snap;mxPairs=[];fxWalk([...el.children],o,false,reverts,marks);mxGlide(mxPairs,snap);mxSnap=null;fxApply(reverts,marks)}
 ph.addEventListener('pointerdown',e=>{if(RM()||e.button>0)return;const t=e.target.closest('button,[data-a],a,label,summary,[role=tab],[role=switch]');if(!t||!ph.contains(t))return;
  if(!fxLayer.isConnected)ph.appendChild(fxLayer);const r=ph.getBoundingClientRect(),k=ph.offsetWidth/r.width||1,i=document.createElement('i');
  i.style.left=(e.clientX-r.left)*k+'px';i.style.top=(e.clientY-r.top)*k+'px';fxLayer.appendChild(i);setTimeout(()=>i.remove(),650)});
 let io=null;const SEGPOS=new Map();
-function afterRender(sc,nav){
- if(!sc)return;
+// stagger indexes are written before the new screen is first laid out, so they cost no extra style pass
+function stagger(sc,nav){
  if(nav)[...sc.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,10)));
  sc.querySelectorAll('.zones>*').forEach((c,i)=>c.style.setProperty('--i',i));
  sc.querySelectorAll('.list').forEach(l=>[...l.children].forEach((c,i)=>c.style.setProperty('--li',Math.min(i,12))));
- // sliding knob for every in-phone segmented control
- sc.querySelectorAll('.seg').forEach((g,gi)=>{const on=g.querySelector('button.on');if(!on)return;const k=document.createElement('span');k.className='sk';g.prepend(k);g.classList.add('knobbed');const key=lastScreen+'|'+gi,prev=SEGPOS.get(key),x=on.offsetLeft,w=on.offsetWidth;
-  if(prev&&(prev[0]!==x||prev[1]!==w)&&!nav){k.style.transition='none';k.style.left=prev[0]+'px';k.style.width=prev[1]+'px';k.offsetWidth;k.style.transition=''}k.style.left=x+'px';k.style.width=w+'px';SEGPOS.set(key,[x,w])});
  sc.querySelectorAll('.wave').forEach(w=>[...w.children].forEach((c,i)=>c.style.setProperty('--i',i%12)));
+ sc.querySelectorAll('.histo,.week,.steps,.lxt,.ledger,.kv,.camb,.cmp').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)))}
+const RVQ='.jc,.memory,.rel>*,.tiles2,.card,.list,.strip,.collage,.ledger,.exif,.sec,.post,.wcard,.stop,.idea,.hc,.lnkcard,.infer,.faq,.cmp,.plans,.tli,.pl3,.mini3,.cov,.alb>*,.pgrid';
+function afterRender(sc,nav,top){
+ if(!sc)return;
+ // measure everything while the layout is clean; the writes below would each force a new pass
+ const nv=ph.querySelector('.nav'),on=nv&&nv.querySelector('.tab.on'),ind=nv&&nv.querySelector('.ind'),onX=ind&&on?on.offsetLeft+on.offsetWidth/2-32:0;
+ const segs=[...sc.querySelectorAll('.seg')].map(g=>{const on=g.querySelector('button.on');return on&&[g,on.offsetLeft,on.offsetWidth]});
+ let low=[];if(nav&&!RM()){const lim=sc.clientHeight-10+sc.getBoundingClientRect().top;low=[...sc.querySelectorAll(RVQ)].filter(el=>el.getBoundingClientRect().top>lim)}
+ // sliding knob for every in-phone segmented control
+ segs.forEach((sg,gi)=>{if(!sg)return;const [g,x,w]=sg,k=document.createElement('span');k.className='sk';g.prepend(k);g.classList.add('knobbed');const key=lastScreen+'|'+gi,prev=SEGPOS.get(key);
+  if(prev&&(prev[0]!==x||prev[1]!==w)&&!nav){k.style.transition='none';k.style.left=prev[0]+'px';k.style.width=prev[1]+'px';k.offsetWidth;k.style.transition=''}k.style.left=x+'px';k.style.width=w+'px';SEGPOS.set(key,[x,w])});
  // sliding nav pill
- const nv=ph.querySelector('.nav'),on=nv&&nv.querySelector('.tab.on'),ind=nv&&nv.querySelector('.ind');
- if(ind){if(on){const x=on.offsetLeft+on.offsetWidth/2-32;if(navX!==null&&navX!==x){ind.style.transition='none';ind.style.left=navX+'px';ind.offsetWidth;ind.style.transition=''}ind.style.left=x+'px';navX=x}else{ind.style.display='none'}}
+ if(ind){if(on){const x=onX;if(navX!==null&&navX!==x){ind.style.transition='none';ind.style.left=navX+'px';ind.offsetWidth;ind.style.transition=''}ind.style.left=x+'px';navX=x}else{ind.style.display='none'}}
  // scroll reveal (only on navigation, only below the fold)
  if(io)io.disconnect();
  if(nav&&!RM()){io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:sc,rootMargin:'0px 0px -6% 0px'});
-  const lim=sc.clientHeight;sc.querySelectorAll('.jc,.memory,.rel>*,.tiles2,.card,.list,.strip,.collage,.ledger,.exif,.sec,.post,.wcard,.stop,.idea,.hc,.lnkcard,.infer,.faq,.cmp,.plans,.tli,.pl3,.mini3,.cov,.alb>*,.pgrid').forEach(el=>{if(el.getBoundingClientRect().top-sc.getBoundingClientRect().top>lim-10){el.classList.add('rv');io.observe(el)}})}
+  low.forEach(el=>{el.classList.add('rv');io.observe(el)})}
  // parallax on cover / hero
  const par=sc.querySelector('.cover img,.hero img');
- if(par){const f=()=>{par.style.translate=`0 ${Math.min(sc.scrollTop,600)*0.22}px`};sc.addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}
+ if(par){const f=y=>{par.style.translate=`0 ${Math.min(y,600)*0.22}px`};sc.addEventListener('scroll',()=>requestAnimationFrame(()=>f(sc.scrollTop)),{passive:true});f(top)}
  // count-up numbers
- if(nav&&!RM())sc.querySelectorAll('.big,.tiles2 .vv,.cnt').forEach(el=>{const t=el.firstChild;if(!t||t.nodeType!==3)return;const raw=t.textContent.trim();if(!/^[\d,.]+$/.test(raw))return;const dec=(raw.split('.')[1]||'').length,target=parseFloat(raw.replace(/,/g,''));if(!isFinite(target))return;
+ if(nav&&!RM())sc.querySelectorAll('.big,.tiles2 .vv,.cnt,.hv,.stats3 b,.ifg dt').forEach(el=>{const t=el.firstChild;if(!t||t.nodeType!==3)return;const raw=t.textContent.trim();if(!/^[\d,.]+$/.test(raw))return;const dec=(raw.split('.')[1]||'').length,target=parseFloat(raw.replace(/,/g,''));if(!isFinite(target))return;
   const t0=performance.now(),D=1100;const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(2,-10*k);const v=target*(k>=1?1:e);t.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');if(k<1&&t.isConnected)requestAnimationFrame(step)};t.textContent=dec?(0).toFixed(dec):'0';requestAnimationFrame(step)});
 }
 const tabBtn=([k,l,i],s)=>`<button class="tab ${s===k?'on':''}" data-a="tab:${k}" ${s===k?'aria-current="page"':''}>${ic(i)}${l}</button>`;
 
 const GROUPS=SECTIONS.map(([t,l])=>[t,l.map(x=>x[0])]);
-const proOnly=['summary','camera-pro','writing-model','health','favorites','fitness','run','devices','sessions','footprints','locations','pro-journal','ideas','editor-pro','draft','share-pro','past','subscription','support-plan'].concat([0,1,2,3,4].map(i=>'trend-'+i),[0,1,2,3].map(i=>'training-'+i),[...Array(10)].map((_,i)=>'spot-'+i),[0,1,2].map(i=>'memo-'+i));
+const proOnly=['summary','light-index','camera-pro','writing-model','health','favorites','fitness','run','devices','sessions','footprints','locations','pro-journal','ideas','editor-pro','draft','share-pro','past','subscription','support-plan'].concat([0,1,2,3,4].map(i=>'trend-'+i),[0,1,2,3].map(i=>'training-'+i),[...Array(10)].map((_,i)=>'spot-'+i),[0,1,2].map(i=>'memo-'+i));
 const lifeOnly=['assistant-home','camera-life','map','journal-calendar','editor-life','assistant-tools','assistant-chat'];
 const ORDER=GROUPS.flatMap(g=>g[1]);
 const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d==='l'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
 let openSec=null;
 function renderJump(){
  const c=S.signedIn?cur():'signin',ix=ORDER.indexOf(c);const si=SECTIONS.findIndex(x=>x[1].some(y=>y[0]===c));if(openSec===null||renderJump.last!==c){openSec=si;renderJump.last=c}
- document.getElementById('jump').innerHTML=`<div class="toc-h"><span class="pos">${ix<0?'<b>—</b>':'<b>'+String(ix+1).padStart(2,'0')+'</b>'} / ${ORDER.length}${ix<0?'':' · '+LABEL[c][1]}</span><button class="step" type="button" data-step="-1" aria-label="Previous screen">${arrow('l')}</button><button class="step" type="button" data-step="1" aria-label="Next screen">${arrow('r')}</button></div>
- <div class="toc-s">${SECTIONS.map(([t,l],gi)=>`<div class="tsec ${openSec===gi?'open':''} ${si===gi?'has':''}"><button class="tsh" type="button" data-sec="${gi}" aria-expanded="${openSec===gi}"><i>${['I','II','III','IV','V','VI','VII','VIII'][gi]}</i><span class="sp">${t}</span><span class="cnt2">${l[0][1]}–${l[l.length-1][1]}</span><span class="pm">${ic('plus')}</span></button><div class="tsb"><div><div class="toc-g">${l.map(([sc,pn,nm])=>`<button type="button" class="tr ${c===sc?'on':''}" data-j="${sc}" ${c===sc?'aria-current="true"':''}><span class="no">${pn}</span><span>${nm}</span><span class="go">${arrow('r')}</span></button>`).join('')}</div></div></div></div>`).join('')}</div>`;
+ const J=document.getElementById('jump'),pos=`${ix<0?'<b>—</b>':'<b>'+String(ix+1).padStart(2,'0')+'</b>'} / ${ORDER.length}${ix<0?'':' · '+LABEL[c][1]}`;
+ if(!J.firstChild)J.innerHTML=`<div class="toc-h"><span class="pos">${pos}</span><button class="step" type="button" data-step="-1" aria-label="Previous screen">${arrow('l')}</button><button class="step" type="button" data-step="1" aria-label="Next screen">${arrow('r')}</button></div>
+ <div class="toc-s">${SECTIONS.map(([t,l],gi)=>`<div class="tsec ${openSec===gi?'open':''} ${si===gi?'has':''}"><button class="tsh" type="button" data-sec="${gi}" aria-expanded="${openSec===gi}"><i>${['I','II','III','IV','V','VI','VII','VIII','IX'][gi]}</i><span class="sp">${t}</span><span class="cnt2">${l[0][1]}–${l[l.length-1][1]}</span><span class="pm">${ic('plus')}</span></button><div class="tsb"><div><div class="toc-g">${l.map(([sc,pn,nm])=>`<button type="button" class="tr ${c===sc?'on':''}" data-j="${sc}" ${c===sc?'aria-current="true"':''}><span class="no">${pn}</span><span>${nm}</span><span class="go">${arrow('r')}</span></button>`).join('')}</div></div></div></div>`).join('')}</div>`;
+ else{
+  const p=J.querySelector('.pos');if(renderJump.pos!==pos){p.innerHTML=pos;fxPlay(p,'fx-txt')}
+  const key=c+'|'+openSec;if(renderJump.key!==key){renderJump.key=key;
+  J.querySelectorAll('.tsec').forEach((n,k)=>{n.classList.toggle('open',k===openSec);n.classList.toggle('has',k===si);n.querySelector('.tsh').setAttribute('aria-expanded',k===openSec)});
+  J.querySelectorAll('.tr').forEach(n=>{const on=n.dataset.j===c;n.classList.toggle('on',on);if(on)n.setAttribute('aria-current','true');else n.removeAttribute('aria-current')})}}
+ renderJump.pos=pos;
  const dark=ph.classList.contains('dark');
- setSeg('c-mode',S.mode);setSeg('c-dark',dark?'dark':'light');
+ motionUI();setSeg('c-mode',S.mode);setSeg('c-dark',dark?'dark':'light');
 }
 function setSeg(id,v){const g=document.getElementById(id);g.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});const on=g.querySelector('button.on'),k=g.querySelector('.knob');if(on){k.style.left=on.offsetLeft+'px';k.style.width=on.offsetWidth+'px'}}
 const isTabAny=s=>[...BAR.life,...BAR.pro].some(b=>b[0]===s);
@@ -1090,7 +1142,7 @@ function jumpTo(sc){S.signedIn=true;
  const parents={'photo-note':[r],'camera-life':['assistant-home'],'camera-pro':['summary'],'capture-hub':[r],'organize':[r,'capture-hub'],'entry-detail':[r,'capture-hub','organize'],'correction':[r,'entry-detail'],'models':['settings','writing-model'],'report':['summary'],'privacy':['summary','report'],'appearance':['settings'],'writing-model':['settings']};
  const was=ORDER.indexOf(cur());dir=ORDER.indexOf(sc)>=was?'push':'pop';
  if(sc==='signin'){S.signedIn=false;S.stack=[root()];sheet=null;qm=false;save();render(true);return}
- const extra={'keywords':['journal-calendar'],'find':['journal-calendar'],'week':['journal-calendar'],'editor-life':['photo-note'],'sync-conflict':['entry-detail'],'sources':['entry-detail'],'audio':['capture-hub'],'gallery':['share-pro'],'tags':['editor-life'],'event':['organize'],'post-options':['community'],'collection5':['community'],'later5':['community','collection5'],'saved5':['community','collection5'],'less5':['community','collection5'],'assistant-chat':['assistant-tools'],'favorites':['health'],'run':['fitness'],'devices':['fitness'],'sessions':['fitness'],'locations':['footprints'],'ideas':['pro-journal'],'editor-pro':['pro-journal'],'draft':['writing-model'],'share-pro':['editor-pro'],'past':['share-pro'],'profile':['settings'],'tone':['settings'],'lang':['settings'],'region':['settings'],'storage':['settings','report'],'export':['settings','report'],'subscription':['settings'],'support-plan':['settings','subscription'],'about':['settings'],'help':['settings'],'feedback':['settings'],'invite':['settings','about'],'media':['assistant-home'],'voice':['assistant-home'],'stars':['assistant-home'],'todos':['assistant-home'],'checkin':['assistant-home'],'community':['assistant-home'],'album':['assistant-home'],'tree-hole':['assistant-home'],'walk':['map'],'map':[],'journal-calendar':[],'footprints':[],'fitness':[],'health':['summary'],'pro-journal':['summary'],'assistant-tools':['assistant-home']};
+ const extra={'keywords':['journal-calendar'],'find':['journal-calendar'],'week':['journal-calendar'],'editor-life':['photo-note'],'sync-conflict':['entry-detail'],'sources':['entry-detail'],'audio':['capture-hub'],'gallery':['share-pro'],'tags':['editor-life'],'event':['organize'],'post-options':['community'],'collection5':['community'],'later5':['community','collection5'],'saved5':['community','collection5'],'less5':['community','collection5'],'assistant-chat':['assistant-tools'],'favorites':['health'],'run':['fitness'],'devices':['fitness'],'sessions':['fitness'],'locations':['footprints'],'ideas':['pro-journal'],'editor-pro':['pro-journal'],'draft':['writing-model'],'share-pro':['editor-pro'],'past':['share-pro'],'profile':['settings'],'tone':['settings'],'lang':['settings'],'region':['settings'],'storage':['settings','report'],'export':['settings','report'],'subscription':['settings'],'support-plan':['settings','subscription'],'about':['settings'],'help':['settings'],'feedback':['settings'],'invite':['settings','about'],'media':['assistant-home'],'voice':['assistant-home'],'stars':['assistant-home'],'todos':['assistant-home'],'checkin':['assistant-home'],'community':['assistant-home'],'album':['assistant-home'],'tree-hole':['assistant-home'],'walk':['map'],'map':[],'journal-calendar':[],'footprints':[],'fitness':[],'health':['summary'],'pro-journal':['summary'],'assistant-tools':['assistant-home'],'thread':['threads'],'light-index':['summary'],'issue':[r],'marks':[r]};if(sc==='marks'){X.mk=0;X.mkok=''}
  if(/^trend-/.test(sc))extra[sc]=['health'];if(/^training-/.test(sc))extra[sc]=['fitness','sessions'];if(/^spot-/.test(sc))extra[sc]=['footprints'];if(/^memo-/.test(sc))extra[sc]=['pro-journal'];
  Object.assign(parents,extra);if(sc==='tags')X.tagFor='life';if(/^trend-(\d)/.test(sc))X.trend=+sc.slice(6);
  S.stack=[...(parents[sc]||[root()]).filter(x=>x!==sc),sc];if(S.stack.length>1&&S.stack[0]!==root()&&!isTabAny(S.stack[0]))S.stack.unshift(root());sheet=null;qm=false;save();render(true)}
@@ -1098,6 +1150,7 @@ document.getElementById('jump').addEventListener('click',e=>{const sh=e.target.c
  const st=e.target.closest('[data-step]');if(st){const N=ORDER.length;const i=ORDER.indexOf(S.signedIn?cur():'signin');jumpTo(ORDER[(Math.max(i,0)+ +st.dataset.step+N)%N]);return}
  const b=e.target.closest('[data-j]');if(b)jumpTo(b.dataset.j)});
 document.getElementById('c-mode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.mode)return;S.mode=b.dataset.v;if(cur()!=='settings')S.stack=[root()];save();render(true)};
+document.getElementById('c-motion').onclick=e=>{const b=e.target.closest('button');if(!b)return;motionSet(b.dataset.v)};
 document.getElementById('c-dark').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.scheme=b.dataset.v;save();themeSwap(()=>render())};
 document.getElementById('c-reset').onclick=()=>{S=DEF();S.x=XDEF();qm=false;sheet=null;editing=false;save();render(true)};
 
@@ -1131,7 +1184,7 @@ const A={
  saveentry:()=>{S.stack=[root(),'entry-detail'];save();render(true);toast('Saved as an entry, on this device first')},
  sync:()=>{S.synced=true;save();render();toast('Synced with end-to-end encryption')},
  winf:a=>{if(a==='remove'){S.weather={state:'removed',text:S.weather.text,prev:{state:S.weather.state,text:S.weather.text}};toast('Inference removed')}else if(a==='restore'){S.weather=S.weather.prev||{state:'ai',text:'Rain just stopped'}}else{S.weather={state:'ai',text:'Rain just stopped'};toast('Using the AI suggestion again')}save();render()},
- correct:()=>{const v=document.getElementById('wx').value.trim();if(!v){toast('Type a value, or cancel to keep it');return}S.weather={state:'user',text:v};S.stack.pop();save();render(true);toast('Updated everywhere. Marked as yours')},
+ correct:()=>{const v=document.getElementById('wx').value.trim();if(!v){nope('wx');toast('Type a value, or cancel to keep it');return}S.weather={state:'user',text:v};S.stack.pop();save();render(true);toast('Updated everywhere. Marked as yours')},
  period:p=>{S.period=+p;S.sel=+p-1;save();render()},
  metric:m=>{S.metric=m;S.sel=S.period-1;save();render()},
  sel:i=>{S.sel=+i;save();render();const c=document.getElementById('chart');c&&c.focus({preventScroll:true})},
@@ -1153,11 +1206,12 @@ const A={
  toast:m=>toast(m),
 };
 /*ACTIONS*/
+/*MOTION*/
 ph.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;
  if(t.dataset.a==='closesheet'&&e.target.closest('[data-stop]')&&!e.target.closest('button'))return;
  const v=t.dataset.a,i=v.indexOf(':'),k=i<0?v:v.slice(0,i),arg=i<0?undefined:v.slice(i+1);
- lastAct={k:fxKey(t)};lastAct.i=fxSame(lastAct).indexOf(t);
+ mxFrom=t;lastAct={k:fxKey(t)};lastAct.i=fxSame(lastAct).indexOf(t);
  A[k]&&A[k](arg);
  // actions that don't re-render (toasts, file pickers, copy) still answer the press
  if(lastAct&&t.isConnected)fxPlay(t,'fx-act');lastAct=null;
@@ -1178,8 +1232,14 @@ S.entries=S.entries.filter(e=>!String(e.img||'').startsWith('u_'));
 document.getElementById('credits').innerHTML=Object.entries(PH).filter(([k,p])=>p.creator&&!k.startsWith('vf_')).map(([k,p])=>`<figure>${im(k,'','s')}<b>${esc(p.use)}</b><br><a href="${esc(p.link)}">${esc(p.title)}</a> by ${esc(p.creator)}<br>${esc(p.lic)}</figure>`).join('');
 
 if(!RM()&&'IntersectionObserver' in window){const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');pio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rat>*,.credits figure,.credits>h2,.credits>p').forEach((el,i)=>{el.classList.add('prv');el.style.transitionDelay=(el.closest('.cr')?(i%4)*70:0)+'ms';pio.observe(el)})}
-const prefetch=()=>Object.keys(PH).forEach(k=>{if(PH[k].src)return;const a=new Image();a.decoding='async';a.src=`img/s/${k}.webp`;a.onload=()=>LOADED.add(a.getAttribute('src'));if(['vf_life','vf_pro','ginkgo','night','street'].includes(k)||S.entries.some(e=>e.img===k)){const b=new Image();b.src=`img/l/${k}.webp`;b.onload=()=>LOADED.add(b.getAttribute('src'))}});
+// after the visible photos, fetch the rest from img/ quietly and keep them, so later screens open with photos ready
+const KEEP=[];
+const prefetch=async()=>{const get=src=>new Promise(r=>{if(LOADED.has(src))return r();const a=new Image();a.fetchPriority='low';a.decoding='async';a.onload=()=>{LOADED.add(src);KEEP.push(a);r()};a.onerror=r;a.src=src});
+ const ks=Object.keys(PH).filter(k=>!PH[k].src&&!PH[k].pending);
+ await Promise.all(ks.map(k=>get(`img/s/${k}.webp`)));
+ await Promise.all(ks.map(k=>get(`img/l/${k}.webp`)))};
 (window.requestIdleCallback||setTimeout)(prefetch,{timeout:1500});
+if(document.fonts)document.fonts.addEventListener("loadingdone",()=>renderJump()); // switch knobs are measured from text
 const dev=document.getElementById('dev'),stage=document.getElementById('stage');
 function fit(){const narrow=innerWidth<560;dev.classList.toggle('bare',narrow);const W=narrow?402:428,H=narrow?874:900;
  const s=Math.min(1,(narrow?innerWidth:Math.min(innerWidth-32,W))/W,narrow?1:(innerHeight-48)/H);

@@ -28,6 +28,9 @@ Object.assign(P,{
 /* ---------- extra state ---------- */
 const XDEF=()=>({calView:'month',calSel:'Nov 15',kq:'',khist:['coffee','river','library'],fsort:'Newest',fq:'',
  todos:[{t:'Fix the desk lamp',d:false},{t:'Mail the postcards to Grandma',d:true},{t:'Pick a sunny day for a bike ride',d:false},{t:'Print the ginkgo photo, 5×7',d:false}],
+ tl:{},tend:{},thide:[],thr:0,mapT:null,quiet:false,ckd:10,pc:{id:'e0',to:'Grandma',msg:null,flip:false},pcPlace:true,sent:[],iss:0,issNote:'',lix:'e0',mk:0,mkok:'',
+ sdraft:{b:'',by:'date',date:'2026-12-24',place:'North Park'},
+ seals:[{by:'date',on:'2026-11-15',made:'2026-11-01',b:'By the time you read this the ginkgos will have turned. Did you go and look, or did you only mean to?'},{by:'place',on:'Old Library',made:'2026-11-06',b:'Third table from the tall window. You said you would finish the book here. Sit down and read one chapter before you take a photo.'},{by:'date',on:'2027-03-01',made:'2026-11-08',b:'Is the lamp fixed yet?'}],
  ck:30,checked:false,media:[],rec:false,recT:0,linked:{photos:true,voice:true,loc:true,text:true},cover:'night',
  tags:{life:['rain','café','window'],pro:['run','river','evening']},tagFor:'life',comTab:'near',follow:['Mina'],liked:[],later:[],saved:[],hidden:[],post:0,
  wh:'All',whispers:[],titleIdx:0,chatTone:'Warm',chat:[],favs:{steps:true,hr:true,sleep:true},tsel:[6,6,6,6,6],trend:0,devPri:'Apple Watch',
@@ -50,21 +53,51 @@ const radio=on=>`<span class="radio ${on?'on':''}"><i></i></span>`;
 
 /* ---------- P04 Memory Atlas ---------- */
 const PINS={e0:[96,84],e2:[214,236],e3:[286,150],e5:[160,180],e6:[250,262],e7:[330,300],e8:[60,214],e10:[120,300],e11:[300,96],e12:[200,60],e13:[150,240],e15:[178,206],e16:[40,140],e17:[90,150],e19:[70,40]};
+// time travel: position t runs over the photo pins in the order they were taken
+const ATL=Object.entries(PINS).filter(([id])=>E0.find(e=>e.id===id&&e.img)).sort((a,b)=>b[0].slice(1)-a[0].slice(1));
+const ATSEG=ATL.slice(1).map(([,[x,y]],i)=>{const [a,b]=ATL[i][1],k=i%2?.16:-.16;return `M${a} ${b} Q${((a+x)/2+(y-b)*k).toFixed(1)} ${((b+y)/2-(x-a)*k).toFixed(1)} ${x} ${y}`});
+let atOn=false;
+const mapT=()=>X.mapT===null?ATL.length-1:X.mapT;
+const atIcon=()=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="${atOn?'M7 5h3.6v14H7zM13.4 5H17v14h-3.6z':'M8 5l11 7-11 7z'}"/></svg>`;
+const segSt=(i,t)=>{const p=Math.max(0,Math.min(1,t-i)),age=t-i-1;return `stroke-dashoffset:${(1-p).toFixed(3)};opacity:${p?Math.max(.1,1-Math.max(0,age)*.24).toFixed(2):0}`};
+// light at each hour: [hour, r,g,b, strength]; positions between pins blend, so playback never strobes
+const SKY=[[5,40,52,96,.4],[7,255,170,110,.26],[9.5,255,236,200,.08],[14,255,255,255,0],[16,255,206,130,.16],[17.6,240,120,70,.3],[19,70,62,120,.4],[22,22,30,66,.52]];
+const skyAt=h=>{h=Math.max(5,Math.min(22,h));let i=1;while(SKY[i][0]<h)i++;const a=SKY[i-1],b=SKY[i],k=(h-a[0])/(b[0]-a[0]);return [1,2,3,4].map(j=>a[j]+(b[j]-a[j])*k)};
+const duskSt=t=>{const i=Math.min(ATL.length-2,Math.floor(t)),k=t-i,h=n=>skyAt(hourOf(byId(ATL[n][0])||E0[0])),a=h(i),b=h(i+1),c=a.map((v,j)=>v+(b[j]-v)*k);return `background:rgba(${c.slice(0,3).map(Math.round).join(',')},${c[3].toFixed(3)})`};
+const atCap=t=>{const n=Math.floor(t+.001),e=byId(ATL[n][0]);return `${e.d.toUpperCase()} · ${e.t} · ${n+1} OF ${ATL.length}`};
+function atSet(t){const was=X.mapSel;X.mapT=t;const n=Math.floor(t+.001);X.mapSel=ATL[n][0];
+ const at=ph.querySelector('.scr:not(.leave) .atlas');if(!at)return;
+ at.querySelectorAll('.sg').forEach((p,i)=>p.setAttribute('style',segSt(i,t)));document.getElementById('dusk').setAttribute('style',duskSt(t));
+ at.querySelectorAll('.pin').forEach((p,i)=>{p.classList.toggle('wait',i>t+.001);p.classList.toggle('on',i===n)});
+ const r=document.getElementById('atr');r.value=t;r.style.setProperty('--p',t/(ATL.length-1)*100+'%');
+ const c=atCap(t);document.getElementById('atcap').textContent=c;r.setAttribute('aria-valuetext',c);
+ if(was!==X.mapSel){const d=document.createElement('div');d.innerHTML=V['map']();fxPatch(document.getElementById('atsel'),d.querySelector('#atsel').innerHTML)}}
+function atStop(){atOn=false;const b=document.getElementById('atplay');if(b){b.innerHTML=atIcon();b.setAttribute('aria-label','Play November')}save()}
+function atPlay(){const end=ATL.length-1;if(mapT()>=end-.01)atSet(0);atOn=true;const b=document.getElementById('atplay');b.innerHTML=atIcon();b.setAttribute('aria-label','Pause');
+ let last=performance.now(),hold=0;const run=atPlay.id=(atPlay.id||0)+1;
+ const step=now=>{if(!atOn||run!==atPlay.id)return;if(cur()!=='map'||!document.getElementById('atr')){atOn=false;return}
+  const dt=Math.min(now-last,100);last=now;
+  if(RM()){hold+=dt;if(hold>900){hold=0;atSet(Math.min(end,Math.floor(mapT()+.001)+1))}}
+  else if(hold>0)hold-=dt;else{const t=mapT(),n=Math.floor(t+.001)+1,nt=Math.min(end,t+dt/850);if(nt>=n){atSet(n);hold=420}else atSet(nt)}
+  if(mapT()>=end-.001){atStop();return}requestAnimationFrame(step)};requestAnimationFrame(step)}
 V['map']=()=>{const e=byId(X.mapSel)||S.entries[0];const also=S.entries.filter(x=>x.id!==e.id&&x.loc.split(' · ')[0]===e.loc.split(' · ')[0]);
- return `${TH('Memory atlas','Tap a place to revisit the journal from that day',`<button class="icb" data-a="go:walk" aria-label="Weekend walk">${ic('route')}</button>`)}
+ return `${TH('Memory atlas','Tap a place, or play the month back',`<button class="icb" data-a="go:walk" aria-label="Weekend walk">${ic('route')}</button>`)}
  <div class="atlas"><svg viewBox="0 0 362 367" aria-hidden="true">
   <rect width="362" height="367" fill="var(--card)"/>
   ${[[14,14,120,92],[150,10,96,70],[262,12,88,120],[12,120,70,150],[96,118,120,70],[230,150,118,70],[92,300,110,56],[220,300,130,56]].map(([x,y,w,h],i)=>`<rect class="blk" style="--i:${i}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card2)"/>`).join('')}
   <path class="river" d="M-10 250 C60 230 120 270 190 240 S300 190 380 215" stroke="#8fb4cf" stroke-width="26" fill="none" opacity=".5"/>
   <path d="M0 110 H362 M140 0 V367 M0 290 H362 M256 0 V367" stroke="var(--bg)" stroke-width="7"/>
-  <path class="trk" d="M96 84 C130 120 150 170 160 180 S200 230 214 236" stroke="var(--acc)" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
+  ${ATSEG.map((d,i)=>`<path class="sg" d="${d}" pathLength="1" style="${segSt(i,mapT())}"/>`).join('')}
   ${[['NORTH PARK',30,64],['OLD TOWN',176,46],['SOUTHGATE',272,142],['LINDEN',20,196],['WILLOW RIVER',150,276],['EAST SHORE',262,328]].map(([t,x,y])=>`<text x="${x}" y="${y}" font-family="Geist Mono" font-size="8.5" letter-spacing=".08em" fill="var(--faint)">${t}</text>`).join('')}
  </svg>
- ${Object.entries(PINS).map(([id,[x,y]],i)=>{const en=byId(id);if(!en||!en.img)return '';return `<button class="pin ${X.mapSel===id?'on':''}" style="left:${x}px;top:${y}px;--i:${i}" data-a="mapsel:${id}" aria-label="${esc(en.title)}">${pf(en.img,'','pinph')}</button>`}).join('')}
- <div class="atlas-c lbl">${Object.keys(PINS).length} PHOTO PINS · NOV 2026</div></div>
+ <div class="dusk" id="dusk" style="${duskSt(mapT())}"></div>
+ ${ATL.map(([id,[x,y]],i)=>{const en=byId(id);if(!en)return '';return `<button class="pin ${X.mapSel===id?'on':''} ${i>mapT()+.001?'wait':''}" style="left:${x}px;top:${y}px;--i:${i}" data-a="mapsel:${id}" aria-label="${esc(en.title)}">${pf(en.img,'','pinph')}</button>`}).join('')}
+ <div class="atlas-c lbl" id="atcap">${atCap(mapT())}</div></div>
+ <div class="scrub"><button class="scp" id="atplay" data-a="atplay" aria-label="${atOn?'Pause':'Play November'}">${atIcon()}</button><div class="sp"><input type="range" id="atr" min="0" max="${ATL.length-1}" step="0.02" value="${mapT()}" style="--p:${mapT()/(ATL.length-1)*100}%" aria-label="Move through November" aria-valuetext="${atCap(mapT())}"><div class="row lbl"><span class="sp">NOV 1</span><span>NOV 15</span></div></div></div>
+ <div id="atsel">
  <button class="card selc" data-a="open:${e.id}" style="margin-top:14px">${pf(e.img||'ginkgo','width:58px;height:58px;border-radius:12px;flex:none')}<div class="sp"><div class="ser" style="font-size:21px;line-height:1.1">${esc(e.loc)}</div><div class="lbl" style="margin-top:4px">${e.d.toUpperCase()} · ${e.t}</div></div><span class="btn sm acc" style="pointer-events:none">Read</span></button>
  <p class="read" style="font-size:19px;margin-top:16px" key="${e.id}">${esc(e.body)}</p>
- ${also.length?`<div class="sec"><h2>Also here</h2><span class="lbl">${also.length} MORE</span></div><div class="rel">${also.map(x=>`<button data-a="open:${x.id}">${x.img?pf(x.img,'height:104px;border-radius:14px'):`<div class="txtcard">${esc(x.title)}</div>`}<b>${esc(x.title)}</b><span class="lbl">${x.d.toUpperCase()}</span></button>`).join('')}</div>`:''}
+ ${also.length?`<div class="sec"><h2>Also here</h2><span class="lbl">${also.length} MORE</span></div><div class="rel">${also.map(x=>`<button data-a="open:${x.id}">${x.img?pf(x.img,'height:104px;border-radius:14px'):`<div class="txtcard">${esc(x.title)}</div>`}<b>${esc(x.title)}</b><span class="lbl">${x.d.toUpperCase()}</span></button>`).join('')}</div>`:''}</div>
  <div class="sec"><h2>Nearby notes</h2><span class="lbl">FORMAL ENTRIES</span></div>
  <button class="card" style="width:100%;text-align:left" data-a="go:entry-detail"><div class="row"><b class="sp">Riverside Trail · Evening Jog</b><span class="lbl">YESTERDAY</span></div><div class="mini3">${['night','rain','river'].map(k=>pf(k)).join('')}</div><div class="sub sm" style="margin-top:8px">5 photos · 6.2 km · The rain had just stopped, so I detoured along the river.</div></button>`};
 
@@ -75,10 +108,10 @@ V['journal-calendar']=()=>{const sel=S.entries.filter(e=>e.d===X.calSel);const a
  const segc=seg2([['month','Month'],['timeline','Timeline']],X.calView,'calview','margin-top:16px');
  if(X.calView==='timeline'){
   return `${head}${segc}
-  <button class="card wk" data-a="go:week" style="margin-top:14px">${pf('ginkgo','width:64px;height:64px;border-radius:12px;flex:none')}<div class="sp"><div class="lbl">WEEKLY RECAP</div><div class="ser" style="font-size:22px;line-height:1.1;margin-top:3px">This week in Lumina</div><div class="sub xs">Nov 9 — 15 · 9 notes</div></div><span class="chev">${ic('right')}</span></button>
+  <button class="card wk" data-a="go:week" style="margin-top:14px">${pf('ginkgo','width:64px;height:64px;border-radius:12px;flex:none')}<div class="sp"><div class="lbl">WEEKLY RECAP</div><div class="ser" style="font-size:22px;line-height:1.1;margin-top:3px">This week in Lumina</div><div class="sub xs">Nov 9 — 15 · ${weekEntries().length} notes</div></div><span class="chev">${ic('right')}</span></button>
   <div class="tl">${all.map((e,i)=>`<button class="tli" data-a="open:${e.id}"><div class="tlw"><b class="num">${e.d.split(' ')[1]}</b><span class="lbl">${e.t}</span></div><div class="tld"></div><div class="tlc">${e.img?pf(e.img,'height:150px;border-radius:14px'):''}<div class="ser" style="font-size:21px;line-height:1.12;margin-top:${e.img?8:0}px">${esc(e.title)}</div><div class="sub xs" style="margin-top:2px">${esc(e.loc)}</div><p class="sm sub clamp2" style="margin:6px 0 0">${esc(e.body)}</p></div></button>`).join('')}</div>`}
  return `${head}${segc}
- <div class="card cal" style="margin-top:14px"><div class="row"><b class="sp" style="font-size:15px">November 2026</b><span class="lbl">96 PHOTOS · 24 ENTRIES</span></div>
+ <div class="card cal" style="margin-top:14px"><div class="row"><b class="sp" style="font-size:15px">November 2026</b><span class="lbl">${plural(photoCount(all),'photo').toUpperCase()} · ${all.length} ENTRIES</span></div>
   <div class="cg7 lbl" style="margin-top:12px">${['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')}</div>
   <div class="cg7 days">${NOV.map((d,i)=>{if(d<1||d>30)return `<span class="cd dim" style="--i:${i}">${d<1?31+d:d-30}</span>`;const key='Nov '+d;const es=S.entries.filter(e=>e.d===key);const ph=es.find(e=>e.img);
    return `<button class="cd ${X.calSel===key?'on':''} ${es.length&&!ph?'tx':''}" style="--i:${i}" data-a="calsel:${key}">${ph?pf(ph.img,'','cdp'):''}<span>${d}</span></button>`}).join('')}</div></div>
@@ -117,10 +150,11 @@ V['album']=()=>{const ph=S.entries.filter(e=>e.img);
  <button class="card selc" style="margin-top:14px" data-a="${S.mode==='pro'?'go:pro-journal':'tab:journal-calendar'}"><span class="ico2">${ic('cal')}</span><div class="sp"><b>All journals</b><div class="sub xs">${S.mode==='pro'?'Pro journal':'Review by date'}</div></div><span class="chev">${ic('right')}</span></button>`};
 
 /* ---------- P09 This Week ---------- */
-V['week']=()=>{const wk=S.entries.filter(e=>{const d=parseInt(e.d.split(' ')[1]);return d>=9&&d<=15});
+V['week']=()=>{const wk=weekEntries();
  return `${H('This week in Lumina')}
- <div style="margin-top:16px">${cover('ginkgo','WEEK 46 · 2026','Nov 9 — Nov 15',`${wk.length} notes · ${wk.filter(e=>e.img).length} photographs · 4 places`,190)}</div>
+ <div style="margin-top:16px">${cover('ginkgo','WEEK 46 · 2026','Nov 9 — Nov 15',`${wk.length} notes · ${photoCount(wk)} photographs · ${placeCount(wk)} places`,190)}</div>
  <div class="card" style="margin-top:14px"><div class="row"><span class="lbl sp">RECAP</span>${pv('ai','Written by Gemma 3')}</div><div class="ser" style="font-size:23px;line-height:1.1;margin:8px 0">From desk to ginkgo walk</div><p class="sm" style="margin:0;line-height:1.6">Monday night belonged to photos under the lamp. Midweek you crossed the bridge into a headwind, kept a slow morning at the café, and watched the rain from Southgate Lane. The week ended outside: the long way home by the river, and two laps under the ginkgos.</p></div>
+ <button class="card selc" style="margin-top:12px" data-a="go:issue">${pf('ginkgo','width:44px;height:58px;border-radius:4px;flex:none')}<div class="sp"><b>The November issue</b><div class="sub xs">The whole month as a magazine</div></div><span class="chev">${ic('right')}</span></button>
  <div class="sec"><h2>Every note</h2><span class="lbl">NEWEST FIRST</span></div>
  <div class="list">${wk.map(e=>erow(e,' · '+e.t)).join('')}</div>`};
 
@@ -140,14 +174,19 @@ V['todos']=()=>{const rem=X.todos.filter(t=>!t.d).length;
  <p class="lbl" style="margin-top:12px">STORED SEPARATELY FOR EACH LOCAL ACCOUNT</p>`};
 
 /* ---------- P12 Daily Check-in ---------- */
-V['checkin']=()=>{const done=[1,2,3,4,5,7,8,9,11,12,13,14].concat(X.checked?[15]:[]);
- return `${H('Check-in',`Daily check-in · ${done.length} days this month`)}
- <div class="card" style="margin-top:16px"><div class="row"><b class="sp" style="font-size:18px">November 2026</b>${seg2([[7,'7 days'],[30,'30 days'],[100,'100 days']].map(([a,b])=>[a,b]),X.ck,'ckp','width:210px')}</div>
+// quiet days are blank pages: no streaks, no percentages, nothing to lose
+V['checkin']=()=>{const done=[1,2,3,4,5,7,8,9,11,12,13,14].concat(X.checked?[15]:[]),quiet=[6,10].concat(X.quiet?[15]:[]);
+ const wk=X.ck===7,days=NOV.map((d,i)=>[d,i]).filter(([d])=>!wk||(d>=9&&d<=15)),D=X.ckd,es=S.entries.filter(e=>e.d==='Nov '+D),isQ=quiet.includes(D);
+ const by=S.entries.slice().sort((a,b)=>hourOf(a)-hourOf(b)),first=by[0],last=by[by.length-1];
+ return `${H('Check-in','Say hello to the day, or let it be a quiet one.')}
+ <div class="card" style="margin-top:16px"><div class="row"><b class="sp" style="font-size:18px">November 2026</b>${seg2([[7,'Week'],[30,'Month']],wk?7:30,'ckp','width:150px')}</div>
   <div class="cg7 lbl" style="margin-top:14px">${['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')}</div>
-  <div class="cg7 ckd">${NOV.map((d,i)=>{const inR=X.ck===7?d>=9&&d<=15:true;if(d<1||d>30)return `<span class="ckc dim">${d<1?31+d:d-30}</span>`;const on=done.includes(d);return `<span class="ckc ${on?'on':''} ${d===15?'today':''} ${inR?'':'out'}" style="--i:${i}">${d}</span>`}).join('')}</div></div>
- <button class="btn ${X.checked?'line':'acc'}" style="margin-top:14px" data-a="checkin">${X.checked?ic('check')+'Checked in today':ic('pen')+'Check in with today’s note'}</button>
- <div class="card" style="margin-top:14px"><div class="lbl">CHECK-IN STATS · NOV</div><div class="stats3" style="box-shadow:none;margin-top:4px;padding-top:6px">${[[done.length,'days done'],[X.checked?7:6,'day streak'],[X.ck===100?'61':X.ck===30?'40':'86','% of '+X.ck+' days']].map(([a,b])=>`<div><b class="cnt">${a}</b><span class="lbl">${String(b).toUpperCase()}</span></div>`).join('')}</div></div>
- <div class="card" style="margin-top:12px"><div class="lbl">MILESTONE BADGES</div><div class="badges">${[['flame','7-day streak',true],['cal','Full month',false],['sun','Early bird',true],['moon','Night owl',true],['award','100 notes',true],['route','10 places',false]].map(([i,t,on],k)=>`<div class="bdg ${on?'on':''}" style="--i:${k}"><span>${ic(i)}</span><small>${t}</small></div>`).join('')}</div></div>`};
+  <div class="cg7 ckd">${days.map(([d,i])=>{if(d<1||d>30)return `<span class="ckc dim">${d<1?31+d:d-30}</span>`;if(d>15)return `<span class="ckc" style="--i:${i}">${d}</span>`;const on=done.includes(d),q=quiet.includes(d);return `<button class="ckc ${on?'on':''} ${q?'quiet':''} ${d===D?'sel':''}" style="--i:${i}" data-a="ckday:${d}" aria-pressed="${d===D}" aria-label="November ${d}, ${on?'checked in':q?'quiet day':'today'}">${d}</button>`}).join('')}</div>
+  <div class="row sm sub ckk"><span><i class="f"></i>Checked in</span><span><i></i>Quiet day</span></div></div>
+ <div class="card ckpg ${isQ?'q':''}" style="margin-top:12px"><div class="lbl">NOV ${D}${isQ?' · A QUIET DAY':''}</div>${isQ?`<p class="ser">${es.length?'You didn’t check in, and that’s fine. The day still left something behind.':'A blank page. It belongs in the book too.'}</p>`:!done.includes(D)?`<p class="ser">Today is still open.</p>`:''}${es.map(e=>`<button class="row" data-a="open:${e.id}">${e.img?pf(e.img,'width:44px;height:44px;border-radius:10px;flex:none'):`<span class="txtthumb" style="width:44px;height:44px;font-size:21px">${esc(e.title[0])}</span>`}<span class="sp"><span class="ser" style="font-size:18px;display:block;line-height:1.15">${esc(e.title)}</span><span class="lbl">${e.t}</span></span><span class="chev">${ic('right')}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:14px;gap:8px"><button class="btn ${X.checked?'line':'acc'}" data-a="checkin">${X.checked?ic('check')+'Checked in':'Check in today'}</button><button class="btn line" data-a="quiet" aria-pressed="${X.quiet}">${X.quiet?ic('check')+'Resting today':'Keep today quiet'}</button></div>
+ <div class="sec"><h2>What November holds</h2></div>
+ <div class="list">${li('sun','Earliest note',esc(first.title),first.t,'open:'+first.id)}${li('moon','Latest note',esc(last.title),last.t,'open:'+last.id)}${li('pin','Places',`${placeCount(S.entries)} so far, counting home as one`,'','tab:map')}${li('book','November issue','Read the month as a magazine','','go:issue')}</div>`};
 
 /* ---------- P13 Media Library ---------- */
 V['media']=()=>`${H('Media library','Imported photos and audio are kept for this preview session only.')}

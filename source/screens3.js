@@ -130,7 +130,7 @@ SPOTS.forEach((s,i)=>{V['spot-'+i]=()=>`${H(esc(s.n))}
 /* ---------- P65 Pro Journal ---------- */
 const MEMOS=[{h:'Sat, Nov 14 · Southgate Lane · HR 72 bpm',img:'street',b:'Ran 6 km along Willow River; crisp air after the rain. Afterwards I sat by the café window sorting film photos until the light went orange.'},{h:'Fri, Nov 6 · North Park · 4.0 km · HR 118',img:'ginkgo',b:'Early morning at North Park was quiet, a thin layer of ginkgo leaves on the path. Two birds kept calling across the pond like they were checking in.'},{h:'Sun, Nov 2 · Library No. 3',img:'desk',b:'Saturday night desk. Sorting this week’s photos under the lamp; the stack of books moved to the floor so the prints could dry.'}];
 V['pro-journal']=()=>`${TH('Journal','',`<button class="icb" data-a="go:find" aria-label="Search">${ic('search')}</button><button class="icb" data-a="go:camera-pro" aria-label="New entry">${ic('plus')}</button>`)}
- <div class="stats3" style="margin-top:14px">${[['1,284','entries this year'],['48,200','words written'],['12','day streak']].map(([a,b])=>`<div><b class="cnt">${a}</b><span class="lbl">${b.toUpperCase()}</span></div>`).join('')}</div>
+ <div class="stats3" style="margin-top:14px">${[['1,284','entries since 2023'],['48,200','words written'],[new Set(S.entries.map(e=>e.d)).size,'days in November']].map(([a,b])=>`<div><b class="cnt">${a}</b><span class="lbl">${b.toUpperCase()}</span></div>`).join('')}</div>
  <div class="sec"><h2>Journal review</h2><span class="lbl">LOCAL</span></div>
  <div class="list">${S.entries.slice(0,4).map(e=>erow(e)).join('')}</div>
  <div class="sec"><h2>Note ideas</h2><button class="lnk" data-a="go:ideas">All ideas ${ic('right','style="width:14px;height:14px"')}</button></div>

@@ -1,14 +1,14 @@
 /* ---------- P17 Lifestyle Note Editor ---------- */
-V['editor-life']=()=>`${backbar(`<button class="lnk" data-a="go:community">${ic('share','style="width:15px;height:15px"')} Share to community</button>`)}
+V['editor-life']=()=>`${backbar(`<button class="lnk" data-a="sharelife">${ic('share','style="width:15px;height:15px"')} Share to community</button>`)}
  <div class="lbl" style="margin-top:6px">EDIT NOTE · CONTINUE WRITING</div>
- <div class="row" style="margin-top:10px">${pv('ai','Suggested title')}<span class="sp"></span><button class="lnk" data-a="lifetitle">Use another</button></div>
+ <div class="row" style="margin-top:10px"><span class="lbl">SUGGESTED TITLE</span><span class="sp"></span><button class="lnk" data-a="lifetitle">Use another</button></div>
  <input class="ttlin" id="lt" value="${esc(X.lifeTitle)}" aria-label="Title">
  <div class="metaln">${ic('pin','style="width:14px;height:14px"')}Southgate Lane · Corner Café <span class="faint num">±3m</span>${pv('dv','GPS')}</div>
  <div class="metaln">${ic('clock','style="width:14px;height:14px"')}<span class="num">Fri, Nov 13 · 16:40</span>${pv('dv','Device')}</div>
  <textarea class="ed" id="lb" aria-label="Body" style="min-height:170px">${esc(X.lifeBody)}</textarea>
- <div class="row" style="gap:8px;margin-top:10px">${['Rewrite warmer','Make shorter','Add the weather'].map(t=>`<button class="chip2" data-a="rew:${t}">${ic('sparkles','style="width:14px;height:14px"')}${t}</button>`).join('')}</div>
+ <div class="row" style="gap:8px;margin-top:10px">${['Rewrite warmer','Make shorter','Add the weather'].map(t=>`<button class="chip2" data-a="rew:${t}">${t}</button>`).join('')}</div>
  <div class="row" style="margin-top:16px;flex-wrap:wrap;gap:6px">${X.tags.life.map(t=>`<span class="pv nt">#${esc(t)}</span>`).join('')}<button class="lnk" data-a="tagsfor:life">${ic('tag','style="width:14px;height:14px"')} Manage tags</button></div>
- <div class="sec"><h2>Suggested link</h2>${X.lifeLink==='pending'?pv('ai','Pending'):X.lifeLink==='on'?pv('us','Linked'):pv('nt','Dismissed')}</div>
+ <div class="sec"><h2>Suggested link</h2>${X.lifeLink==='pending'?'':X.lifeLink==='on'?pv('us','Linked'):pv('nt','Dismissed')}</div>
  <div class="lnkcard ${X.lifeLink==='on'?'ok':X.lifeLink==='off'?'no':''}">${X.lifeLink==='pending'?`<div class="row"><span class="ico2">${ic('route')}</span><div class="sp"><b>16:52 walk · 1.3 km</b><div class="sub xs">Track passes within 40 m of where you took 2 of these photos</div></div></div><div class="acts" style="margin-top:12px"><button class="btn sm" data-a="lifelink:on">Link walk</button><button class="btn sm line" data-a="lifelink:off">Dismiss</button></div>`:`<div class="row sm">${ic(X.lifeLink==='on'?'link':'x','style="width:16px;height:16px"')}<span class="sp">${X.lifeLink==='on'?'Walk linked by you':'Dismissed. Nothing linked.'}</span><button class="lnk" data-a="lifelink:pending">Undo</button></div>`}</div>
  <button class="btn" style="margin-top:18px" data-a="lifesave">Save note</button>
  <div class="sec"><h2>Today’s assets</h2><button class="lnk" data-a="go:sources">Manage ${ic('right','style="width:14px;height:14px"')}</button></div>
@@ -17,7 +17,7 @@ V['editor-life']=()=>`${backbar(`<button class="lnk" data-a="go:community">${ic(
 /* ---------- P19 Sync Conflict ---------- */
 V['sync-conflict']=()=>{const c=X.conflict;
  const vcard=(k,dev,time,ex,diff,on)=>`<button class="card vcard ${c===k?'on':''}" data-a="conflict:${k}"><div class="row"><span class="ico2">${ic(k==='local'?'phone':'cloud')}</span><div class="sp"><b>${k==='local'?'Local version':'Cloud version'}</b><div class="lbl">${dev} · ${time}</div></div>${c===k||c==='both'?chk(true):''}</div><p class="ser" style="font-size:18px;line-height:1.4;margin:12px 0 10px">${ex}</p><div class="row lbl" style="gap:12px"><span>${diff}</span><span>3 PHOTOS</span></div></button>`;
- return `${H('Sync conflict','',`<span class="pv ai">2 versions</span>`)}
+ return `${H('Sync conflict','',`<span class="pv nt">2 versions</span>`)}
  <div class="warnb" style="margin-top:14px">${ic('alert')}<div><b>Both sides edited “The Long Way Home”</b><div class="sm">This phone and iCloud each changed the entry before they could sync. Nothing has been overwritten.</div></div></div>
  ${vcard('local','This device','Today 18:42','Rain stopped right as I left, so I took the river path instead of the bus. <mark class="add">The water filled with scattered light.</mark>','+2 SENTENCES')}
  ${vcard('cloud','iPad · synced','Nov 15 22:10','Rain stopped right as I left. <mark class="del">I waited under the bridge</mark> until the lights came on.','1 SENTENCE CHANGED')}
@@ -25,11 +25,11 @@ V['sync-conflict']=()=>{const c=X.conflict;
  <p class="lbl" style="margin-top:12px;line-height:1.6">THE UNSELECTED VERSION STAYS IN VERSION HISTORY FOR 30 DAYS · NO LIVE CLOUD IS CONNECTED</p>`};
 
 /* ---------- P20 Linked Assets ---------- */
-V['sources']=()=>{const L=X.linked;const rows=[['photos','img','Photos','3 items · 18:12–18:41'],['voice','mic','Voice','42 s · no transcript yet'],['loc','pin','Location','Willow River Promenade ±3 m'],['text','text','Text','14 words · written by you']];
+V['sources']=()=>{const L=X.linked;const rows=[['photos',tPrint(['night','rain','river']),'Photos','3 items · 18:12–18:41'],['voice',tSound(15,2),'Voice','42 s · no transcript yet'],['loc',tMap('prom'),'Location','Willow River Promenade ±3 m'],['text',tNote('Rain stopped right as I left. Took the river path'),'Text','14 words · written by you']];
  return `${H('Linked assets')}
  <div class="card" style="margin-top:14px"><div class="ser" style="font-size:22px">The Long Way Home</div><div class="lbl" style="margin-top:4px">OLD TOWN LANE 3 · 18:10</div></div>
  <p class="sub sm" style="margin:14px 0 10px">Select assets to link to this note. Unlinking keeps the original asset.</p>
- <div class="list">${rows.map(([k,i,t,d])=>`<button class="li" data-a="linkas:${k}"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div>${chk(L[k])}</button>`).join('')}</div>
+ <div class="list tobl">${rows.map(([k,i,t,d])=>`<button class="li" data-a="linkas:${k}">${i}<div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div>${chk(L[k])}</button>`).join('')}</div>
  <div class="lbl" style="margin-top:12px"><span class="num">${Object.values(L).filter(Boolean).length}</span> OF 4 LINKED</div>`};
 
 /* ---------- P21 Voice Asset ---------- */
@@ -56,26 +56,17 @@ V['tags']=()=>{const t=X.tags[X.tagFor];
 /* ---------- P25 Old Town Walk ---------- */
 V['event']=()=>`${H('Old Town Walk')}
  <div style="margin-top:14px">${cover('oldtown','THIS WEEK · EVENT','Old Town Walk','Passed through 3 times · 4.1 km on Saturday',190)}</div>
- <div class="card" style="margin-top:12px"><div class="row"><span class="lbl sp">WHY THESE ARE GROUPED</span>${pv('ai','Inferred')}</div><p class="sm" style="margin:8px 0 0">Photos within 40 m of the same streets on three days, with overlapping walk tracks. Fixed sample grouping.</p></div>
+ <div class="card" style="margin-top:12px"><div class="row"><span class="lbl sp">WHY THESE ARE GROUPED</span></div><p class="sm" style="margin:8px 0 0">Photos within 40 m of the same streets on three days, with overlapping walk tracks. Fixed sample grouping.</p></div>
  <div class="sec"><h2>Related entries</h2><span class="lbl">3</span></div>
  <div class="list">${['e2','e5','e15'].map(id=>erow(byId(id))).join('')}</div>`;
 
-/* ---------- P26 Community ---------- */
+/* ---------- posts (the P26 screen is in community.js) ---------- */
 const POSTS=[
  {u:'Sam',img:'street',place:'Riverside · Linden District',dist:'2.1 km away',cap:'In the alley behind the old cinema, right after the rain. Every puddle had its own streetlight.',l:48,c:6},
  {u:'Jordan',img:'books',place:'North Park · Morning reading nook',dist:'2.6 km away',cap:'Found a bench where the sun arrives at 8:10 exactly. Brought the book I keep failing to finish.',l:31,c:4},
  {u:'Mina',img:'oldtown',place:'Old Town · Market Street',dist:'3.4 km away',cap:'Saturday lights strung over the lane. The bakery stayed open late for once.',l:72,c:11},
  {u:'Theo',img:'pier',place:'East Shore Pier',dist:'5.0 km away',cap:'Low tide, two of us, one thermos. We stayed until the orange was gone.',l:55,c:7}];
-const avatar=(u,s=34)=>`<span class="uav" style="width:${s}px;height:${s}px;background:hsl(${u.charCodeAt(0)*17%360} 30% 62%)">${u[0]}</span>`;
-V['community']=()=>{let ps=POSTS.map((p,i)=>({...p,i})).filter(p=>!X.hidden.includes(p.i));if(X.comTab==='follow')ps=ps.filter(p=>X.follow.includes(p.u));
- return `${H('Stroll community','12 people nearby · neighbourhood corners, not followers')}
- ${seg2([['near','Nearby corners'],['follow','Following']],X.comTab,'comtab','margin-top:14px')}
- <button class="li" style="padding:12px 2px" data-a="go:collection5"><span class="ico">${ic('bookmark')}</span><div class="sp t">Community activity</div><span class="v num">${X.later.length+X.saved.length+X.hidden.length}</span><span class="chev">${ic('right')}</span></button>
- ${ps.length?ps.map((p,k)=>`<article class="post" style="--i:${k}"><div class="pf" style="height:240px;border-radius:18px">${im(p.img,'','s')}<span class="ptag">${ic('pin','style="width:12px;height:12px"')}${p.place}</span></div>
-  <div class="row" style="margin-top:10px">${avatar(p.u)}<div class="sp"><b class="sm">${p.u}</b><div class="lbl">${p.dist.toUpperCase()}</div></div><button class="btn sm ${X.follow.includes(p.u)?'line':''}" data-a="follow:${p.u}">${X.follow.includes(p.u)?'Following':'Follow'}</button></div>
-  <p class="sm" style="margin:8px 0 6px;line-height:1.55">${p.cap}</p>
-  <div class="row"><button class="rx ${X.liked.includes(p.i)?'on':''}" data-a="like:${p.i}">${X.liked.includes(p.i)?fic('heart'):ic('heart')}<span class="num">${p.l+(X.liked.includes(p.i)?1:0)}</span></button><button class="rx" data-a="toast:Comments are read-only in this preview">${ic('chat')}<span class="num">${p.c}</span></button><span class="sp"></span><button class="icb" data-a="post:${p.i}" aria-label="Post options">${ic('more')}</button></div></article>`).join('')
- :`<div class="empty">${X.comTab==='follow'?'Follow someone from Nearby corners to see them here.':'Every nearby post is hidden. Restore them from Reduced recommendations.'}</div>`}`};
+const avatar=portraitOf; // lumen.js
 
 /* ---------- P27 Post Options ---------- */
 V['post-options']=()=>{const p=POSTS[X.post];const i=X.post;const rl=X.later.includes(i),sv=X.saved.includes(i);
@@ -104,12 +95,12 @@ V['tree-hole']=()=>{const all=[...X.whispers.map(w=>[w[0],'now',w[1],w[2]]),...W
 
 /* ---------- P33 Note Assistant ---------- */
 V['assistant-tools']=()=>`${TH('Note assistant','Writing &amp; reflection · always ready',`<span class="pv us">On device</span>`)}
- <div class="card sugg" style="margin-top:16px"><div class="row"><span class="lbl sp">TODAY’S SUGGESTION · 3 PHOTOS</span>${pv('ai','Suggestion')}</div>
+ <div class="card sugg" style="margin-top:16px"><div class="row"><span class="lbl sp">TODAY’S SUGGESTION · 3 PHOTOS</span></div>
   <div class="mini3" style="margin-top:10px">${['oldtown','street','night'].map(k=>pf(k)).join('')}</div>
   <div class="ser" style="font-size:22px;line-height:1.15;margin-top:10px">3 new photos in Old Town. Turn them into today’s journal?</div>
   <div class="row" style="margin-top:12px"><button class="btn sm acc" data-a="go:capture-hub">Write today’s journal</button><button class="btn sm line" data-a="toast:Kept for later">Later</button></div></div>
  <div class="chips" style="margin-top:14px">${[['Summarize my week','go:week'],['Find a place','tab:map'],['Polish draft','go:editor-life'],['Plan a walk','go:walk']].map(([t,a],i)=>`<button style="--i:${i}" data-a="${a}">${t}</button>`).join('')}</div>
- <button class="askbar" data-a="go:assistant-chat">${ic('sparkles')}<span class="sp">Ask anything about your atlas…</span>${ic('send')}</button>
+ <button class="askbar" data-a="go:assistant-chat">${ic('chat')}<span class="sp">Ask anything about your atlas…</span>${ic('send')}</button>
  <div class="sec"><h2>Recent notes</h2><button class="lnk" data-a="tab:journal-calendar">Show all</button></div>
  <div class="list">${[byId('e2'),byId('e5'),byId('e0')].map(e=>erow(e)).join('')}</div>`;
 
@@ -132,5 +123,5 @@ V['assistant-chat']=()=>`${backbar(`<span class="pv us">On device</span>`,'Assis
 V['walk']=()=>`${H('Weekend walk')}
  <div style="margin-top:14px">${cover('trail','SATURDAY · SUGGESTED ROUTE','North Park to Old Town','2.4 km · about 35 minutes on foot',200)}</div>
  <div class="sec"><h2>Stops along the way</h2><span class="lbl">SAMPLE ITINERARY</span></div>
- <div class="stops">${[['01','North Park Ginkgo Walk','08:30','Head south from the North Gate; the ginkgos are brightest before 9.','ginkgo'],['02','Willow River Promenade','09:05','Follow the river path east for 1.2 km. Benches by the second bridge.','river'],['03','Old Town Café','09:40','Take Market Street up the hill. Window seat on the left.','coffee']].map(([n,t,tm,d,k],i)=>`<div class="stop" style="--i:${i}"><div class="sn num">${n}</div><div class="sp"><div class="row"><b class="sp">${t}</b><span class="lbl">${tm}</span></div><p class="sm sub" style="margin:4px 0 8px">${d}</p>${pf(k,'height:96px;border-radius:12px')}</div></div>`).join('')}</div>
+ <div class="stops">${[['01','North Park Ginkgo Walk','08:30','Head south from the North Gate; the ginkgos are brightest before 9.','ginkgo','e0'],['02','Willow River Promenade','09:05','Follow the river path east for 1.2 km. Benches by the second bridge.','river','e2'],['03','Old Town Café','09:40','Take Market Street up the hill. Window seat on the left.','coffee','e5']].map(([n,t,tm,d,k,id],i)=>`<button class="stop" style="--i:${i}" data-a="open:${id}" aria-label="${t}. Open ${esc(byId(id).title)}"><div class="sn num">${n}</div><div class="sp"><div class="row"><b class="sp">${t}</b><span class="lbl">${tm}</span></div><p class="sm sub" style="margin:4px 0 8px">${d}</p>${pf(k,'height:96px;border-radius:12px')}<span class="lnk" style="margin-top:4px">${esc(byId(id).title)}${ic('right','style="width:13px;height:13px"')}</span></div></button>`).join('')}</div>
  <button class="btn acc" style="margin-top:18px" data-a="tab:map">${ic('map')}Open neighbourhood map</button>`;

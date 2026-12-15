@@ -29,7 +29,9 @@ const MIDR=riverY(2390);
 const PLACE={ginkgo:[1150,722,'Ginkgo Walk'],zoo:[1420,1000,'North Park Zoo'],stop14:[500,1960,'Stop 14'],studio:[590,1500,'Clay Studio'],alley:[420,2190,'Linden District'],
  prom:[2060,quayN(2060)+15,'Promenade'],cafe:[2030,3235,'Corner Café'],florist:[2190,3250,'Flower Shop'],oldcafe:[1880,1590,'Old Town Café'],bakery:[2290,1400,'Weekend Bakery'],market:[2150,1990,'Used Bookstall'],
  bridge:[MER[3](MIDR),MIDR,'Willow River Bridge'],pier:[coastX(1500)+196,1500,'East Shore Pier'],home:[2830,1480,'Home'],oldlib:[1790,2240,'Old Library'],lib3:[1160,1660,'Library No. 3'],east:[3440,quayN(3440)+15,'Jogging Path'],
- station:[2000,railY(2000)-34,'Southgate Station'],south:[2050,3120,'Southgate Lane'],town:[2010,1700,'Old Town'],linden:[560,1800,'Linden District'],park:[1120,905,'North Park']};
+ hill:[2790,640,'Lantern Hill Lookout'],gardens:[3420,800,'Harbour Gardens'],station:[2000,railY(2000)-34,'Southgate Station'],south:[2050,3120,'Southgate Lane'],town:[2010,1700,'Old Town'],linden:[560,1800,'Linden District'],park:[1120,905,'North Park']};
+// higher ground: [x, y, reach, height in metres]
+const HILLS=[[2790,660,520,62],[620,3120,460,26],[1150,760,380,14]];
 // while "Hide 300 m around home" is on, the map shows only a circle, and home is not at its centre
 const HOMEZ=[2925,1580];
 const LOCP={'North Park · Ginkgo Walk':'ginkgo','North Park · Zoo':'zoo','Linden District · Stop 14':'stop14','Linden District · Clay Studio':'studio','Willow River Promenade':'prom','Southgate Lane · Corner Café':'cafe','Southgate Lane':'florist','Old Town Café':'oldcafe','Old Town Weekend Bakery':'bakery','Old Town · Market Street':'market','Willow River Bridge':'bridge','East Shore Pier':'pier','Old Library · 2nd Floor Reading Room':'oldlib','Riverside Jogging Path · East':'east'};
@@ -156,7 +158,9 @@ function paintCity(cv,v,w,h,opt={}){
  const C=city(),L=C.L,K=ph.classList.contains('dark')?INKS.dark:INKS.light,[g,k]=mapCtx(cv,w,h),z=v.z,px=n=>n/z,ox=w/2-v.x*z,oy=h/2-v.y*z,vb=[v.x-w/2/z,v.y-h/2/z,v.x+w/2/z,v.y+h/2/z],near=Math.max(0,Math.min(1,(z-.15)/.09));
  g.fillStyle=K.land;g.fillRect(0,0,w,h);g.setTransform(k*z,0,0,k*z,k*ox,k*oy);g.lineJoin=z<.16?'bevel':'round';g.lineCap=z<.16?'butt':'round';
  const fill=(p,c)=>{g.fillStyle=c;g.fill(p)},line=(p,c,lw)=>{g.strokeStyle=c;g.lineWidth=lw;g.stroke(p)};
- fill(L.built,K.built);fill(L.green,K.green);fill(L.plaza,K.plaza);fill(L.park,K.park);fill(C.sand,K.sand);
+ fill(L.built,K.built);
+ if(opt.rich)HILLS.forEach(([x,y,q,m])=>{for(let i=Math.ceil(m/13);i>0;i--){const p=new Path2D(),f=i/Math.ceil(m/13);for(let a=0;a<=40;a++){const t=a/40*Math.PI*2,d=q*f*(1+.13*Math.sin(t*3+x)+.07*Math.sin(t*5+i));a?p.lineTo(x+Math.cos(t)*d*1.12,y+Math.sin(t)*d):p.moveTo(x+d*1.12,y)}g.globalAlpha=.34;fill(p,K.green);g.globalAlpha=.55;line(p,K.tree,px(.9));g.globalAlpha=1}});
+ fill(L.green,K.green);fill(L.plaza,K.plaza);fill(L.park,K.park);fill(C.sand,K.sand);
  // water with a pale shallow edge
  fill(C.water,K.water);g.save();g.clip(C.water);line(C.water,K.shoal,Math.max(38,px(4)));line(C.water,K.bank,Math.max(3,px(1)));g.restore();
  line(L.path,K.path,Math.max(5,px(1.1)));fill(L.pond,K.water);line(L.pond,K.bank,Math.max(1.5,px(.5)));fill(L.zoo,K.zoo);fill(L.pens,K.pen);
@@ -184,12 +188,15 @@ function paintCity(cv,v,w,h,opt={}){
   if(used.some(u=>bs.some(b=>u[0]<b[2]&&u[2]>b[0]&&u[1]<b[3]&&u[3]>b[1])))return false;used.push(...bs);
   g.save();g.translate(sx,sy);g.rotate(a);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';if(!o.nh){g.strokeStyle=K.halo;g.lineWidth=2.6;g.strokeText(t,0,0)}g.fillStyle=o.c;g.fillText(t,0,0);g.restore();return true};
  const up=a=>a>Math.PI/2?a-Math.PI:a<-Math.PI/2?a+Math.PI:a,slope=(a,b)=>up(Math.atan2(b[1]-a[1],b[0]-a[0]));
- if(z<.42)DISTRICTS.forEach(([t,x,y])=>name(t,x,y,{s:z<.12?9:11,w:600,ls:1,c:K.txt}));
+ // a district name steps aside for a marker before it gives up its place
+ if(z<.42)DISTRICTS.forEach(([t,x,y])=>[[0,0],[0,26],[0,-30],[44,20],[-44,20],[48,-22],[-48,-22],[0,50],[0,-54],[70,0],[-70,0]].some(([dx,dy])=>name(t,x+dx/z,y+dy/z,{s:z<.12?9:11,w:600,ls:1,c:K.txt})));
+ // landmarks beside a workout are named at any zoom
+ if(opt.near)opt.near.forEach(k=>{const[x,y,t]=PLACE[k];if(k==='home')return;if([15,-15].some(dy=>name(t,x,y,{s:9.5,c:/park|zoo|ginkgo|gardens|hill/.test(k)?K.ptxt:K.poi,dy}))){g.beginPath();g.arc(x*z+ox,y*z+oy,3.2,0,7);g.fillStyle=/park|zoo|ginkgo|gardens|hill/.test(k)?K.ptxt:K.poi;g.fill();g.lineWidth=1.4;g.strokeStyle=K.halo;g.stroke()}});
  let lastR=[];[1150,2960,2240,560,1700,3400].forEach(x=>{if(lastR.every(o=>Math.abs(o-x)*z>190)&&name('Willow River',x,riverY(x),{s:z<.12?11:Math.min(19,11+z*14),w:400,f:MSERIF,i:1,c:K.wtxt,nh:1,a:Math.atan2(riverY(x+90)-riverY(x-90),180)}))lastR.push(x)});
  name('East Bay',4230,2080,{s:z<.12?12:16,w:400,f:MSERIF,i:1,c:K.wtxt,nh:1});
  name('North Park',1210,860,{s:z<.12?10:12,w:600,c:K.ptxt});C.labels.forEach(l=>z>=l.z&&name(l.t,l.x,l.y,{s:10.5,w:600,c:K.ptxt}));
- if(z>=.2){if(z>.28)name('Ginkgo Walk',1240,722,{s:10,c:K.ptxt,dy:-16});
-  Object.entries(PLACE).forEach(([id,[x,y,t]])=>{if(/^(south|town|linden|park|ginkgo|alley|bridge)$/.test(id)||(id==='home'&&S.priv.home))return;
+ if(z>=.2){if(z>.28&&!opt.near)name('Ginkgo Walk',1240,722,{s:10,c:K.ptxt,dy:-16});
+  Object.entries(PLACE).forEach(([id,[x,y,t]])=>{if(/^(south|town|linden|park|ginkgo|alley|bridge)$/.test(id)||(id==='home'&&S.priv.home)||(opt.near&&opt.near.includes(id)))return;
    if(name(t,x,y,{s:10.5,c:K.poi,dy:14})){g.beginPath();g.arc(x*z+ox,y*z+oy,3.6,0,7);g.fillStyle=K.poi;g.fill();g.lineWidth=1.4;g.strokeStyle=K.halo;g.stroke()}});
   C.bridges.forEach(b=>{const a=b.p[0],e=b.p[b.p.length-1];name(b.n,(a[0]+e[0])/2,(a[1]+e[1])/2,{s:10,c:K.txt,a:slope(a,e),max:210*z})})}
  const said=new Set();if(z>=.15)C.streets.forEach(s=>{if(!s.n||(s.c&&z<.42)||!see(s.b)||said.has(s.n))return;const n=s.p.length;
@@ -201,15 +208,18 @@ const MV={},ZMAX=1.5; // MV holds where each map was left: centre in metres, z i
 const clampV=(v,w,h,id)=>{if(id==='world')return clampW(v,w,h);const z=Math.max(w/(WORLD.x1-WORLD.x0),h/(WORLD.y1-WORLD.y0),Math.min(ZMAX,v.z)),c=(a,lo,hi,s)=>Math.max(lo+s/2/z,Math.min(hi-s/2/z,a));return{x:c(v.x,WORLD.x0,WORLD.x1,w),y:c(v.y,WORLD.y0,WORLD.y1,h),z}};
 const fitTo=(pts,w,h,[t,r,b,l]=[64,34,58,34],zmax=.9)=>{const q=bbox(pts),z=Math.min((w-l-r)/Math.max(1,q[2]-q[0]),(h-t-b)/Math.max(1,q[3]-q[1]),zmax);return clampV({x:(q[0]+q[2])/2+(r-l)/2/z,y:(q[1]+q[3])/2+(b-t)/2/z,z},w,h)};
 const mapEl=id=>ph.querySelector(`.scr:not(.leave) .cmap[data-map="${id}"]`);
-const mapHome=(id,w,h)=>id==='world'?wHome(w,h):id==='atlas'?fitTo(ATL.map(([k])=>atXY(k)),w,h):fitTo(SPOTS.map(s=>placeXY(s.p)),w,h,[40,78,44,34]);
+const mapHome=(id,w,h)=>id==='world'?wHome(w,h):id==='atlas'?fitTo(ATL.map(([k])=>atXY(k)),w,h):/^wk-/.test(id)?fitTo(wkTrace(+id.slice(3)).p,w,h,[66,30,40,30]):fitTo(SPOTS.map(s=>placeXY(s.p)),w,h,[40,78,44,34]);
 const mIcon=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const mapBox=(id,h,label,inner='',under='')=>`<div class="atlas cmap" data-map="${id}" style="height:${h}px" tabindex="0" role="group" aria-label="${label}. Arrow keys move the map, plus and minus zoom."><canvas class="mb" aria-hidden="true"></canvas>${under}<canvas class="mo" aria-hidden="true"></canvas>${inner}
  <div class="mscale lbl" aria-hidden="true"><b></b><i></i></div><div class="mctl"><button data-a="mzoom:${id},in" aria-label="Zoom in">${mIcon('M12 5v14M5 12h14')}</button><button data-a="mzoom:${id},out" aria-label="Zoom out">${mIcon('M5 12h14')}</button><button data-a="mzoom:${id},fit" aria-label="Show every place">${mIcon('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button></div></div>`;
 // markers closer than a fingertip gather under one; the count says how many are there
 function mapPins(el,v,w,h){const id=el.dataset.map,at=id==='atlas',R=at?33:36,led=[],all=[...el.querySelectorAll('[data-x]')].map((n,i)=>({n,i,x:(+n.dataset.x-v.x)*v.z+w/2,y:(+n.dataset.y-v.y)*v.z+h/2,on:n.classList.contains('on')}));
+ if(/^wk-/.test(id)){all.forEach(p=>{p.n.style.left=p.x.toFixed(1)+'px';p.n.style.top=p.y.toFixed(1)+'px'});return}
  all.sort((a,b)=>b.on-a.on||(at?b.i-a.i:b.n.dataset.v-a.n.dataset.v)).forEach(p=>{const n=p.n;n.style.left=p.x.toFixed(1)+'px';n.style.top=p.y.toFixed(1)+'px';n.removeAttribute('data-n');n._m=null;if(n.classList.contains('wait')){n.classList.remove('under');return}
   const l=led.find(q=>hyp(q.x-p.x,q.y-p.y)<R);if(l)l.m.push(n);else{p.m=[n];led.push(p)}n.classList.toggle('under',!!l)});
  led.forEach(({n,m})=>{n._m=m;const c=m.length;if(c>1)n.dataset.n=c;if(!at){n.querySelector('.num').textContent=m.reduce((s,n)=>s+ +n.dataset.v,0);n.setAttribute('aria-label',c>1?`${c} places here. Zoom in`:n.dataset.l)}})}
+// screen boxes the markers cover, so names can be set beside them
+const pinBoxes=(el,v,w,h)=>[...el.querySelectorAll('[data-x]:not(.under)')].map(n=>{const x=(+n.dataset.x-v.x)*v.z+w/2,y=(+n.dataset.y-v.y)*v.z+h/2;return n.classList.contains('pin')?[x-21,y-47,x+21,y+1]:(r=>[x-r,y-r,x+r,y+r])(parseFloat(n.style.getPropertyValue('--d'))/2||20)});
 // the likely way between photos: dotted, because only its two ends were recorded
 function paintTrail(el,v,w,h){const[g]=mapCtx(el.querySelector('.mo'),w,h);g.clearRect(0,0,w,h);if(el.dataset.map!=='atlas')return;
  const t=mapT(),acc=getComputedStyle(ph).getPropertyValue('--acc'),halo=ph.classList.contains('dark')?'rgba(16,18,20,.75)':'rgba(255,255,255,.85)',sx=q=>[(q[0]-v.x)*v.z+w/2,(q[1]-v.y)*v.z+h/2];g.lineJoin='round';g.lineCap='round';let tip=null;
@@ -217,9 +227,11 @@ function paintTrail(el,v,w,h){const[g]=mapCtx(el.querySelector('.mo'),w,h);g.cle
   g.globalAlpha=Math.max(0,1-Math.max(0,t-i-1)*.24);g.setLineDash([]);g.strokeStyle=halo;g.lineWidth=5.6;g.stroke(path);g.setLineDash([.1,5.2]);g.strokeStyle=acc;g.lineWidth=3.3;g.stroke(path);if(p<1)tip=q[q.length-1]}
  g.setLineDash([]);g.globalAlpha=1;if(tip){g.beginPath();g.arc(tip[0],tip[1],6,0,7);g.fillStyle=acc;g.fill();g.lineWidth=2.4;g.strokeStyle='#fff';g.stroke()}}
 function mapPaint(el){const w=el.clientWidth,h=el.clientHeight,id=el.dataset.map,cv=el.querySelector('.mb');if(!w||!h||!cv)return;if(id==='world'){worldPaint(el);return}
- if(id==='mini'){const q=placeXY(el.dataset.p),hid=el.dataset.p==='home'&&S.priv.home;paintCity(cv,clampV({x:q[0],y:q[1],z:hid?.2:.34},w,h),w,h,{home:true,keep:[[w/2-16,h/2-16,w/2+16,h/2+7],[0,h-34,210,h]]});return}
- if(id==='run'){paintCity(cv,runView(w,h),w,h);return}
- const v=MV[id]=clampV(MV[id]||mapHome(id,w,h),w,h);paintCity(cv,v,w,h,{home:true,keep:[[w-60,h-152,w,h],[0,h-36,w-60,h]]});paintTrail(el,v,w,h);mapPins(el,v,w,h);
+ if(id==='mini'&&el.dataset.r){const T=wkTrace(+el.dataset.r),v=fitTo(T.p,w,h,[h*.16,w*.14,h*.16,w*.14],4),s=el.querySelector('.trl'),q=T.p.map(p=>((p[0]-v.x)*v.z+w/2).toFixed(1)+' '+((p[1]-v.y)*v.z+h/2).toFixed(1));paintCity(cv,v,w,h,{home:true,keep:[[0,0,w,h]]});s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=`<path d="M${q.join('L')}"/><path class="a" pathLength="1" d="M${q.join('L')}"/>`;return}
+ if(id==='mini'){const q=placeXY(el.dataset.p),hid=el.dataset.p==='home'&&S.priv.home;paintCity(cv,clampV({x:q[0],y:q[1],z:+el.dataset.z||(hid?.2:.34)},w,h),w,h,{home:true,keep:el.dataset.z?[[0,0,w,h]]:[[w/2-16,h/2-16,w/2+16,h/2+7],[0,h-34,210,h]]});return}
+ const v=MV[id]=clampV(MV[id]||mapHome(id,w,h),w,h),ctl=[w-60,h-152,w,h];mapPins(el,v,w,h);
+ if(/^wk-/.test(id)){const i=+id.slice(3),l=wkLay(i,v,w,h);paintCity(cv,v,w,h,{home:true,rich:true,near:WKR[i].near,keep:[ctl,...l.keep]});wkPaint(el,l,w,h)}
+ else{paintCity(cv,v,w,h,{home:true,keep:[ctl,[0,h-36,w-60,h],...pinBoxes(el,v,w,h)]});paintTrail(el,v,w,h)}
  const m=[25,50,100,200,500,1000].filter(m=>m*v.z<=74).pop()||25,s=el.querySelector('.mscale');s.children[0].textContent=m>=1000?m/1000+' KM':m+' M';s.children[1].style.width=(m*v.z).toFixed(1)+'px'}
 const mapMount=root=>root&&root.querySelectorAll('.cmap').forEach(mapPaint);
 const mapRepaint=()=>mapMount(ph.querySelector('.scr:not(.leave)'));
@@ -259,7 +271,3 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 /* ---------- small still maps ---------- */
 const miniMap=e=>{const k=placeKey(e.loc);if(!k)return `<div class="minimap none"><span class="sub sm">No location was saved with this entry.</span></div>`;const hid=k==='home'&&S.priv.home;
  return `<div class="minimap cmap" data-map="mini" data-p="${k}"><canvas class="mb" aria-hidden="true"></canvas>${hid?'':`<span class="mdot"></span>`}<span class="lbl mcap">${hid?'HOME AREA · EXACT SPOT HIDDEN':'SAMPLE MAP · ±3 M'}</span></div>`};
-const runView=(w,h)=>fitTo(runTrace().p,w,h,[26,20,26,20]);
-const runMap=()=>{const w=362,h=204,v=runView(w,h),T=runTrace(),q=([x,y])=>[((x-v.x)*v.z+w/2).toFixed(1),((y-v.y)*v.z+h/2).toFixed(1)],a=q(T.p[0]),b=q(T.p[T.p.length-1]),pts=T.p.map(p=>q(p).join(',')).join(' ');
- const ln=(c,s)=>`<polyline class="trace" pathLength="1" points="${pts}" fill="none" stroke="${c}" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round"/>`;
- return `<div class="cmap runmap" data-map="run"><canvas class="mb" aria-hidden="true"></canvas><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Route of the run: along the north bank of Willow River, over the bay bridge and back along the south bank">${ln('var(--mhalo)',6.5)}${ln('var(--acc)',3.2)}${T.km.map((p,i)=>{const[x,y]=q(p);return `<g class="kmk" style="--i:${i}"><circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="var(--acc)" stroke-width="1.6"/><text x="${x}" y="${(+y+3).toFixed(1)}" text-anchor="middle">${i+1}</text></g>`}).join('')}<circle cx="${a[0]}" cy="${a[1]}" r="5" fill="#fff" stroke="var(--acc)" stroke-width="2.4"/><circle class="endp" cx="${b[0]}" cy="${b[1]}" r="6" fill="var(--acc)" stroke="#fff" stroke-width="2"/></svg></div>`};

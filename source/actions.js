@@ -13,7 +13,7 @@ Object.assign(A,{
  kchip:c=>{X.kq=c;X.khist=[c.toLowerCase(),...X.khist.filter(h=>h!==c.toLowerCase())].slice(0,10);rr()},
  kclear:()=>{X.khist=[];rr()},
  fsort:v=>{X.fsort=v;rr()},
- unfav:id=>{const e=byId(id);e.fav=false;rr();toast('Removed from Favorites')},
+ unfav:id=>{const e=entry(id);e.fav=false;rr();toast('Removed from Favorites')},
  todo:i=>{X.todos[+i].d=!X.todos[+i].d;rr()},
  ckp:v=>{X.ck=+v;rr()},
  checkin:()=>{X.checked=!X.checked;X.quiet=false;X.ckd=15;rr();if(X.checked){burst();toast('Checked in. Good to see you')}},
@@ -29,11 +29,11 @@ Object.assign(A,{
  linkas:k=>{X.linked[k]=!X.linked[k];rr()},
  cover:k=>{X.cover=k;rr();toast('Cover updated')},
  tagrm:t=>{const L=X.tags[X.tagFor];L.splice(L.indexOf(t),1);rr()},
- comtab:v=>{X.comTab=v;rr()},
+
  follow:u=>{tgl(X.follow,u);rr()},
  like:i=>{tgl(X.liked,+i);rr()},
  post:i=>{X.post=+i;go('post-options')},
- popt:k=>{const i=X.post;if(k==='later'){tgl(X.later,i);rr()}else if(k==='save'){tgl(X.saved,i);rr()}else if(k==='share'){const p=POSTS[i];(navigator.clipboard?navigator.clipboard.writeText(p.cap):Promise.reject()).then(()=>toast('Caption copied · no share sheet in preview'),()=>toast('Share sheet unavailable here'))}else if(k==='less'){if(!X.hidden.includes(i))X.hidden.push(i);back();setTimeout(()=>toast('Hidden from your feed · undo in Reduced recommendations'),60)}},
+ popt:k=>{const i=X.post;if(k==='later'){tgl(X.later,i);rr()}else if(k==='save'){tgl(X.saved,i);rr()}else if(k==='share'){const p=POSTS[i];if(p.img){sendPhoto({img:p.img,title:p.cap.split(/[.!?]/)[0].slice(0,44),loc:'',from:ph.querySelector('.scr:not(.leave) .pf')});return}(navigator.clipboard?navigator.clipboard.writeText(p.cap):Promise.reject()).then(()=>toast('Caption copied · no share sheet in preview'),()=>toast('Share sheet unavailable here'))}else if(k==='less'){if(!X.hidden.includes(i))X.hidden.push(i);back();setTimeout(()=>toast('Hidden from your feed · undo in Reduced recommendations'),60)}},
  restore:i=>{X.hidden=X.hidden.filter(x=>x!==+i);rr();toast('Restored to the feed')},
  wh:t=>{X.wh=t;rr()},
  hug:()=>toast('Sent anonymously'),
@@ -51,11 +51,10 @@ Object.assign(A,{
  shareto:k=>{X.share[k]=!X.share[k];rr()},
  publish:()=>{const names={ig:'Instagram',th:'Threads',long:'Long-image card',gpx:'GPX'};const to=Object.keys(X.share).filter(k=>X.share[k]).map(k=>names[k]).join(', ');X.past.unshift({to,t:'Today '+new Date().toTimeString().slice(0,5),k:X.cover});rr();burst();toast('Preview generated for '+to+' · nothing posted')},
  signupmode:v=>{X.signup=v==='1';rr()},
- signinas:a=>{S.signedIn=true;S.stack=[root()];dir='fade';save();render(true);toast('Signed in as '+(a===X.accounts[0]?X.nick:a))},
- tone:t=>{S.tone=t;rr()},
+ signinas:a=>{switchAcct(a);S.signedIn=true;S.stack=[root()];dir='fade';save();render(true);toast('Signed in as '+X.nick)},
  len:v=>{X.len=v;rr()},
  lang:l=>{X.lang=l;rr()},
- ...worldActs,
+ ...worldActs,...timeActs,...repActs,...comActs,...vaultActs,...agentActs,...quietActs,...islActs,...sendActs,...fitActs,
  region:r=>{X.region=r;rr()},
  exp:k=>{X.exp=k;rr()},
  download:()=>{const es=S.entries;let txt,type,name;if(X.exp==='md'){txt='# Lumina Atlas · journal export\n\n'+es.map(e=>`## ${e.title}\n${e.dw||''} ${e.d} 2026, ${e.t} · ${e.loc}\n\n${e.body||'(no text)'}\n`).join('\n');type='text/markdown';name='lumina-journals.md'}else{txt=JSON.stringify(es.map(({id,d,t,title,loc,body,cats,tags})=>({id,date:d+' 2026',time:t,title,place:loc,body,categories:cats,tags})),null,2);type='application/json';name='lumina-journals.json'}
@@ -75,7 +74,7 @@ ph.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)
  if(k==='chatsend'){const t=val('cin').trim();X.chatTone=val('ctone')||X.chatTone;if(!t)return;X.chat.push(['me',t]);rr();const sc=ph.querySelector('.scr:not(.leave)');sc&&(sc.scrollTop=sc.scrollHeight);
   setTimeout(()=>{if(cur()!=='assistant-chat')return;const R={Warm:'That sounds like a good evening to keep. Start with how the light changed, then say why you chose the longer way.',Concise:'Lead with the river. Two sentences on the light, one on why.',Documentary:'18:10 rain stopped. Took the river path. Streetlights on at 18:26. Start there.'};X.chat.push(['ai',R[X.chatTone]]);rr();const s2=ph.querySelector('.scr:not(.leave)');s2&&(s2.scrollTop=s2.scrollHeight)},1100)}
  if(k==='signup'){const n=val('nick').trim();if(!n){nope('nick');toast('Nickname can’t be blank');return}if(X.accounts.map(a=>a.toLowerCase()).includes(n.toLowerCase())||n.toLowerCase()===X.nick.toLowerCase()){nope('nick');toast('That nickname is taken on this device');return}X.accounts.push(n);X.signup=false;A.signinas(n);A.marks()}
- if(k==='profile'){const n=val('pn').trim();if(!n){nope('pn');toast('Nickname can’t be blank');return}X.nick=n;X.bio=val('pbio');save();back();setTimeout(()=>toast('Profile saved'),60)}
+ if(k==='profile'){const n=val('pn').trim();if(!n){nope('pn');toast('Nickname can’t be blank');return}const ht=document.getElementById('pht');if(ht){const num=(id,lo,hi)=>{const v=val(id).trim().replace(',','.');return v===''?'':+v>=lo&&+v<=hi?String(+v):null},h=num('pht',50,260),w=num('pwt',2,400);if(h===null||w===null){nope(h===null?'pht':'pwt');toast(h===null?'Height should be between 50 and 260 cm':'Weight should be between 2 and 400 kg');return}X.body={...X.body,h,w}}X.nick=n;X.bio=val('pbio');save();back();setTimeout(()=>toast('Profile saved'),60)}
  if(k==='fbsave'){X.fb.t=val('fbt');rr();toast('Saved as a local draft')}
 });
 ph.addEventListener('input',e=>{const id=e.target.id;
@@ -108,8 +107,8 @@ Object.assign(A,{
   if(A.pcsend.busy)return;A.pcsend.busy=true;const sc=ph.querySelector('.scr:not(.leave)'),w=ph.querySelector('.scr:not(.leave) .pcw');sc.scrollTo({top:0,behavior:RM()?'auto':'smooth'});
   setTimeout(()=>w.classList.add('gone'),RM()?0:380);
   setTimeout(()=>{A.pcsend.busy=false;X.sent.unshift({id:p.id,to,m});X.pc={...p,msg:null,flip:false};if(cur()==='postcard')rr();else save();toast('On its way to '+to+' (demo)')},RM()?0:1250)},
- isscover:()=>{X.iss++;const g=document.getElementById('iss'),l=g.scrollLeft;rr();const n=document.getElementById('iss');n.scrollLeft=l;n.scrollTo({left:0,behavior:RM()?'auto':'smooth'})},
- isspage:n=>{const g=document.getElementById('iss');g.scrollTo({left:+n*g.clientWidth,behavior:RM()?'auto':'smooth'})},
+ isscover:()=>{X.iss++;const g=document.getElementById('iss'),l=g.scrollLeft;rr();const n=document.getElementById('iss');n.scrollLeft=l;issGo(0)},
+ isspage:n=>issGo(+n),
  lix:id=>{X.lix=id;rr()},
  sby:k=>{X.sdraft.by=k;rr()},
  seal:()=>{const d=X.sdraft,b=d.b.trim();if(!b){nope('sdb');toast('Write something to seal first');return}if(d.by==='date'&&!(d.date>'2026-11-15')){nope('sdon');toast('Pick a date after today');return}
@@ -125,7 +124,7 @@ ph.addEventListener('input',e=>{const id=e.target.id,v=e.target.value,tx=(k,t)=>
  if(id==='tend'){X.tend={...X.tend,[X.thr]:v};save()}
  if(id==='pcmsg'){const first=X.pc.msg===null;X.pc.msg=v;save();tx('pcm',v);tx('pcn',v.length+' / '+PCMAX);const c=document.getElementById('pcard');if(!X.pc.flip){X.pc.flip=true;c.classList.add('flip')}if(first){const p=e.target.previousElementSibling.querySelector('.pv');p.className='pv us';p.textContent='You';fxPlay(p,'fx-on');e.target.nextElementSibling.firstElementChild.textContent='YOUR WORDS'}}
  if(id==='pcname'){X.pc.to=v;save();tx('pcto',v||'Someone');tx('pcgo','Send to '+(v||'…'));ph.querySelectorAll('.scr:not(.leave) .chips button').forEach(b=>b.classList.toggle('on',b.textContent===v))}
- if(id==='isnote'){X.issNote=v;save()}
+ if(id==='isnote'){X.issNote=v;if(X.rep.m10)delete X.rep.m10.close;save()}
  if(id==='sdb'){X.sdraft.b=v;save()}
  if(id==='sdon'){X.sdraft.date=v;save()}
  if(id==='sdpl'){X.sdraft.place=v;save()}
@@ -133,6 +132,9 @@ ph.addEventListener('input',e=>{const id=e.target.id,v=e.target.value,tx=(k,t)=>
 ph.addEventListener('change',e=>{if(e.target.id==='atr')save()});
 ph.addEventListener('keydown',e=>{const id=e.target.id,d=/^Arrow(Right|Up)$/.test(e.key)?1:/^Arrow(Left|Down)$/.test(e.key)?-1:0;
  if(id==='atr'&&d){e.preventDefault();if(atOn)atStop();atSet(Math.max(0,Math.min(ATL.length-1,Math.round(mapT())+d)));save()}
- if(id==='iss'&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();e.target.scrollTo({left:(Math.round(e.target.scrollLeft/e.target.clientWidth)+d)*e.target.clientWidth,behavior:RM()?'auto':'smooth'})}
+ if(id==='iss'&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();if(!e.repeat||performance.now()-issT>280)issGo(issP+d)}
  const g=e.target.closest&&e.target.closest('.lxd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const a=g.dataset.a;A.lix(a.slice(4));const n=ph.querySelector(`.scr:not(.leave) [data-a="${a}"]`);n&&n.focus({preventScroll:true})}});
-ph.addEventListener('scroll',e=>{const g=e.target;if(g.id!=='iss')return;const i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('#issdots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
+// the page is remembered, not read back from a scroll that is still moving, so quick key presses never skip or lose one
+const issDots=()=>document.querySelectorAll('#issdots i').forEach((d,k)=>d.classList.toggle('on',k===issP));
+function issGo(n){const g=document.getElementById('iss');if(!g)return;issP=Math.max(0,Math.min(g.children.length-1,n));issT=performance.now();issDots();mxSlide(g,issP*g.clientWidth)}
+ph.addEventListener('scroll',e=>{const g=e.target;if(g.id!=='iss'||g._slide)return;issP=Math.round(g.scrollLeft/g.clientWidth);issDots()},true);

@@ -64,10 +64,6 @@
 .mdot::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:var(--acc);opacity:.35;animation:halo 1.8s ease-out infinite}
 .mcap{position:absolute;left:10px;bottom:10px;background:var(--glass);backdrop-filter:blur(10px);padding:5px 8px;border-radius:8px;color:var(--ink)}
 .minimap.none{height:auto;padding:16px}
-.runmap{position:relative;height:204px;overflow:hidden;background:var(--card2)}
-.runmap svg{position:absolute;inset:0;width:100%;height:100%}
-.kmk text{font:600 8.5px "Geist Mono",monospace;fill:#21201c}
-.enter .kmk{animation:fadeIn .3s ease both;animation-delay:calc(var(--i)*230ms + 500ms)}
 .atlas-c{position:absolute;left:12px;bottom:10px;background:var(--glass);backdrop-filter:blur(10px);padding:5px 8px;border-radius:8px}
 .pin{position:absolute;width:40px;height:40px;margin:-46px 0 0 -20px;border-radius:12px 12px 12px 3px;padding:3px;background:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.55);transform:rotate(-45deg) scale(.86);transition:transform .5s var(--spring),box-shadow .3s;z-index:1}
 .pin .pinph{width:100%;height:100%;border-radius:9px 9px 9px 2px;transform:rotate(45deg) scale(1.35)}
@@ -86,7 +82,7 @@
 .cd{position:relative;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:500 12px/1 "Geist Mono",monospace;overflow:hidden;color:var(--ink);transition:transform .4s var(--spring)}
 .cd.dim{color:var(--faint);opacity:.45}
 .cd .cdp{position:absolute;inset:0}
-.cd .cdp+span{position:relative;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.cd .cdp+span{position:absolute;left:3px;bottom:3px;min-width:20px;padding:4px 4px 3px;border-radius:6px;background:rgba(17,17,16,.74);color:#fff;font-weight:600;font-size:11px}
 .cd.tx span{color:var(--acci);text-decoration:underline;text-underline-offset:3px}
 .cd.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);transform:scale(.94)}
 .cd:active{transform:scale(.86)}
@@ -102,7 +98,7 @@
 .tld::after{content:"";position:absolute;left:2px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--bg)}
 .wk{display:flex;gap:12px;align-items:center;width:100%;text-align:start}
 /* gallery */
-.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:18px -20px 0;padding:0 40px 6px 20px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;margin:18px -20px 0;padding:0 40px 6px 20px}
 .gal::-webkit-scrollbar{display:none}
 .gcard{flex:none;width:300px;scroll-snap-align:start;text-align:start;transition:transform .6s var(--out),opacity .6s}
 .gcard:not(.cur){transform:scale(.94);opacity:.7}
@@ -347,7 +343,7 @@ mark.del{background:var(--so);color:inherit;padding:0 2px;border-radius:3px;text
 .tsec.open .tr{animation:rise .5s var(--out) both}
 
 /* ---------- P93–P99 giving it back ---------- */
-.ink{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:13px 15px;outline:0;resize:vertical;font:400 19px/1.4 "Instrument Serif",serif;color:var(--ink);display:block}
+.ink{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:13px 15px;outline:0;resize:none;font:400 19px/1.4 "Instrument Serif",serif;color:var(--ink);display:block}
 .ink:focus{border-color:var(--acc)}
 .ink::placeholder{color:var(--faint)}
 .chips button.on{background:var(--ink);color:var(--bg);box-shadow:none}
@@ -357,7 +353,6 @@ mark.del{background:var(--so);color:inherit;padding:0 2px;border-radius:3px;text
 .cover{height:380px}
 .tease{display:grid;gap:5px;justify-items:start;width:100%;text-align:start;padding:14px 84px 4px 2px}
 .tease .ser{font-size:23px;line-height:1.1}
-.lbl.ai{color:var(--aii)}
 .lookb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .lookb button{text-align:start;transition:transform .5s var(--spring)}
 .lookb button:active{transform:scale(.965)}
@@ -453,7 +448,9 @@ mark.why{background:var(--ai);color:var(--aii);border-radius:3px;padding:0 2px}
 .pcw.gone{animation:posted .85s cubic-bezier(.5,0,.75,0) both}
 @keyframes posted{30%{transform:translateY(8px) scale(.96)}100%{transform:translate(60%,-130%) rotate(14deg) scale(.5);opacity:0}}
 /* monthly issue */
-.iss{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:4px -20px 0;outline-offset:-3px}
+.iss{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:4px -20px 0;outline:0;user-select:none;-webkit-user-select:none}
+.iss textarea{user-select:text;-webkit-user-select:text}
+.iss:focus-visible+.gdots i.on{outline:2px solid var(--acc);outline-offset:3px}
 .iss::-webkit-scrollbar{display:none}
 .ipg{position:relative;flex:none;width:100%;height:690px;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:20px 20px 40px;overflow:hidden;box-shadow:inset -1px 0 0 var(--line)}
 .ih{font-size:42px;line-height:1;font-weight:400;margin:6px 0 14px}
@@ -506,7 +503,7 @@ mark.why{background:var(--ai);color:var(--aii);border-radius:3px;padding:0 2px}
 .glyph i{width:54px;height:54px;background:currentColor;font-style:normal;animation:ckpop .6s var(--spring)}
 .glyph.dv{background:var(--dv);color:var(--dvi)}.glyph.dv i{border-radius:50%}
 .glyph.us{background:var(--us);color:var(--usi)}.glyph.us i{border-radius:7px;rotate:45deg}
-.glyph.ai{background:var(--ai);color:var(--aii);border:3px dashed var(--aib)}.glyph.ai i{background:none;font-size:74px;line-height:54px;text-align:center}
+.glyph.ai{background:var(--ai);color:var(--aii);border:3px dashed var(--aib)}.glyph.ai i{background:none;border:5px solid currentColor;border-radius:50%;opacity:.75}
 .mkx{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
 .mkclaim{display:flex;align-items:center;gap:10px;margin-top:12px;padding:14px 16px;border-radius:18px;border:2px dashed var(--aib);transition:border-color .4s}
 .mkclaim.ok{border:2px solid var(--line)}
@@ -554,7 +551,7 @@ mark.why{background:var(--ai);color:var(--aii);border-radius:3px;padding:0 2px}
 .ph[dir=rtl] .back{padding:0 0 0 10px}
 .ph[dir=rtl] .wpan{direction:rtl}
 .ph .li .v{text-align:end}
-.lsel{font:500 13px/1 Geist,system-ui,sans-serif;min-height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--pgline);background:var(--pgcard);color:var(--pgink)}
+.lsel{font:500 13px/20px Geist,system-ui,sans-serif;height:40px;padding:9px 10px;border-radius:12px;border:1px solid var(--pgline);background:var(--pgcard);color:var(--pgink)}
 .sb.wb{background:none}
 .scr:has(.wld)~.toast{bottom:232px}
 /* your own words may run the other way inside a mirrored layout */

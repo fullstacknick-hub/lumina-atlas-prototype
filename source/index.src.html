@@ -301,8 +301,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .lg .k{font-size:12.5px;color:var(--faint)}
 .lg .v{font-size:14px;line-height:1.4}
 textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(--acc);background:var(--card);padding:14px;font:400 19px/1.5 "Instrument Serif",serif;resize:vertical;outline:0;margin-top:18px}
-.minimap{position:relative;height:150px;border-radius:18px;overflow:hidden;background:var(--card)}
-.minimap svg{position:absolute;inset:0;width:100%;height:100%}
+.minimap{position:relative;height:176px;border-radius:18px;overflow:hidden;background:var(--card)}
 .rel{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
 .rel::-webkit-scrollbar{display:none}
 .rel button{flex:none;width:140px;text-align:left}
@@ -706,7 +705,7 @@ V['photo-note']=()=>{
  </div>
  ${e.img?`<div class="kv">${['Focal','Aperture','Shutter'].map((k,i)=>`<div><span class="lbl">${k.toUpperCase()}</span><b>${ex[i]}</b></div>`).join('')}</div>`:''}
  <div class="sec"><h2>Where</h2><span class="lbl">${esc(e.loc.split(' · ')[0].toUpperCase())}</span></div>
- <div class="minimap"><svg viewBox="0 0 362 150" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 108 C70 92 120 120 190 98 S300 60 372 76" stroke="var(--card2)" stroke-width="22" fill="none"/><path d="M-10 108 C70 92 120 120 190 98 S300 60 372 76" stroke="#8fb4cf" stroke-width="14" fill="none" opacity=".45"/>${[[20,20,90,48],[124,10,70,40],[210,18,120,34],[30,130,110,30],[230,108,120,40]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--card2)"/>`).join('')}<path d="M0 66 H362 M150 0 V150" stroke="var(--bg)" stroke-width="5"/><path d="M60 140 C110 120 140 80 175 68" stroke="var(--acc)" stroke-width="2.5" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="175" cy="68" r="14" fill="var(--acc)" opacity=".18"/><circle cx="175" cy="68" r="6" fill="var(--acc)" stroke="#fff" stroke-width="2"/></svg><span class="lbl" style="position:absolute;left:12px;bottom:10px">STYLIZED MAP · ±3 M</span></div>
+ ${miniMap(e)}
  ${threadsFor(e.id).length?`<div class="sec"><h2>Part of a thread</h2></div><div class="tlist">${threadsFor(e.id).map(tcard).join('')}</div>`:''}
  ${same.length?`<div class="sec"><h2>From the same light</h2><span class="lbl">${same.length} RELATED</span></div><div class="rel">${same.map(x=>`<button data-a="open:${x.id}">${pf(x.img,'height:104px;border-radius:14px')}<b>${esc(x.title)}</b><span class="lbl">${x.d.toUpperCase()}</span></button>`).join('')}</div>`:''}
  ${e.img?`<button class="btn line" style="margin-top:26px" data-a="pcnew:${e.id}">${ic('send')}Send as a postcard</button>`:'<div style="height:18px"></div>'}
@@ -1052,7 +1051,7 @@ function fxWalk(nk,ok,svg,reverts,marks){
   nk.forEach((n,i)=>{const p=pairs[i];
    if(!p){if(svg){mxGrow(n);return}if(n.matches('.bub.ai'))mxWords(n);if(nk.length<200&&getComputedStyle(n).animationName==='none'&&n.getClientRects().length)marks.push([n,'fx-new',Math.min(fresh++,8)]);return}
    const o=p[0],same=stOf(o)===stOf(n);if(svg)mxShape(n,o);
-   else if(mxSnap&&n.tagName!=='IMG')mxPairs.push([n,o,same&&!n.matches('.sk,.scr,.pin,.mxw')]);
+   else if(mxSnap&&n.tagName!=='IMG')mxPairs.push([n,o,same&&!n.matches('.sk,.scr,.pin,.clu,.mxw')]);
    if(!same){reverts.push([n,o]);const d=onness(n)-onness(o);
     // a pure style shift (layout, widths) only replays its transition; a state flip also pops
     if(!svg&&(d||clsOf(o).join(' ')!==clsOf(n).join(' ')))marks.push([n,d>0?'fx-on':d<0?'fx-off':'fx-act'])}
@@ -1092,6 +1091,7 @@ function stagger(sc,nav){
 const RVQ='.jc,.memory,.rel>*,.tiles2,.card,.list,.strip,.collage,.ledger,.exif,.sec,.post,.wcard,.stop,.idea,.hc,.lnkcard,.infer,.faq,.cmp,.plans,.tli,.pl3,.mini3,.cov,.alb>*,.pgrid';
 function afterRender(sc,nav,top){
  if(!sc)return;
+ mapMount(sc);
  // measure everything while the layout is clean; the writes below would each force a new pass
  const nv=ph.querySelector('.nav'),on=nv&&nv.querySelector('.tab.on'),ind=nv&&nv.querySelector('.ind'),onX=ind&&on?on.offsetLeft+on.offsetWidth/2-32:0;
  const segs=[...sc.querySelectorAll('.seg')].map(g=>{const on=g.querySelector('button.on');return on&&[g,on.offsetLeft,on.offsetWidth]});

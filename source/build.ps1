@@ -12,7 +12,7 @@ $prev = [IO.File]::ReadAllText($Out, $enc)
 $m = [regex]::Match($prev, 'const PH=\{.*?\};(?=\r?\n)')
 if (-not $m.Success) { throw 'Could not find the PH photo table in the existing index.html' }
 
-$scr = (@('screens1.js', 'screens2.js', 'screens3.js', 'screens4.js', 'screens5.js') | ForEach-Object { (Read-Src $_) + "`n" }) -join ''
+$scr = (@('map.js', 'screens1.js', 'screens2.js', 'screens3.js', 'screens4.js', 'screens5.js') | ForEach-Object { (Read-Src $_) + "`n" }) -join ''
 $s = $s.Replace('/*ICONS*/', (Read-Src 'icons.js')).Replace('/*PHOTOS*/', $m.Value)
 $s = $s.Replace('/*SCREENS*/', $scr).Replace('/*ACTIONS*/', (Read-Src 'actions.js'))
 $s = $s.Replace('/*SCREENSCSS*/', (Read-Src 'screens.css'))

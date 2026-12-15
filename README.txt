@@ -34,6 +34,15 @@ EVENT MOTION
   - Going back returns to where you were on the page.
   - Theme and accent changes open outward from the tap.
 
+MAPS
+  All maps show one fictional city, drawn on the spot, so they work offline.
+  In Memory Atlas and Footprints: drag to move, use + and - (or pinch,
+  Ctrl + scroll, double-click) to zoom, and the corner button to see every
+  place. Markers that sit close together gather under one with a count; tap
+  it to zoom in. The dotted trail is the likely way between photos, worked
+  out from their places. The solid line on a run is its recorded route.
+  With "Hide 300 m around home" on, home appears only as a shaded circle.
+
 MOTION SETTING
   Motion plays by default, even when the system asks for reduced motion (a
   note beside the demo controls then says so). Choose Motion > Reduced under

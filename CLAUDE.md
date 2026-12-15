@@ -22,6 +22,7 @@ Read this first; open source files only for the part you are changing.
 |---|---|
 | `index.src.html` | Page shell, base CSS, sample data, core engine, and the screens listed under it below |
 | `screens.css` | Styles for the other screens |
+| `map.js` | The city behind every map (P03, P04, P46, P53): geography, streets, routing, painting, pan and zoom |
 | `screens1.js` | P04–P14; also extra state (`XDEF`, `X`) and header helpers `H`, `TH` |
 | `screens2.js` | P17, P19–P23, P25–P35 |
 | `screens3.js` | P38–P67, P70–P75 (Pro: health, fitness, places, notes) |
@@ -48,6 +49,14 @@ Other folders: `img/l` and `img/s` (800 / 400 px WebP, 22 photos each), `screens
 - **Helpers:** `ic` icon, `im`/`pf` photo, `pv` source label, `tg` switch, `backbar` header, `toast`, `esc` (always escape user text).
 - **Add a screen:** add to `SECTIONS`, define `V[...]`, add actions to `A`, set parents in `jumpTo`, add to `hasBar` if it shows the tab bar.
 
+## Map (`map.js`)
+- One fictional city in metres (x east, y south), generated once from `CITY_SEED` on first use. Every map is a window onto it, so never draw a separate map.
+- Geography is the knot curves at the top (`riverY`, `coastX`, `MER`, `PAR`); blocks, small streets and buildings are split from those. Changing the order of random calls reshuffles the town.
+- Places: add to `PLACE`, map a journal location to it in `LOCP` (exact) or `LOCQ` (pattern). `SPOTS` uses the same keys in `p`.
+- Views: `mapBox()` (pan/zoom: `atlas`, `footprints`), `miniMap()`, `runMap()`. `mapMount()` paints after each render; `MV` keeps each view's position for the session.
+- Markers give `data-x`/`data-y` in metres; `mapPins()` positions and gathers them.
+- Dotted trail = inferred route, solid line = recorded GPS. Keep that difference. Home shows as a 300 m circle while `S.priv.home` is on.
+
 ## Motion
 - `render()` → `fxDiff()` compares old and new DOM and animates the difference, so most state changes animate with no extra code.
 - Order inside `render()` matters for speed: write stagger indexes (`stagger()`) before the first layout, then do all measuring, then the other writes. Reading a size after a write forces an extra layout pass.
@@ -66,6 +75,7 @@ Other folders: `img/l` and `img/s` (800 / 400 px WebP, 22 photos each), `screens
 - Swipe gestures were tested with simulated input, not on a real phone.
 
 ## Update log (newest first)
+- **2026-12-14** Realistic map: new `map.js` replaces the four hand-drawn map sketches with one generated city (streets, buildings, river, coast, parks), with pan, zoom, gathered pins, street-following trail and a 6.42 km run route. Removed `PINS`, `ATSEG`, `segSt`.
 - **2026-12-14** Faster rendering with identical output: fewer forced layouts in `render`, `afterRender`, `fxPlay` and `fxApply`; class parsing cached; contents list only updated when the screen or open section changes.
 - **2026-12-14** Added this overview.
 - **2026-12-14** Motion plays by default instead of following the system setting.

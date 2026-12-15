@@ -57,9 +57,9 @@ V['fitness']=()=>`${TH('Fitness','Sun, Nov 15',`<span class="probadge">PRO</span
  <div class="card" style="margin-top:12px"><div class="row"><span class="lbl sp">TRAINING LOAD · LAST 7 DAYS</span><span class="num sm">Optimal</span></div><div class="wov">${[30,55,20,0,70,45,88].map((h,i)=>`<div><i style="height:${Math.max(h,3)}%;--i:${i};${i===6?'background:var(--acc);opacity:1':''}"></i><span class="lbl">${DAYN[i][0]}</span></div>`).join('')}</div></div>`;
 
 /* ---------- P46 Run Detail ---------- */
-V['run']=()=>{const pts=[[10,90],[40,80],[70,86],[100,60],[130,64],[160,40],[190,48],[220,30],[250,38],[280,22],[310,30],[340,16]];
+V['run']=()=>{
  return `${H('Run detail','Outdoor run · Nov 15')}
- <div class="card" style="margin-top:14px;padding:0;overflow:hidden"><svg viewBox="0 0 362 130" width="100%" aria-hidden="true" style="display:block;background:var(--card2)"><path d="M0 100 C80 92 120 120 200 96 S320 60 362 72" stroke="#8fb4cf" stroke-width="16" opacity=".5" fill="none"/><polyline class="trace" pathLength="1" points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="90" r="5" fill="#fff" stroke="var(--acc)" stroke-width="2"/><circle class="endp" cx="340" cy="16" r="6" fill="var(--acc)"/></svg>
+ <div class="card" style="margin-top:14px;padding:0;overflow:hidden">${runMap()}
   <div style="padding:14px 16px"><div class="big" style="font-size:38px"><span class="cnt">6.42</span><small class="sm sub" style="font-family:Geist;letter-spacing:0"> km</small></div><div class="lbl" style="margin-top:4px">17:05 – 17:43 · WILLOW RIVER TRAIL</div></div></div>
  <div class="kv" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['MOVING','38:08'],['AVG PACE',"5'56\""],['AVG HR','146'],['ELEV GAIN','38 m'],['CADENCE','168'],['KCAL','412']].map(([a,b])=>`<div><span class="lbl">${a}</span><b>${b}</b></div>`).join('')}</div>
  <div class="card" style="margin-top:12px"><div class="row"><span class="lbl sp">EFFORT &amp; LINKED NOTE</span>${pv('us','You')}</div><div class="row" style="margin-top:8px"><b class="sp">Felt easy · 8/10</b><button class="lnk" data-a="go:pro-journal">View note</button></div><div class="effort">${Array.from({length:10},(_,i)=>`<i class="${i<8?'on':''}" style="--i:${i}"></i>`).join('')}</div></div>
@@ -92,21 +92,20 @@ TRN.forEach((w,i)=>{V['training-'+i]=()=>`${H(w.t[0].toUpperCase()+w.t.slice(1))
 
 /* ---------- P53 Footprints ---------- */
 const SPOTS=[
- {n:'Southgate Lane · Corner Café',a:'Southgate Lane',cap:'Nov 7 · Stayed 42 min',img:'coffee',rel:['e2','e3'],v:14,x:262,y:120},
- {n:'North Park · Ginkgo Walk',a:'North Park',cap:'Nov 7 · Morning walk 2.1 km',img:'ginkgo',rel:['e0','e19'],v:11,x:80,y:70},
- {n:'Willow River Promenade',a:'Willow River',cap:'Nov 15 · Outdoor run 6.42 km',img:'river',rel:['e3','e2'],v:18,x:190,y:236,run:true},
- {n:'Library No. 3 · South Window',a:'Library No. 3',cap:'Nov 2 · Includes 2 voice memos',img:'desk',rel:['e8'],v:6,x:120,y:150},
- {n:'Old Town Weekend Bakery',a:'Old Town',cap:'Oct 28 · Morning regular spot',img:'bread',rel:['e5','e13'],v:9,x:200,y:60},
- {n:'Riverside Jogging Path · East Section',a:'Riverside',cap:'Nov 12 · Evening walk 3.4 km',img:'trail',rel:['e0'],v:7,x:300,y:250,run:true},
- {n:'Old Library · 2nd Floor Reading Room',a:'Old Library',cap:'Nov 9 · Stayed 1 hr 18 min',img:'library',rel:['e8','e12'],v:5,x:40,y:200},
- {n:'Willow River Bridge · Shelter',a:'Willow River',cap:'Nov 6 · Stayed 22 min after rain stopped',img:'bike',rel:['e3'],v:4,x:150,y:280},
- {n:'Old Town Café',a:'Old Town',cap:'Nov 12 · Morning light by the window',img:'oldtown',rel:['e5'],v:8,x:236,y:40},
- {n:'Linden District',a:'Linden District',cap:'Nov 10 · Rainy night alley',img:'street',rel:['e2'],v:3,x:30,y:300}];
+ {n:'Southgate Lane · Corner Café',a:'Southgate Lane',cap:'Nov 7 · Stayed 42 min',img:'coffee',rel:['e2','e3'],v:14,p:'cafe'},
+ {n:'North Park · Ginkgo Walk',a:'North Park',cap:'Nov 7 · Morning walk 2.1 km',img:'ginkgo',rel:['e0','e19'],v:11,p:'ginkgo'},
+ {n:'Willow River Promenade',a:'Willow River',cap:'Nov 15 · Outdoor run 6.42 km',img:'river',rel:['e3','e2'],v:18,p:'prom',run:true},
+ {n:'Library No. 3 · South Window',a:'Library No. 3',cap:'Nov 2 · Includes 2 voice memos',img:'desk',rel:['e8'],v:6,p:'lib3'},
+ {n:'Old Town Weekend Bakery',a:'Old Town',cap:'Oct 28 · Morning regular spot',img:'bread',rel:['e5','e13'],v:9,p:'bakery'},
+ {n:'Riverside Jogging Path · East Section',a:'Riverside',cap:'Nov 12 · Evening walk 3.4 km',img:'trail',rel:['e0'],v:7,p:'east',run:true},
+ {n:'Old Library · 2nd Floor Reading Room',a:'Old Library',cap:'Nov 9 · Stayed 1 hr 18 min',img:'library',rel:['e8','e12'],v:5,p:'oldlib'},
+ {n:'Willow River Bridge · Shelter',a:'Willow River',cap:'Nov 6 · Stayed 22 min after rain stopped',img:'bike',rel:['e3'],v:4,p:'bridge'},
+ {n:'Old Town Café',a:'Old Town',cap:'Nov 12 · Morning light by the window',img:'oldtown',rel:['e5'],v:8,p:'oldcafe'},
+ {n:'Linden District',a:'Linden District',cap:'Nov 10 · Rainy night alley',img:'street',rel:['e2'],v:3,p:'alley'}];
 V['footprints']=()=>{const q=X.fpq.toLowerCase();const sp=SPOTS.map((s,i)=>({...s,i})).filter(s=>!q||(s.n+' '+s.cap).toLowerCase().includes(q));
  return `${TH('Footprints','',seg2([['map','Map'],['album','Album']],X.fp,'fp','width:150px'))}
  <label class="sbox" style="margin-top:14px">${ic('search')}<input id="fpq" type="search" value="${esc(X.fpq)}" placeholder="Search places" aria-label="Search places"><button class="icb" type="button" data-a="go:locations" aria-label="Voice search">${ic('mic')}</button></label>
- ${X.fp==='map'?`<div class="atlas" style="height:330px;margin-top:14px"><svg viewBox="0 0 362 330" aria-hidden="true"><rect width="362" height="330" fill="var(--card)"/>${[[14,14,110,80],[140,12,90,70],[250,10,100,90],[12,110,80,140],[104,108,120,90],[240,120,110,80],[100,290,120,36],[236,290,120,36]].map(([x,y,w,h],i)=>`<rect class="blk" style="--i:${i}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card2)"/>`).join('')}<path class="river" d="M-10 250 C60 230 120 270 190 240 S300 200 380 230" stroke="#8fb4cf" stroke-width="24" fill="none" opacity=".5"/><path d="M0 100 H362 M130 0 V330 M236 0 V330" stroke="var(--bg)" stroke-width="7"/></svg>
-  ${sp.map((s,k)=>`<button class="clu" style="left:${s.x}px;top:${s.y}px;--i:${k};--s:${(0.8+s.v/30).toFixed(2)}" data-a="spot:${s.i}" aria-label="${esc(s.n)}"><span class="num">${s.v}</span></button>`).join('')}</div>`
+ ${X.fp==='map'?`${mapBox('footprints',350,'Map of visited places',sp.map((s,k)=>{const [x,y]=placeXY(s.p);return `<button class="clu" data-x="${x}" data-y="${y}" data-v="${s.v}" data-l="${esc(s.n)}" style="--i:${k};--s:${(0.8+s.v/30).toFixed(2)}" data-a="mspot:${s.i}" aria-label="${esc(s.n)}"><span class="num">${s.v}</span></button>`}).join(''))}`
  :`<div class="alb">${sp.map((s,k)=>`<button style="--i:${k}" data-a="spot:${s.i}">${pf(s.img,'height:120px;border-radius:14px')}<b>${esc(s.a)}</b><span class="lbl">${s.v} VISITS</span></button>`).join('')}</div>`}
  <div class="sec"><h2>Frequent places</h2><button class="lnk" data-a="go:locations">Location index ${ic('right','style="width:14px;height:14px"')}</button></div>
  <div class="list">${sp.slice(0,5).map(s=>`<button class="li" data-a="spot:${s.i}">${pf(s.img,'width:48px;height:48px;border-radius:11px;flex:none')}<div class="sp"><div class="t">${esc(s.n)}</div><div class="d">${esc(s.cap)}</div></div><span class="v num">${s.v}</span><span class="chev">${ic('right')}</span></button>`).join('')||'<div class="li sub sm">No places match.</div>'}</div>

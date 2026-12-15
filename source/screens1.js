@@ -52,28 +52,27 @@ const chk=on=>`<span class="ck ${on?'on':''}">${ic('check')}</span>`;
 const radio=on=>`<span class="radio ${on?'on':''}"><i></i></span>`;
 
 /* ---------- P04 Memory Atlas ---------- */
-const PINS={e0:[96,84],e2:[214,236],e3:[286,150],e5:[160,180],e6:[250,262],e7:[330,300],e8:[60,214],e10:[120,300],e11:[300,96],e12:[200,60],e13:[150,240],e15:[178,206],e16:[40,140],e17:[90,150],e19:[70,40]};
-// time travel: position t runs over the photo pins in the order they were taken
-const ATL=Object.entries(PINS).filter(([id])=>E0.find(e=>e.id===id&&e.img)).sort((a,b)=>b[0].slice(1)-a[0].slice(1));
-const ATSEG=ATL.slice(1).map(([,[x,y]],i)=>{const [a,b]=ATL[i][1],k=i%2?.16:-.16;return `M${a} ${b} Q${((a+x)/2+(y-b)*k).toFixed(1)} ${((b+y)/2-(x-a)*k).toFixed(1)} ${x} ${y}`});
+// time travel: position t runs over the photos in the order they were taken; places come from map.js
+const ATL=E0.filter(e=>e.img).map(e=>[e.id]).reverse();
+const atXY=id=>placeXY(placeKey((byId(id)||E0.find(e=>e.id===id)).loc)||'park');
 let atOn=false;
 const mapT=()=>X.mapT===null?ATL.length-1:X.mapT;
 const atIcon=()=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="${atOn?'M7 5h3.6v14H7zM13.4 5H17v14h-3.6z':'M8 5l11 7-11 7z'}"/></svg>`;
-const segSt=(i,t)=>{const p=Math.max(0,Math.min(1,t-i)),age=t-i-1;return `stroke-dashoffset:${(1-p).toFixed(3)};opacity:${p?Math.max(.1,1-Math.max(0,age)*.24).toFixed(2):0}`};
 // light at each hour: [hour, r,g,b, strength]; positions between pins blend, so playback never strobes
 const SKY=[[5,40,52,96,.4],[7,255,170,110,.26],[9.5,255,236,200,.08],[14,255,255,255,0],[16,255,206,130,.16],[17.6,240,120,70,.3],[19,70,62,120,.4],[22,22,30,66,.52]];
 const skyAt=h=>{h=Math.max(5,Math.min(22,h));let i=1;while(SKY[i][0]<h)i++;const a=SKY[i-1],b=SKY[i],k=(h-a[0])/(b[0]-a[0]);return [1,2,3,4].map(j=>a[j]+(b[j]-a[j])*k)};
 const duskSt=t=>{const i=Math.min(ATL.length-2,Math.floor(t)),k=t-i,h=n=>skyAt(hourOf(byId(ATL[n][0])||E0[0])),a=h(i),b=h(i+1),c=a.map((v,j)=>v+(b[j]-v)*k);return `background:rgba(${c.slice(0,3).map(Math.round).join(',')},${c[3].toFixed(3)})`};
 const atCap=t=>{const n=Math.floor(t+.001),e=byId(ATL[n][0]);return `${e.d.toUpperCase()} · ${e.t} · ${n+1} OF ${ATL.length}`};
-function atSet(t){const was=X.mapSel;X.mapT=t;const n=Math.floor(t+.001);X.mapSel=ATL[n][0];
+function atSet(t){const was=X.mapSel,moved=mapT();X.mapT=t;const n=Math.floor(t+.001);X.mapSel=ATL[n][0];
  const at=ph.querySelector('.scr:not(.leave) .atlas');if(!at)return;
- at.querySelectorAll('.sg').forEach((p,i)=>p.setAttribute('style',segSt(i,t)));document.getElementById('dusk').setAttribute('style',duskSt(t));
+ document.getElementById('dusk').setAttribute('style',duskSt(t));
  at.querySelectorAll('.pin').forEach((p,i)=>{p.classList.toggle('wait',i>t+.001);p.classList.toggle('on',i===n)});
+ if(MV.atlas&&at.clientWidth){paintTrail(at,MV.atlas,at.clientWidth,at.clientHeight);mapPins(at,MV.atlas,at.clientWidth,at.clientHeight);if(moved!==t&&was!==X.mapSel)mapSee('atlas',atXY(X.mapSel))}
  const r=document.getElementById('atr');r.value=t;r.style.setProperty('--p',t/(ATL.length-1)*100+'%');
  const c=atCap(t);document.getElementById('atcap').textContent=c;r.setAttribute('aria-valuetext',c);
  if(was!==X.mapSel){const d=document.createElement('div');d.innerHTML=V['map']();fxPatch(document.getElementById('atsel'),d.querySelector('#atsel').innerHTML)}}
 function atStop(){atOn=false;const b=document.getElementById('atplay');if(b){b.innerHTML=atIcon();b.setAttribute('aria-label','Play November')}save()}
-function atPlay(){const end=ATL.length-1;if(mapT()>=end-.01)atSet(0);atOn=true;const b=document.getElementById('atplay');b.innerHTML=atIcon();b.setAttribute('aria-label','Pause');
+function atPlay(){const end=ATL.length-1;if(mapT()>=end-.01)atSet(0);A.mzoom('atlas,fit');atOn=true;const b=document.getElementById('atplay');b.innerHTML=atIcon();b.setAttribute('aria-label','Pause');
  let last=performance.now(),hold=0;const run=atPlay.id=(atPlay.id||0)+1;
  const step=now=>{if(!atOn||run!==atPlay.id)return;if(cur()!=='map'||!document.getElementById('atr')){atOn=false;return}
   const dt=Math.min(now-last,100);last=now;
@@ -82,18 +81,10 @@ function atPlay(){const end=ATL.length-1;if(mapT()>=end-.01)atSet(0);atOn=true;c
   if(mapT()>=end-.001){atStop();return}requestAnimationFrame(step)};requestAnimationFrame(step)}
 V['map']=()=>{const e=byId(X.mapSel)||S.entries[0];const also=S.entries.filter(x=>x.id!==e.id&&x.loc.split(' · ')[0]===e.loc.split(' · ')[0]);
  return `${TH('Memory atlas','Tap a place, or play the month back',`<button class="icb" data-a="go:walk" aria-label="Weekend walk">${ic('route')}</button>`)}
- <div class="atlas"><svg viewBox="0 0 362 367" aria-hidden="true">
-  <rect width="362" height="367" fill="var(--card)"/>
-  ${[[14,14,120,92],[150,10,96,70],[262,12,88,120],[12,120,70,150],[96,118,120,70],[230,150,118,70],[92,300,110,56],[220,300,130,56]].map(([x,y,w,h],i)=>`<rect class="blk" style="--i:${i}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card2)"/>`).join('')}
-  <path class="river" d="M-10 250 C60 230 120 270 190 240 S300 190 380 215" stroke="#8fb4cf" stroke-width="26" fill="none" opacity=".5"/>
-  <path d="M0 110 H362 M140 0 V367 M0 290 H362 M256 0 V367" stroke="var(--bg)" stroke-width="7"/>
-  ${ATSEG.map((d,i)=>`<path class="sg" d="${d}" pathLength="1" style="${segSt(i,mapT())}"/>`).join('')}
-  ${[['NORTH PARK',30,64],['OLD TOWN',176,46],['SOUTHGATE',272,142],['LINDEN',20,196],['WILLOW RIVER',150,276],['EAST SHORE',262,328]].map(([t,x,y])=>`<text x="${x}" y="${y}" font-family="Geist Mono" font-size="8.5" letter-spacing=".08em" fill="var(--faint)">${t}</text>`).join('')}
- </svg>
- <div class="dusk" id="dusk" style="${duskSt(mapT())}"></div>
- ${ATL.map(([id,[x,y]],i)=>{const en=byId(id);if(!en)return '';return `<button class="pin ${X.mapSel===id?'on':''} ${i>mapT()+.001?'wait':''}" style="left:${x}px;top:${y}px;--i:${i}" data-a="mapsel:${id}" aria-label="${esc(en.title)}">${pf(en.img,'','pinph')}</button>`}).join('')}
- <div class="atlas-c lbl" id="atcap">${atCap(mapT())}</div></div>
+ ${mapBox('atlas',380,'Map of your photo places',`${ATL.map(([id],i)=>{const en=byId(id);if(!en)return '';const [x,y]=atXY(id);return `<button class="pin ${X.mapSel===id?'on':''} ${i>mapT()+.001?'wait':''}" data-x="${x}" data-y="${y}" style="--i:${i}" data-a="mapsel:${id}" aria-label="${esc(en.title)}">${pf(en.img,'','pinph')}</button>`}).join('')}
+ <div class="atlas-c lbl" id="atcap">${atCap(mapT())}</div>`,`<div class="dusk" id="dusk" style="${duskSt(mapT())}"></div>`)}
  <div class="scrub"><button class="scp" id="atplay" data-a="atplay" aria-label="${atOn?'Pause':'Play November'}">${atIcon()}</button><div class="sp"><input type="range" id="atr" min="0" max="${ATL.length-1}" step="0.02" value="${mapT()}" style="--p:${mapT()/(ATL.length-1)*100}%" aria-label="Move through November" aria-valuetext="${atCap(mapT())}"><div class="row lbl"><span class="sp">NOV 1</span><span>NOV 15</span></div></div></div>
+ <p class="sub xs mkey"><i></i>Likely way between photos, following the streets. Only the photo places were recorded.</p>
  <div id="atsel">
  <button class="card selc" data-a="open:${e.id}" style="margin-top:14px">${pf(e.img||'ginkgo','width:58px;height:58px;border-radius:12px;flex:none')}<div class="sp"><div class="ser" style="font-size:21px;line-height:1.1">${esc(e.loc)}</div><div class="lbl" style="margin-top:4px">${e.d.toUpperCase()} · ${e.t}</div></div><span class="btn sm acc" style="pointer-events:none">Read</span></button>
  <p class="read" style="font-size:19px;margin-top:16px" key="${e.id}">${esc(e.body)}</p>

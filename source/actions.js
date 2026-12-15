@@ -3,7 +3,11 @@ const rr=()=>{save();render()};
 const tgl=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
 let recTimer=null;
 Object.assign(A,{
- mapsel:id=>{X.mapSel=id;rr()},
+ // a gathered pin opens by zooming in; when its photos share one spot, each tap shows the next
+ mapsel:id=>{const n=mapEl('atlas').querySelector(`[data-a="mapsel:${id}"]`),m=n&&n._m;let to=id;
+  if(m&&m.length>1&&!mapOpen('atlas',n)&&X.mapSel===id){const l=m.map(x=>x.dataset.a.slice(7)).sort((a,b)=>a.slice(1)-b.slice(1));to=l[(l.indexOf(id)+1)%l.length]}X.mapSel=to;rr()},
+ mzoom:a=>{const [id,k]=a.split(','),el=mapEl(id);if(!el)return;const w=el.clientWidth,h=el.clientHeight;mapEase(id,k==='fit'?mapHome(id,w,h):zoomAt(id,k==='in'?1.9:1/1.9,w/2,h/2),420)},
+ mspot:i=>{if(!mapOpen('footprints',mapEl('footprints').querySelector(`[data-a="mspot:${i}"]`)))A.spot(i)},
  calview:v=>{X.calView=v;rr()},
  calsel:d=>{X.calSel=d;rr()},
  kchip:c=>{X.kq=c;X.khist=[c.toLowerCase(),...X.khist.filter(h=>h!==c.toLowerCase())].slice(0,10);rr()},

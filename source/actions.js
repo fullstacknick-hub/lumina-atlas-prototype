@@ -21,10 +21,10 @@ Object.assign(A,{
  rec:()=>{if(X.rec){clearInterval(recTimer);X.rec=false;X.media.unshift({kind:'audio',name:'Recording '+fmtT(X.recT),size:fmtT(X.recT)+' · simulated',url:''});X.recT=0;S.stack.pop();S.stack.push('media');dir='push';save();render(true);toast('Saved to Media Library')}
   else{X.rec=true;X.recT=0;rr();recTimer=setInterval(()=>{if(!X.rec||cur()!=='voice'){clearInterval(recTimer);X.rec=false;return}X.recT++;const t=document.getElementById('rect');if(t){t.textContent=fmtT(X.recT);fxPlay(t,'fx-tick')}},1000)}},
  lifetitle:()=>{const t=['Rain on the Window','Second Latte, Same Window','Streetlamps Through the Glass'];X.lifeTitle=t[(t.indexOf(X.lifeTitle)+1)%t.length];rr()},
- rew:t=>{X.lifeBody=t==='Make shorter'?'Rain on the glass. Streetlamps coming on across the road. I stayed for a second latte.':t==='Add the weather'?X.lifeBody.replace(/\s*\(10°C, light rain\)$/,'')+' (10°C, light rain)':'The rain wrote little rivers down the glass while I watched the streetlamps wake up one at a time. I ordered a second latte, mostly as an excuse to stay.';rr();toast('Rewritten on device. Change anything')},
+ rew:t=>{X.lifeAi=t!=='Add the weather'||X.lifeAi;X.lifeBody=t==='Make shorter'?'Rain on the glass. Streetlamps coming on across the road. I stayed for a second latte.':t==='Add the weather'?X.lifeBody.replace(/\s*\(10°C, light rain\)$/,'')+' (10°C, light rain)':'The rain wrote little rivers down the glass while I watched the streetlamps wake up one at a time. I ordered a second latte, mostly as an excuse to stay.';rr();toast('Rewritten on device. Change anything')},
  tagsfor:k=>{X.tagFor=k;go('tags')},
  lifelink:v=>{X.lifeLink=v;rr()},
- lifesave:()=>{const t=document.getElementById('lt'),b=document.getElementById('lb');if(t)X.lifeTitle=t.value;if(b)X.lifeBody=b.value;back();setTimeout(()=>toast('Note saved'),60)},
+ lifesave:()=>{const t=document.getElementById('lt'),b=document.getElementById('lb');if(t)X.lifeTitle=t.value;if(b)X.lifeBody=b.value;X.lifeAi=false;back();setTimeout(()=>toast('Note saved'),60)},
  conflict:k=>{X.conflict=k;rr();toast(k==='both'?'Kept both · the copy is named “The Long Way Home (2)”':'Kept the '+k+' version · the other stays in history 30 days')},
  linkas:k=>{X.linked[k]=!X.linked[k];rr()},
  cover:k=>{X.cover=k;rr();toast('Cover updated')},
@@ -46,8 +46,8 @@ Object.assign(A,{
  fp:v=>{X.fp=v;rr()},
  spot:i=>{X.spot=+i;go('spot-'+i)},
  prolink:v=>{X.proLink=v;rr()},
- prosave:()=>{const t=document.getElementById('pt'),b=document.getElementById('pb');if(t)X.proTitle=t.value;if(b){X.proBody=b.value.replace('\n\n'+TONES[S.tone],'');}rr();toast('Pro note saved')},
- insertdraft:()=>{X.inserted=true;S.stack=S.stack.filter(s=>s!=='draft');if(!S.stack.includes('editor-pro'))S.stack.push('editor-pro');dir='pop';save();render(true);setTimeout(()=>toast('Draft added at the end'),60)},
+ prosave:()=>{const t=document.getElementById('pt'),b=document.getElementById('pb');if(t)X.proTitle=t.value;if(b)X.proBody=b.value;X.inserted=false;rr();toast('Pro note saved')},
+ insertdraft:()=>{const d=TONES[S.tone];if(!X.proBody.includes(d))X.proBody+='\n\n'+d;X.inserted=true;S.stack=S.stack.filter(s=>s!=='draft');if(!S.stack.includes('editor-pro'))S.stack.push('editor-pro');dir='pop';save();render(true);setTimeout(()=>toast('Draft added at the end'),60)},
  shareto:k=>{X.share[k]=!X.share[k];rr()},
  publish:()=>{const names={ig:'Instagram',th:'Threads',long:'Long-image card',gpx:'GPX'};const to=Object.keys(X.share).filter(k=>X.share[k]).map(k=>names[k]).join(', ');X.past.unshift({to,t:'Today '+new Date().toTimeString().slice(0,5),k:X.cover});rr();burst();toast('Preview generated for '+to+' · nothing posted')},
  signupmode:v=>{X.signup=v==='1';rr()},
@@ -80,6 +80,8 @@ ph.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)
 ph.addEventListener('input',e=>{const id=e.target.id;
  if(id==='kq'){X.kq=e.target.value;save();const q=X.kq.trim();fxPatch(document.getElementById('kres'),q?kres(S.entries.filter(x=>match(x,q)),q):kempty())}
  if(id==='fq'){X.fq=e.target.value;save();fxPatch(document.getElementById('fres'),fres())}
+ if(id==='lb'){X.lifeBody=e.target.value;if(X.lifeAi){X.lifeAi=false;e.target.classList.remove('gsi');document.getElementById('lbai')?.remove()}save()}
+ if(id==='lt'){X.lifeTitle=e.target.value;save()}
  if(id==='locq'){X.locq=e.target.value;save();fxPatch(document.getElementById('locres'),locres())}
  if(id==='fpq'){X.fpq=e.target.value;save();const p=e.target.selectionStart;render();const n=document.getElementById('fpq');if(n){n.focus();n.setSelectionRange(p,p)}}
 });

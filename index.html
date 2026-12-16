@@ -1009,7 +1009,7 @@ mark.why{background:var(--ai);color:var(--aii);border-radius:3px;padding:0 2px}
 .clu.fpn{width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);background:#fff;padding:2.5px;display:block;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 8px 16px -6px rgba(0,0,0,.5)}
 .fpi{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--card2)}
 .fpi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fpn>.num{position:absolute;right:-5px;bottom:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accf);color:#fff;font-size:11px;font-weight:600;line-height:20px;text-align:center;box-shadow:0 0 0 2px #fff}
+.fpn>.num{position:absolute;right:-5px;bottom:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;line-height:20px;text-align:center;box-shadow:0 0 0 2px #fff}
 .fpn[data-n]::before{content:none}
 .fpn[data-n]{box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 0 0 3px #fff,0 0 0 5px color-mix(in srgb,var(--acc) 60%,transparent),0 8px 16px -6px rgba(0,0,0,.5)}
 button.stop{width:100%;text-align:start}
@@ -1636,7 +1636,7 @@ canvas.lum{display:block;flex:none;pointer-events:none}
 
 /* ---------- P95 postcard: a suggestion on the card and in the field, until you type ---------- */
 .pcm .gs{font:400 14px/1.45 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none;letter-spacing:0;text-decoration-color:rgba(33,32,28,.4)}
-.ink.gsi{font:400 16px/1.5 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none}
+:is(.ink,.ed).gsi{font:400 16px/1.5 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none}
 .pcs button,.pcs .pf{border-radius:var(--rp)!important}
 
 /* ---------- P96 issue: the wide serif needs a smaller masthead ---------- */
@@ -1792,7 +1792,7 @@ img.lz.ok{filter:none;transform:none}
 .chart rect[data-a]{transition:opacity .3s,fill .3s}
 .enter .spk polyline{animation:wipe 1s var(--out) both .15s}
 .enter .tiles2 circle{animation:fadeIn .4s ease both 1.2s}
-@keyframes@keyframes draw{from{stroke-dashoffset:1}}@keyframes wipe{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px -4px -4px 0)}}
+@keyframes draw{from{stroke-dashoffset:1}}@keyframes wipe{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px -4px -4px 0)}}
 .enter .ring .rg{animation:ringin 1.3s var(--out) both .3s}
 @keyframes ringin{from{stroke-dasharray:0 200}}
 .enter .zones>*{transform-origin:0 50%;animation:growx .9s var(--out) both;animation-delay:calc(var(--i,0) * 70ms + 200ms)}
@@ -2112,7 +2112,7 @@ const pf=(k,style='',cls='',sz='s')=>`<div class="pf ${cls}" style="${style}">${
 const E0=[
 ['Nov 15','Sun','08:32','Autumn Moves Slowly','ginkgo',['Walks'],'North Park · Ginkgo Walk','Sunlight filtered through the ginkgo trees and landed right at my feet. I only meant to cut through the park, yet ended up walking this path twice.',['ginkgo','morning','park'],'9°C · clear'],
 ['Nov 15','Sun','08:02','Ten Minutes Waiting for the Bus',null,['Thoughts'],'Linden District · Stop 14','Skipped headphones today. A kid beside me recited multiplication tables the whole way, then right at seven times eight is fifty-six turned to ask Mom why the bus still wasn\'t here.',['commute','overheard'],'8°C · clear'],
-['Nov 14','Sat','18:10','The Long Way Home','night',['Walks','Night','Rain'],'Willow River Promenade','The rain had just stopped, so I detoured along the river before heading home. When the streetlights flickered on, the water filled with scattered light.',['river','after rain','dusk'],'11°C · wet'],
+['Nov 14','Sat','18:10','The Long Way Home','night',['Walks','Night','Rain'],'Willow River Promenade','Rain stopped right as I left, so I took the river path instead of the bus. The streetlights came on one after another, and the water held every one of them. Home an hour late, not sorry.',['river','after rain','dusk'],'11°C · wet'],
 ['Nov 13','Fri','16:40','Rain on the Window','rain',['Rain'],'Southgate Lane · Corner Café','Drops on the glass merged into tiny streams. Looking through the rain, the streetlamps across the road lit up one by one.',['café','rain'],'10°C · rain'],
 ['Nov 12','Thu','18:36','A Slow Letter',null,['Thoughts'],'Home','Wrote a letter to Grandma. Halfway through, I realized how long it had been since I last wrote her name by hand.',['letters','family'],'12°C · cloudy'],
 ['Nov 12','Thu','09:16','Morning, Kept for Myself','coffee',['Food'],'Old Town Café','The coffee is still steaming, and sunlight is inching across the table toward the cup. I want to sit here a little longer today.',['coffee','slow morning'],'10°C · sun'],
@@ -2148,7 +2148,7 @@ let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)||'null')||{})
 // saved before 2.9, when every sample journal was marked as a draft
 if(!S.voices){S.entries.forEach(e=>{if(/^e[1-9]\d*$/.test(e.id)&&e.src==='ai')e.src='user'});S.voices=1}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}; // false when storage is full
-let qm=false,editing=false,sheet=null,flash=false,playing=false;
+let qm=false,editing=false,editText=null,sheet=null,flash=false,playing=false;
 
 const ph=document.getElementById('ph');
 const cur=()=>S.stack[S.stack.length-1];
@@ -2168,6 +2168,7 @@ const readTone=k=>new Promise(r=>{const p=PH[k],i=new Image;if(!p||!p.q)return r
   const av=t=>lch(t.slice(0,3).map(v=>v/t[3])),[l,ch,hu]=av(all);const[,lc,lh]=av(sky);TONE[k]={h:lh,c:lc,s:rows.map(t=>{const[a,b,e]=av(t);return `oklch(${a.toFixed(3)} ${Math.min(.16,b*1.15).toFixed(3)} ${e.toFixed(0)})`}),d:`oklch(${Math.max(.5,Math.min(.68,l)).toFixed(3)} ${Math.max(.05,Math.min(.17,ch*1.5)).toFixed(3)} ${hu.toFixed(0)})`}}catch(_){}r()};i.src=p.q});
 // the page a photo sits on takes a little of its light. Lightness is fixed, so the text keeps its contrast
 const paperOf=k=>{const t=TONE[k],dk=ph.classList.contains('dark');return t?`--bg:oklch(${dk?.16:.978} ${Math.min(dk?.022:.014,t.c*.34).toFixed(4)} ${t.h.toFixed(0)});--card:oklch(${dk?.24:.938} ${Math.min(dk?.026:.02,t.c*.4).toFixed(4)} ${t.h.toFixed(0)})`:''};
+const paperFor=s=>s==='photo-note'&&entry(S.cur).img?paperOf(entry(S.cur).img):s==='entry-detail'?paperOf('night'):'';
 const lightOf=k=>TONE[k]?`linear-gradient(${TONE[k].s.map((c,i)=>`${c} ${i*25}%`).join(',')})`:'var(--card2)';
 const dotOf=k=>TONE[k]?TONE[k].d:'var(--acc)';
 // the days of a period side by side, each a slice of that day's photograph. A day of words is paper, a quiet day a hairline
@@ -2176,7 +2177,7 @@ const lightStrip=(days,es,lab)=>`<div class="lstrip" role="img" aria-label="${es
 const draftNote=t=>`<div class="dnote"><span class="sp">${t}</span><button class="lnk" data-a="keepdraft">Keep it as mine</button></div>`;
 const FORMAL={assisted:['Rain stopped right as I left, so I took the river path instead of the bus. ','When the streetlights flickered on, the water filled with scattered light.'],auto:['','The rain had just stopped, so I detoured along the river before heading home. When the streetlights flickered on, the water filled with scattered light.']};
 const formalBody=()=>X.formalBody??FORMAL[S.draftMode].join('');
-const editBox=t=>`<textarea class="ed" id="edt" aria-label="Journal text">${esc(t)}</textarea><div class="row" style="margin-top:10px"><button class="btn line" data-a="cancel">Cancel</button><button class="btn" data-a="saveedit">Save changes</button></div>`;
+const editBox=t=>`<textarea class="ed" id="edt" aria-label="Journal text">${esc(editText??t)}</textarea><div class="row" style="margin-top:10px"><button class="btn line" data-a="cancel">Cancel</button><button class="btn" data-a="saveedit">Save changes</button></div>`;
 const backbar=(right='',label='Back')=>`<div class="bar"><button class="back" data-a="back">${ic('left')}${label}</button><span class="sp"></span>${right}</div>`;
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function toast(m){const t=ph.querySelector('.toast');if(!t)return;const was=t.classList.contains('on');t.textContent=m;t.classList.add('on');if(was)fxPlay(t,'bump');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
@@ -2339,9 +2340,10 @@ V['organize']=()=>`${backbar(`<span class="lbl">Draft saved 18:44</span>`)}
   :S.link==='confirmed'?`<div class="row">${ic('link')}<div class="sp"><b>Linked to Old Town Walk</b><div class="xs" style="opacity:.8">Confirmed by you at 18:44</div></div><button class="lnk" style="color:inherit" data-a="link:pending">Undo</button></div>`
   :`<div class="row sub sm">${ic('x','style="width:16px;height:16px"')}<span class="sp">Dismissed. You can still link it from the entry later.</span><button class="lnk" data-a="link:pending">Undo</button></div>`}
  </div>
- <div class="sec"><h2>The words</h2><div class="seg" style="width:172px">${['assisted','auto'].map(m=>`<button class="${S.draftMode===m?'on':''}" data-a="dm:${m}">${m==='assisted'?'Assisted':'Auto'}</button>`).join('')}</div></div>
+ ${X.formalBody!==null?`<div class="sec"><h2>The words</h2><button class="lnk" data-a="freshdraft">Use Lumina’s draft instead</button></div>
+ <div class="read" style="margin-top:4px">${esc(X.formalBody)}</div>`:`<div class="sec"><h2>The words</h2><div class="seg" style="width:172px">${['assisted','auto'].map(m=>`<button class="${S.draftMode===m?'on':''}" data-a="dm:${m}">${m==='assisted'?'Assisted':'Auto'}</button>`).join('')}</div></div>
  <div class="read" style="margin-top:4px">${esc(FORMAL[S.draftMode][0])}<span class="gs">${esc(FORMAL[S.draftMode][1])}</span></div>
- <div class="xs sub" style="margin-top:12px">${S.draftMode==='assisted'?'Your sentence is kept word for word. The underlined part is Lumina’s, until you make it yours.':'Lumina wrote all of this from what you gathered. It stays underlined until you make it yours.'}</div>
+ <div class="xs sub" style="margin-top:12px">${S.draftMode==='assisted'?'Your sentence is kept word for word. The underlined part is Lumina’s, until you make it yours.':'Lumina wrote all of this from what you gathered. It stays underlined until you make it yours.'}</div>`}
  <button class="btn" style="margin-top:18px" data-a="saveentry">Save as entry</button>
  <div class="row" style="justify-content:center;gap:20px;margin-top:6px"><button class="lnk" style="color:var(--sub)" data-a="go:media">Save assets only</button><button class="lnk" style="color:var(--sub)" data-a="go:entry-detail">Preview first</button></div>`;
 
@@ -2436,7 +2438,7 @@ V['camera-pro']=()=>`<div class="vf"><div class="bgv" style="transform:scale(${z
 V['writing-model']=()=>`${S.stack.length>1?backbar():'<div style="height:8px"></div>'}<h1 style="margin-top:6px">Writing &amp; models</h1><div class="sub sm" style="margin-top:4px">How Lumina drafts, and where that happens.</div>
  <div class="card" style="margin-top:18px">
   <div class="tone">${Object.keys(TONES).map(t=>`<button class="${S.tone===t?'on':''}" data-a="tone:${t}">${t}</button>`).join('')}</div>
-  <div class="preview">${esc(TONES[S.tone])}</div>
+  <div class="preview gs">${esc(TONES[S.tone])}</div>
   <div class="row" style="margin-top:14px"><span class="lbl">${S.gen==='gemma'?'Gemma 3 · on device':'Gemini 2.5 Flash · cloud'}</span><span class="sp"></span><button class="btn sm" data-a="savedraft">Save draft</button></div>
  </div>
  <div class="glabel">Models &amp; inference</div>
@@ -2514,7 +2516,7 @@ V['appearance']=()=>`${backbar()}<h1 style="margin-top:8px">Appearance</h1>
  <div class="glabel">Appearance</div>
  <div class="seg">${[['light','Light','sun'],['dark','Dark','moon'],['system','System','phone']].map(([k,l,i])=>`<button class="${S.scheme===k?'on':''}" style="min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px" data-a="scheme:${k}">${ic(i,'style="width:16px;height:16px"')}${l}</button>`).join('')}</div>
  <div class="glabel">Accent</div>
- <div class="sw">${ACC.map((a,i)=>`<button class="${S.acc===i?'on':''}" data-a="acc:${i}" aria-pressed="${S.acc===i}"><span class="dot" style="background:${a[1]}">${S.acc===i?ic('check','style="width:16px;height:16px;stroke-width:2.2"'):''}</span>${a[0]}<small>${a[1]}</small></button>`).join('')}</div>
+ <div class="sw">${ACC.map((a,i)=>`<button class="${S.acc===i?'on':''}" data-a="acc:${i}" aria-pressed="${S.acc===i}"><span class="dot" style="background:${a[1]}">${S.acc===i?ic('check','style="width:16px;height:16px;stroke-width:2.2"'):''}</span>${a[0]}</button>`).join('')}</div>
  <p class="sub sm" style="margin:16px 0">Applies at once, in both modes. System follows your device. Accent text uses its own light and dark shade so it stays readable.</p>
  <button class="btn line" data-a="resettheme">Reset to default</button>`;
 
@@ -2864,7 +2866,11 @@ tr|Lumina bunu fotoğraftan taslak olarak yazdı.|Benim olarak sakla|Telefonun k
 vi|Lumina soạn câu này từ bức ảnh.|Giữ làm lời của tôi|Điện thoại ghi lại|Thành lời|Vì sao kiểu chữ thay đổi|Lumina soạn câu này từ nhật ký của bạn.|Bản nháp của Lumina|Phỏng đoán của Lumina|Gợi ý của Lumina|Lời của bạn|Phần gạch chân là của Lumina.|Câu của bạn được giữ nguyên từng chữ. Phần gạch chân là của Lumina, cho đến khi bạn nhận nó là của mình.|Lumina sẽ soạn vài lời để bạn giữ hoặc sửa|Lời của bạn thay cho phỏng đoán của Lumina ở mọi nơi mục này xuất hiện.|Ba giọng nói|Kiểu chữ cho bạn biết ai đang nói.|Ghi lại|Viết ra|Điện thoại đo khi bạn chụp ảnh.|Bạn đã viết, hoặc đã giữ lại.|Lumina soạn câu này từ bức ảnh. Khi bạn giữ lại, đường gạch chân biến mất và câu chuyển sang kiểu chữ có chân của bạn.|Giờ nó là của bạn. Đường gạch chân đã mất, và câu dùng kiểu chữ có chân của bạn.|Mỗi vạch là một ngày, theo màu bức ảnh của ngày đó.|Mỗi chấm lấy màu từ bức ảnh.|Có ảnh, theo màu của ảnh|Chọn từ ghi chú của bạn|Giờ kiểu chữ cho thấy ai đang nói, và mỗi trang mang ánh sáng của bức ảnh.|Khi bạn dừng, bản ghi được đưa vào thư viện phương tiện.|Những gì bạn gom lại|Chưa có bản chép lời. Bản ghi vẫn được giữ|Từ iPhone và Apple Watch|Trung bình # ngày qua|Chạm vào một ngày để mở bản ghi|Garmin ghi lại|Đến nhiều nhất|Mười nơi, cùng lần ghé gần nhất của bạn.|Đây là bản mẫu. Không gọi mô hình nào.|Lumina soạn câu này trên điện thoại của bạn.|Chỉ khu vực|Hai cách đọc một cuốn nhật ký|Bản nháp sẽ đọc như thế nào|Số lần Lumina dùng dữ liệu|Vạch: tháng trước|Đã lưu bằng lời của bạn|Đăng nhập mô phỏng. Không có gì rời khỏi trang này.|Lumina là nhật ký, không phải chăm sóc y tế. Tâm trạng ở lại trên điện thoại này.|Kết nối mẫu. Không liên hệ với ứng dụng hay thiết bị nào.|Đăng lên cộng đồng riêng của ứng dụng này. Mục nhật ký của bạn vẫn riêng tư.|Mọi tài khoản đều thấy cùng các nhật ký mẫu.|Độ leo|Bạn đã sửa|Nội dung này từ đâu|Đã thêm bản nháp vào cuối|Đã viết lại trên thiết bị. Bạn có thể sửa bất cứ điều gì|TB
 ko|Lumina가 사진을 보고 쓴 초안입니다.|내 글로 간직하기|휴대폰이 기록한 것|글로 옮긴 것|글꼴이 바뀌는 이유|Lumina가 일기를 바탕으로 쓴 초안입니다.|Lumina의 초안|Lumina의 추측|Lumina의 제안|내 글|밑줄 친 부분은 Lumina의 글입니다.|내 문장은 그대로 남습니다. 밑줄 친 부분은 내 것으로 받아들일 때까지 Lumina의 글입니다.|Lumina가 몇 마디 초안을 쓰면 그대로 두거나 고치세요|이 기록이 나오는 모든 곳에서 내 말이 Lumina의 추측을 대신합니다.|세 가지 목소리|글꼴이 누가 말하는지 알려 줍니다.|기록됨|작성됨|사진을 찍을 때 휴대폰이 측정했습니다.|직접 썼거나 간직한 글입니다.|Lumina가 사진을 보고 쓴 초안입니다. 간직하면 밑줄이 사라지고 내 명조체로 바뀝니다.|이제 내 글입니다. 밑줄이 사라지고 내 명조체로 바뀌었습니다.|줄 하나가 하루이며, 그날 사진의 색입니다.|점의 색은 사진에서 가져옵니다.|사진 있음, 사진의 색|내 노트에서 고름|이제 글꼴이 누가 말하는지 보여 주고, 페이지마다 사진의 빛을 담습니다.|멈추면 녹음이 미디어 보관함에 저장됩니다.|모은 것|아직 받아쓰기가 없습니다. 녹음은 보관됩니다|iPhone과 Apple Watch에서|최근 #일 평균|날짜를 눌러 기록을 여세요|Garmin이 기록함|가장 많이 간 곳|열 곳과 각 장소의 최근 방문.|프로토타입입니다. 모델을 호출하지 않습니다.|Lumina가 휴대폰에서 쓴 초안입니다.|지역만|일기 하나를 읽는 두 가지 방법|초안의 느낌|Lumina가 사용한 횟수|선: 지난달|내 글로 저장했습니다|모의 로그인입니다. 이 페이지 밖으로 나가는 것은 없습니다.|Lumina는 일기이며 의료 서비스가 아닙니다. 기분 기록은 이 휴대폰에만 남습니다.|예시 연결입니다. 앱이나 기기에 연결하지 않습니다.|이 앱의 커뮤니티에 올라갑니다. 일기 기록은 비공개로 남습니다.|모든 계정에 같은 예시 일기가 보입니다.|상승 고도|직접 편집함|출처|초안을 끝에 추가했습니다|기기에서 다시 썼습니다. 자유롭게 고치세요|평균
 fa|Lumina این را از روی عکس پیش‌نویس کرد.|مال خودم نگهش دار|ثبت‌شده با تلفن|در قالب کلمات|چرا قلم عوض می‌شود|Lumina این را از روی یادداشت‌هایتان پیش‌نویس کرد.|پیش‌نویس Lumina|حدس Lumina|پیشنهاد Lumina|کلمات شما|بخش زیرخط‌دار از Lumina است.|جملهٔ شما کلمه‌به‌کلمه می‌ماند. بخش زیرخط‌دار از Lumina است تا وقتی آن را مال خود کنید.|Lumina چند کلمه پیش‌نویس می‌کند تا نگه دارید یا تغییر دهید|هر جا این یادداشت دیده شود، کلمهٔ شما جای حدس Lumina را می‌گیرد.|سه صدا|قلم می‌گوید چه کسی حرف می‌زند.|ثبت‌شده|نوشته‌شده|تلفن هنگام عکس گرفتن آن را اندازه گرفت.|شما آن را نوشتید یا نگه داشتید.|Lumina این را از روی عکس پیش‌نویس کرد. وقتی نگهش دارید، زیرخط می‌رود و به قلم شما درمی‌آید.|حالا مال شماست. زیرخط رفته و این سطر به قلم شماست.|هر نوار یک روز است، به رنگ‌های عکس همان روز.|هر نقطه رنگش را از عکس می‌گیرد.|با عکس، به رنگ آن|برگزیده از یادداشت‌های شما|اکنون قلم نشان می‌دهد چه کسی حرف می‌زند و هر صفحه نور عکسش را می‌گیرد.|وقتی متوقف کنید، ضبط به کتابخانهٔ رسانه می‌رود.|آنچه گرد آوردید|هنوز رونوشتی نیست. ضبط نگه داشته شده|از iPhone و Apple Watch|میانگین # روز گذشته|برای باز کردن سابقهٔ هر روز روی آن بزنید|ثبت‌شده با Garmin|پربازدیدترین|ده مکان، با آخرین سر زدن شما به هر کدام.|این یک نمونهٔ اولیه است. هیچ مدلی فراخوانده نمی‌شود.|Lumina این را روی تلفن شما پیش‌نویس کرد.|فقط محدوده|دو راه برای خواندن یک دفتر|پیش‌نویس چگونه خوانده می‌شود|دفعاتی که Lumina چیزی را به کار برد|خط: ماه گذشته|با کلمات شما ذخیره شد|ورود نمایشی. چیزی از این صفحه بیرون نمی‌رود.|Lumina دفتر یادداشت است، نه مراقبت پزشکی. حال‌وهواها روی همین تلفن می‌مانند.|اتصال‌های نمونه. با هیچ برنامه یا دستگاهی تماس گرفته نمی‌شود.|در انجمن خود این برنامه منتشر می‌شود. یادداشت شما خصوصی می‌ماند.|همهٔ حساب‌ها همین یادداشت‌های نمونه را می‌بینند.|صعود|ویرایش‌شده توسط شما|این از کجا آمده|پیش‌نویس به پایان افزوده شد|روی دستگاه بازنویسی شد. هر چه می‌خواهید تغییر دهید|میانگین
-it|Lumina ha abbozzato questo dalla foto.|Tienilo come mio|Registrato dal telefono|In parole|Perché il carattere cambia|Lumina ha abbozzato questo dal tuo diario.|Bozza di Lumina|Ipotesi di Lumina|Suggerimento di Lumina|Le tue parole|La parte sottolineata è di Lumina.|La tua frase resta parola per parola. La parte sottolineata è di Lumina, finché non la fai tua.|Lumina abbozzerà qualche parola, da tenere o cambiare|La tua parola sostituisce l’ipotesi di Lumina ovunque compaia questa voce.|Tre voci|Il carattere ti dice chi parla.|Registrato|Scritto|Il telefono l’ha misurato quando hai scattato la foto.|L’hai scritto tu, o l’hai tenuto.|Lumina ha abbozzato questo dalla foto. Quando lo tieni, la sottolineatura sparisce e passa al tuo carattere con grazie.|Ora è tuo. La sottolineatura è sparita e la riga è nel tuo carattere con grazie.|Ogni striscia è un giorno, nei colori della sua fotografia.|Ogni punto prende il colore dalla foto.|Con una foto, nel suo colore|Scelto dalle tue note|Ora il carattere mostra chi parla, e ogni pagina prende la luce della sua fotografia.|Quando ti fermi, la registrazione va nella libreria multimediale.|Quello che hai raccolto|Ancora nessuna trascrizione. La registrazione è conservata|Da iPhone e Apple Watch|Media degli ultimi # giorni|Tocca un giorno per aprire la sua scheda|Registrato da Garmin|Più visitato|Dieci luoghi, con la tua ultima visita a ciascuno.|Questo è un prototipo. Non viene chiamato nessun modello.|Lumina ha abbozzato questo sul tuo telefono.|Solo zona|Due modi di leggere un diario|Come si leggerebbe una bozza|Quante volte Lumina ha usato qualcosa|Linea: mese scorso|Salvato con le tue parole|Accesso simulato. Nulla lascia questa pagina.|Lumina è un diario, non assistenza medica. Gli umori restano su questo telefono.|Connessioni di esempio. Nessuna app o dispositivo viene contattato.|Pubblica nella community di questa app. La tua voce di diario resta privata.|Tutti gli account vedono gli stessi diari di esempio.|Dislivello|Modificato da te|Da dove viene|Bozza aggiunta alla fine|Riscritto sul dispositivo. Cambia quello che vuoi|media`];
+it|Lumina ha abbozzato questo dalla foto.|Tienilo come mio|Registrato dal telefono|In parole|Perché il carattere cambia|Lumina ha abbozzato questo dal tuo diario.|Bozza di Lumina|Ipotesi di Lumina|Suggerimento di Lumina|Le tue parole|La parte sottolineata è di Lumina.|La tua frase resta parola per parola. La parte sottolineata è di Lumina, finché non la fai tua.|Lumina abbozzerà qualche parola, da tenere o cambiare|La tua parola sostituisce l’ipotesi di Lumina ovunque compaia questa voce.|Tre voci|Il carattere ti dice chi parla.|Registrato|Scritto|Il telefono l’ha misurato quando hai scattato la foto.|L’hai scritto tu, o l’hai tenuto.|Lumina ha abbozzato questo dalla foto. Quando lo tieni, la sottolineatura sparisce e passa al tuo carattere con grazie.|Ora è tuo. La sottolineatura è sparita e la riga è nel tuo carattere con grazie.|Ogni striscia è un giorno, nei colori della sua fotografia.|Ogni punto prende il colore dalla foto.|Con una foto, nel suo colore|Scelto dalle tue note|Ora il carattere mostra chi parla, e ogni pagina prende la luce della sua fotografia.|Quando ti fermi, la registrazione va nella libreria multimediale.|Quello che hai raccolto|Ancora nessuna trascrizione. La registrazione è conservata|Da iPhone e Apple Watch|Media degli ultimi # giorni|Tocca un giorno per aprire la sua scheda|Registrato da Garmin|Più visitato|Dieci luoghi, con la tua ultima visita a ciascuno.|Questo è un prototipo. Non viene chiamato nessun modello.|Lumina ha abbozzato questo sul tuo telefono.|Solo zona|Due modi di leggere un diario|Come si leggerebbe una bozza|Quante volte Lumina ha usato qualcosa|Linea: mese scorso|Salvato con le tue parole|Accesso simulato. Nulla lascia questa pagina.|Lumina è un diario, non assistenza medica. Gli umori restano su questo telefono.|Connessioni di esempio. Nessuna app o dispositivo viene contattato.|Pubblica nella community di questa app. La tua voce di diario resta privata.|Tutti gli account vedono gli stessi diari di esempio.|Dislivello|Modificato da te|Da dove viene|Bozza aggiunta alla fine|Riscritto sul dispositivo. Cambia quello che vuoi|media`,
+`en|Posts you save from the community are in Community activity.|Favorite journals are kept separately.|Five sample splits. They do not add up to # km.|From # to # in the two minutes after the run|Lumina chose the scenic stops from your own photos and notes near the route. Their captions are suggestions.|Garmin Connect recorded the route, time and heart rate.|Apple Health recorded the route, time and heart rate.|Komoot recorded the route, time and heart rate.|From Garmin Connect|From Apple Health|From Komoot|# workouts since October|From your watch|Settings, posts, body metrics and the vault belong to this account.|entries on this device|GB of # GB used|Sealed November #, #|Opens March #, #|Opens when you return to Old Library|Good morning, Alex.|I read back through # notes. Six things connected.|Counted from the notes on this page. No AI model is connected.|The shape of November|What you like, up to five|Bring runs, rides and segments into your journal.|Connect Strava|A little lighter than your other days, over # days|A little heavier than your other days, over # days|Sample days until you add your own. Never in reports, posts, exports or Lumen.|The shot is saved with heart rate and EXIF attached|This is a prototype. Your device’s own permissions stay as they are.|Illustrative|Not a medical reading|Use the draft|Yesterday: at peace|Steps each day. The most was #, on Friday.|Last used|Own settings, posts and vault|The name only; GPS stays here.|The cover is all that leaves.|Use Lumina’s draft instead
+zh-Hans|你收藏的社区帖子在“社区动态”里。|收藏的日记单独保存。|五段示例分段，总和不等于 # 公里。|跑后两分钟内从 # 降到 #|Lumina 从路线附近你自己的照片和笔记中选出风景停留点。说明文字只是建议。|Garmin Connect 记录了路线、时间和心率。|Apple 健康记录了路线、时间和心率。|Komoot 记录了路线、时间和心率。|来自 Garmin Connect|来自 Apple 健康|来自 Komoot|十月以来 # 次运动|来自你的手表|设置、帖子、身体数据和保险库都属于此账户。|篇日记在此设备上|GB，共 # GB|封存于十一月 # 日，# 年|三月 # 日开启，# 年|当你回到 Old Library 时开启|早上好，Alex。|我重读了 # 篇笔记，有六件事连在了一起。|根据本页笔记统计。未连接任何 AI 模型。|十一月的样子|你喜欢的，最多五项|把跑步、骑行和路段带进你的日记。|连接 Strava|比你的其他日子轻快一点，共 # 天|比你的其他日子沉重一点，共 # 天|在你添加之前显示示例日子。绝不会出现在报告、帖子、导出或 Lumen 中。|照片会连同心率和 EXIF 一起保存|这是原型。你设备自身的权限保持不变。|仅作示意|不是医疗读数|使用草稿|昨天：平静|每日步数。最多的是 #，在星期五。|上次使用|独立的设置、帖子和保险库|只有地名，GPS 留在这里。|离开手机的只有封面。|改用 Lumina 的草稿
+zh-Hant|你收藏的社群貼文在「社群動態」裡。|收藏的日記單獨儲存。|五段示範分段，總和不等於 # 公里。|跑後兩分鐘內從 # 降到 #|Lumina 從路線附近你自己的照片和筆記中選出風景停留點。說明文字只是建議。|Garmin Connect 記錄了路線、時間和心率。|Apple 健康記錄了路線、時間和心率。|Komoot 記錄了路線、時間和心率。|來自 Garmin Connect|來自 Apple 健康|來自 Komoot|十月以來 # 次運動|來自你的手錶|設定、貼文、身體數據和保險庫都屬於此帳號。|篇日記在此裝置上|GB，共 # GB|封存於十一月 # 日，# 年|三月 # 日開啟，# 年|當你回到 Old Library 時開啟|早安，Alex。|我重讀了 # 篇筆記，有六件事連在了一起。|根據本頁筆記統計。未連接任何 AI 模型。|十一月的樣子|你喜歡的，最多五項|把跑步、騎行和路段帶進你的日記。|連接 Strava|比你的其他日子輕快一點，共 # 天|比你的其他日子沉重一點，共 # 天|在你新增之前顯示示範日子。絕不會出現在報告、貼文、匯出或 Lumen 中。|照片會連同心率和 EXIF 一起儲存|這是原型。你裝置自身的權限保持不變。|僅作示意|不是醫療讀數|使用草稿|昨天：平靜|每日步數。最多的是 #，在星期五。|上次使用|獨立的設定、貼文和保險庫|只有地名，GPS 留在這裡。|離開手機的只有封面。|改用 Lumina 的草稿
+ja|保存したコミュニティの投稿は「コミュニティの記録」にあります。|お気に入りの日記は別に保存されます。|五つの見本ラップです。合計は # km になりません。|走った後の二分間で # から # へ|Lumina がルート付近のあなたの写真とノートから景色のよい場所を選びました。説明文は提案です。|Garmin Connect がルート、時間、心拍数を記録しました。|Apple ヘルスケアがルート、時間、心拍数を記録しました。|Komoot がルート、時間、心拍数を記録しました。|Garmin Connect から|Apple ヘルスケアから|Komoot から|十月から # 回の運動|腕時計から|設定、投稿、身体データ、保管庫はこのアカウントのものです。|件の記事がこの端末にあります|GB / # GB 使用中|十一月 # 日に封（# 年）|三月 # 日に開く（# 年）|Old Library に戻ると開きます|おはようございます、Alex。|# 件のノートを読み返しました。六つのことがつながりました。|このページのノートから数えました。AI モデルには接続していません。|十一月のかたち|好きなもの、五つまで|ラン、ライド、区間を日記に取り込みます。|Strava に接続|ほかの日より少し軽い、# 日間|ほかの日より少し重い、# 日間|自分の記録を加えるまでは見本の日です。レポート、投稿、書き出し、Lumen には出ません。|写真は心拍数と EXIF とともに保存されます|これは試作品です。端末自体の権限は変わりません。|説明用の例|医療用の測定値ではありません|下書きを使う|昨日：おだやか|一日ごとの歩数。最多は # 歩、金曜日でした。|前回使用|設定、投稿、保管庫は別々|地名だけです。GPS はここに残ります。|外に出るのは表紙だけです。|Lumina の下書きを使う`];
 /* ================= words: six groups of interface text in 20 languages =================
    TK holds the English keys; TRW[lang] holds the same six groups in the same order, split by "|".
    Add a key at the end of a group in every language. build.ps1 stops if the counts differ.
@@ -3022,7 +3028,7 @@ const isRTL=()=>RTL.test(LG());
 const INTL=()=>LG()+'-u-ca-gregory-nu-latn';
 const MEMO=new Map(),memo=(k,f)=>{let v=MEMO.get(k);if(v===undefined)MEMO.set(k,v=f());return v};
 const lut=l=>memo('lut|'+l,()=>{const m=new Map();TK.forEach((g,i)=>{const b=TRW[l][i].split('|');g.split('|').forEach((k,j)=>m.set(k.toLowerCase().replace(/’/g,"'"),b[j]))});
- TX.forEach(g=>{const L=g.trim().split('\n').map(x=>x.trim().split('|')),b=L.find(x=>x[0]===l);L[0].forEach((k,j)=>{k=k.toLowerCase().replace(/’/g,"'");if(j&&!m.has(k))m.set(k,b[j])})});return m});
+ TX.forEach(g=>{const L=g.trim().split('\n').map(x=>x.trim().split('|')),b=L.find(x=>x[0]===l);if(b)L[0].forEach((k,j)=>{k=k.toLowerCase().replace(/’/g,"'");if(j&&!m.has(k))m.set(k,b[j])})});return m});
 // keys write every number as #, and the numbers are put back in the order they came
 const NUM=/\d+(?:[.,:]\d+)*/g;
 const numd=(d,k,s)=>{const n=s.match(NUM);if(!n)return;const v=d.get(k.replace(NUM,'#'));let i=0;return v&&v.replace(/#/g,()=>n[i++]??'')};
@@ -3394,11 +3400,11 @@ const stepper=(act,prev,next,what)=>`<span class="stepr"><button data-a="${act}:
 
 /* ---------- local accounts: each keeps its own settings, body metrics, posts, reports and Agent memory ---------- */
 // sample journals are shared, so a new account still has something to show; the vault has its own store (vault.js)
-const ACS=['mode','scheme','acc','auto','gen','whisper','tone','priv','hist'],ACX=['nick','bio','body','todos','tags','favs','follow','liked','later','saved','hidden','myposts','dr','picks','ag','rep','cv','pcf','issF','conn','devPri','seals','sdraft','sent','issNote','len','plan','fb','share','past','tl','tend','thide','comTab','moods'];
+const ACS=['mode','scheme','acc','auto','gen','whisper','tone','priv','hist'],ACX=['nick','bio','body','todos','tags','favs','follow','liked','later','saved','hidden','myposts','dr','picks','ag','rep','cv','pcf','issF','conn','devPri','seals','sdraft','sent','issNote','len','plan','fb','share','past','tl','tend','thide','comTab','moods','formalBody'];
 const acctName=a=>a===S.who?X.nick:S.accts[a]?S.accts[a].x.nick:a;
 function switchAcct(n){if(n===S.who)return;const pick=(o,l)=>Object.fromEntries(l.map(k=>[k,o[k]]));S.accts[S.who]=JSON.parse(JSON.stringify({s:pick(S,ACS),x:pick(S.x,ACX)}));
  const b=S.accts[n]||{s:pick(DEF(),ACS),x:{...pick(XDEF(),ACX),nick:n,bio:'',todos:[],seals:[],issNote:'',conn:{},follow:[],moods:[],ag:{...XDEF().ag}}}; // a copy, so two accounts never share an object
- const c=JSON.parse(JSON.stringify({s:b.s,x:b.x}));Object.assign(S,c.s);Object.assign(S.x,{moods:[]},c.x);S.who=n;vLock()}
+ const c=JSON.parse(JSON.stringify({s:b.s,x:b.x}));Object.assign(S,c.s);Object.assign(S.x,{moods:[],formalBody:null},c.x);S.who=n;vLock()}
 function resetAll(){qSound('');if(atOn)atStop();S=DEF();S.arch=ARCH0();S.x=XDEF();S.x.moods=MOODS0();vWipeAll();qm=false;sheet=null;editing=false}
 
 const timeActs={
@@ -3706,7 +3712,7 @@ const XDEF=()=>({wk:0,calM:10,rpM:10,fold:{},rep:{},cv:{kind:'w',obj:'mag'},pcf:
  fp:'map',fpq:'',locq:'',spot:0,train:0,memo:0,lang:'en',region:'US',wsel:null,len:'Medium',
  share:{ig:true,th:true,long:false,gpx:false},past:[],plan:'annual',faq:0,fb:{s:'Good',t:''},conflict:null,
  nick:'Alex Rivera',bio:'Collecting small light: ginkgo mornings, rainy windows and the long way home.',
- exp:'md',formalBody:null,lifeLink:'pending',proLink:'pending',accounts:['Alex Rivera','Sam'],signup:false,mapSel:'e0',gal:0,lifeTitle:'Rain on the Window',lifeBody:'Drops on the glass merged into tiny streams. Looking through the rain, the streetlamps across the road lit up one by one. I ordered a second latte just to stay.',proTitle:'Evening Jog by the River',proBody:'Ran 6.42 km along Willow River. Crisp air after the rain, legs heavy for the first two kilometres, then easy. Bridge lights came on at 17:40.',inserted:false});
+ exp:'md',formalBody:null,lifeAi:false,lifeLink:'pending',proLink:'pending',accounts:['Alex Rivera','Sam'],signup:false,mapSel:'e0',gal:0,lifeTitle:'Rain on the Window',lifeBody:'Drops on the glass merged into tiny streams. Looking through the rain, the streetlamps across the road lit up one by one. I ordered a second latte just to stay.',proTitle:'Evening Jog by the River',proBody:'Ran 6.42 km along Willow River. Crisp air after the rain, legs heavy for the first two kilometres, then easy. Bridge lights came on at 17:40.',inserted:false});
 S.x=Object.assign(XDEF(),S.x||{});
 S.x.lang=LOLD[S.x.lang]||S.x.lang;S.x.region=ROLD[S.x.region]||S.x.region;if(!LANGS.some(l=>l[0]===S.x.lang))S.x.lang='en';
 S.x.media=[];S.x.rec=false;S.x.chat=[];
@@ -3764,7 +3770,7 @@ V['map']=()=>{const e=byId(X.mapSel)||S.entries[0];const also=S.entries.filter(x
  <p class="read ${voiceOf(e)}" style="${voiceOf(e)==='ser'?'font-size:19px;':''}margin-top:16px" key="${e.id}">${esc(e.body)}</p>${voiceOf(e)==='gs'?'<p class="lbl" style="margin:8px 0 0">Lumina drafted this from the photo.</p>':''}
  ${also.length?`<div class="sec"><h2>Also here</h2></div><div class="rel">${also.map(x=>`<button data-a="open:${x.id}">${x.img?pf(x.img,'height:104px'):`<div class="txtcard">${esc(x.title)}</div>`}<b>${esc(x.title)}</b><span class="lbl">${x.d}</span></button>`).join('')}</div>`:''}</div>
  <div class="sec"><h2>Nearby notes</h2></div>
- <button class="card" style="width:100%;text-align:start" data-a="go:entry-detail"><div class="mini3" style="margin-top:0">${['night','rain','river'].map(k=>pf(k)).join('')}</div><div class="ser" style="font-size:21px;line-height:1.1;margin-top:10px">The Long Way Home</div><div class="lbl" style="margin-top:3px">Yesterday · Willow River Promenade</div><p class="ser" style="font-size:17px;line-height:1.4;margin:8px 0 0">${esc(FORMAL.assisted[0].trim())}</p></button>`};
+ <button class="card" style="width:100%;text-align:start" data-a="go:entry-detail"><div class="mini3" style="margin-top:0">${['night','rain','river'].map(k=>pf(k)).join('')}</div><div class="ser" style="font-size:21px;line-height:1.1;margin-top:10px">The Long Way Home</div><div class="lbl" style="margin-top:3px">Yesterday · Willow River Promenade</div><p style="font-size:17px;line-height:1.4;margin:8px 0 0"><span class="${X.formalBody===null&&S.draftMode==='auto'?'gs':'ser'}">${esc(firstS(formalBody()))}</span></p></button>`};
 
 /* ---------- P05 Calendar ---------- */
 const NOV=Array.from({length:42},(_,i)=>{const d=i-5;return d});
@@ -3871,7 +3877,7 @@ V['editor-life']=()=>`${backbar(`<button class="lnk" data-a="sharelife">${ic('sh
  <input class="ttlin ${ttlGs()?'gs':''}" id="lt" value="${esc(X.lifeTitle)}" aria-label="Title" oninput="this.classList.remove('gs')">
  <div class="metaln">${ic('pin','style="width:14px;height:14px"')}Southgate Lane · Corner Café <span class="faint num">±3m</span></div>
  <div class="metaln">${ic('clock','style="width:14px;height:14px"')}<span class="num">Fri, Nov 13, 16:40</span></div>
- <textarea class="ed" id="lb" aria-label="Body" style="min-height:170px">${esc(X.lifeBody)}</textarea>
+ <textarea class="ed ${X.lifeAi?'gsi':''}" id="lb" aria-label="Body" style="min-height:170px">${esc(X.lifeBody)}</textarea>${X.lifeAi?'<div class="lbl" id="lbai" style="margin-top:6px">Lumina’s draft</div>':''}
  <div class="row" style="gap:8px;margin-top:10px">${['Rewrite warmer','Make shorter','Add the weather'].map(t=>`<button class="chip2" data-a="rew:${t}">${t}</button>`).join('')}</div>
  <div class="row" style="margin-top:16px;flex-wrap:wrap;gap:6px">${X.tags.life.map(t=>`<span class="pv nt">#${esc(t)}</span>`).join('')}<button class="lnk" data-a="tagsfor:life">${ic('tag','style="width:14px;height:14px"')} Manage tags</button></div>
  <div class="sec"><h2>Suggested link</h2></div>
@@ -4124,7 +4130,7 @@ V['editor-pro']=()=>`${backbar(`<button class="lnk" data-a="go:share-pro">${ic('
  <input class="ttlin" id="pt" value="${esc(X.proTitle)}" aria-label="Title">
  <div class="metaln">${ic('pin','style="width:14px;height:14px"')}Willow River Trail · stayed 38 min</div>
  <div class="metaln">${ic('mic','style="width:14px;height:14px"')}Audio cue · 0:12 at the bridge</div>
- <textarea class="ed" id="pb" aria-label="Body" style="min-height:150px">${esc(X.proBody)}${X.inserted?'\n\n'+TONES[S.tone]:''}</textarea>
+ <textarea class="ed" id="pb" aria-label="Body" style="min-height:150px">${esc(X.proBody)}</textarea>
  ${X.inserted?`<div class="lbl" style="margin-top:6px">Lumina’s draft was added at the end. You can change anything.</div>`:''}
  <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:6px">${X.tags.pro.map(t=>`<span class="pv nt">#${esc(t)}</span>`).join('')}<button class="lnk" data-a="tagsfor:pro">${ic('tag','style="width:14px;height:14px"')} Tags</button><span class="sp"></span><button class="lnk" data-a="go:writing-model">${ic('chip','style="width:14px;height:14px"')} Models</button></div>
  <div class="sec"><h2>Suggested link</h2></div>
@@ -4634,7 +4640,7 @@ const visits=s=>{const a=allE().filter(e=>placeOf(e)===s.a||placeKey(e.loc)===s.
 SPOTS.forEach((s,i)=>{V['spot-'+i]=()=>{const l=visits(s);const[pa,pb]=s.n.split(' · ');return `${H(esc(pa),pb?esc(pb):'')}
  <div style="margin-top:14px">${cover(s.img,s.cap.split(' · ')[0],esc(s.cap.split(' · ')[1]),'',210)}</div>
  <div class="sec"><h2>Visit log</h2><span class="lbl">${s.v} visits</span></div>
- <div class="list">${l.map((e,k)=>fold('v'+i+'-'+e.id,`<span class="vdt"><b class="ser">${e.d.split(' ')[1]}</b><span class="lbl">${e.d.slice(0,3)}</span></span><div class="sp"><div class="t"><span class="num">${e.t}</span> · ${esc(e.wx.split(' · ')[0])}</div><div class="d">Stayed <span class="num">${[42,25,18,64,33][(i+k)%5]}</span> min</div></div>`,`<div class="fin">${e.img?pf(e.img,'height:130px','','l'):''}<div class="ser" style="font-size:20px;line-height:1.15">${esc(e.title)}</div><p class="ser pcap" style="margin:4px 0 0">${esc(firstS(e.body,150))}</p><button class="lnk" data-a="open:${e.id}">Read the note</button></div>`)).join('')}${s.v>l.length?`<div class="li sub sm">${s.v-l.length} more, recorded by GPS without a note</div>`:''}</div>
+ <div class="list">${l.map((e,k)=>fold('v'+i+'-'+e.id,`<span class="vdt"><b class="ser">${e.d.split(' ')[1]}</b><span class="lbl">${e.d.slice(0,3)}</span></span><div class="sp"><div class="t"><span class="num">${e.t}</span> · ${esc(e.wx.split(' · ')[0])}</div><div class="d">Stayed <span class="num">${[42,25,18,64,33][(i+k)%5]}</span> min</div></div>`,`<div class="fin">${e.img?pf(e.img,'height:130px','','l'):''}<div class="ser" style="font-size:20px;line-height:1.15">${esc(e.title)}</div><p class="${voiceOf(e)} pcap" style="margin:4px 0 0">${esc(firstS(e.body,150))}</p><button class="lnk" data-a="open:${e.id}">Read the note</button></div>`)).join('')}${s.v>l.length?`<div class="li sub sm">${s.v-l.length} more, recorded by GPS without a note</div>`:''}</div>
  <div class="list" style="margin-top:12px">${s.run?li('run','Outdoor run','6.42 km · heart rate &amp; splits','','go:run'):''}${li('route','Nearby walk route','North Park to Old Town · 2.4 km','','go:walk')}</div>
  <div class="sec"><h2>Related photo journals</h2></div>
  <div class="list">${s.rel.map(id=>erow(byId(id))).join('')}</div>`}});
@@ -4688,7 +4694,7 @@ const repWords=(P,r)=>`<div class="rcw"><button class="rcv" data-a="cvopen:${P.k
  <div class="row" style="margin-top:16px"><span class="lbl sp">Keywords · first one on the cover</span>${repMark(P,'kw')}</div>
  <div class="chips" style="margin-top:8px">${r.kw.map((k,i)=>`<button class="tagx ${i?'':'on'}" data-a="repkwx:${i}" aria-label="Remove ${esc(k)}">${esc(k)}${ic('x','style="width:13px;height:13px"')}</button>`).join('')}${r.kw.length<5?`<form class="kwf" data-f="repkw"><input id="repkw" maxlength="18" placeholder="Add a word" autocomplete="off" aria-label="Add a keyword"></form>`:''}</div>
  <div class="row" style="margin-top:18px"><label class="lbl sp" for="rep-sum">Summary</label>${repMark(P,'sum')}</div><textarea class="ink ${repVoice(P,'sum')}" id="rep-sum" rows="5" maxlength="360" style="margin-top:8px">${esc(r.sum)}</textarea>`;
-const repHi=(P,r)=>r.hi.length?`<div class="sec"><h2>Highlights</h2>${repMark(P,'hi')}</div><div class="hil">${r.hi.map((h,i)=>{const e=byId(r.hid[i]);return `<div class="hir">${e?`<button data-a="open:${e.id}" aria-label="Open ${esc(e.title)}">${e.img?pf(e.img):tNote(e)}</button>`:''}<textarea class="ser" id="rep-hi-${i}" rows="3" maxlength="150" aria-label="Highlight ${i+1}">${esc(h)}</textarea></div>`}).join('')}</div>`:'';
+const repHi=(P,r)=>r.hi.length?`<div class="sec"><h2>Highlights</h2>${repMark(P,'hi')}</div><div class="hil">${r.hi.map((h,i)=>{const e=byId(r.hid[i]);return `<div class="hir">${e?`<button data-a="open:${e.id}" aria-label="Open ${esc(e.title)}">${e.img?pf(e.img):tNote(e)}</button>`:''}<textarea class="${e&&!repEd(P,'hi')?voiceOf(e):'ser'}" id="rep-hi-${i}" rows="3" maxlength="150" aria-label="Highlight ${i+1}">${esc(h)}</textarea></div>`}).join('')}</div>`:'';
 const repPlaces=P=>{const t=tally(P.es,e=>placeOf(e).replace(/^Home .*/,'Home')).slice(0,4);return t.length?`<div class="sec"><h2>Top places</h2></div><div class="list">${t.map(([p,n],i)=>{const e=P.es.find(x=>x.img&&placeOf(x).startsWith(p));return `<div class="li"><span class="lbl">${i+1}</span>${e?pf(e.img,'width:42px;height:42px;flex:none'):`<span class="ico">${ic('pin')}</span>`}<div class="sp t">${esc(p)}</div><span class="v num">${n}</span></div>`}).join('')}</div>`:''};
 const repThemes=(P,prev)=>{const t=tally(P.es,e=>e.cats).slice(0,6),mx=Math.max(1,...t.map(x=>x[1]));return t.length?`<div class="sec"><h2>Themes</h2>${prev?'<span class="lbl">Line: last month</span>':''}</div><div class="thm">${t.map(([c,n],i)=>{const b=prev?prev.filter(e=>e.cats.includes(c)).length:0;return `<div><span class="sm">${c}</span><span class="thx"><i style="width:${n/mx*100}%;--i:${i}"></i>${prev?`<em style="left:${Math.min(100,b/mx*100)}%"></em>`:''}</span><span class="num xs">${n}</span></div>`}).join('')}</div>`:''};
 const repPriv=(P,r)=>{const w=P.kind==='w',f=w?'plan':'close';return `<div class="pvb"><div class="row"><span class="ico2">${ic('lock')}</span><div class="sp"><b>Only for you</b><div class="sub xs">Never on the cover, in a post, or read by the Agent</div></div></div>
@@ -5104,8 +5110,8 @@ const agSettled=k=>X.ag.kept.includes(k)||X.ag.gone.includes(k)||!!X.ag.fix[k];
 const agPending=()=>OBS.filter(o=>!agSettled(o.k)&&obsOf(o));
 const agNew=()=>agPending().length>0;
 let agFix='';
-// what Lumen says is the app's type; anything it quotes from your notes keeps your serif
-const agQt=s=>esc(s).replace(/“[^”]*”/g,'<span class="ser">$&</span>');
+// what Lumen says is the app's type; anything it quotes from your notes keeps your serif, unless the line was Lumina's own draft
+const agQt=s=>esc(s).replace(/“([^”]*)”/g,(q,t)=>S.entries.some(e=>voiceOf(e)==='gs'&&esc(e.body).includes(t.replace(/…$/,'')))?q:`<span class="ser">${q}</span>`);
 const evs=l=>`<div class="evs">${l.filter(Boolean).map(e=>`<button data-a="open:${e.id}">${e.img?pf(e.img):tNote(e)}<span><b class="ser">${esc(e.title)}</b><small>${e.d}</small></span></button>`).join('')}</div>`;
 
 /* ---------- P101: a room of its own, with three parts: Today, Talk, Memory ----------
@@ -5360,7 +5366,7 @@ const SCROLLS=new Map(); // where each screen was left, so going back returns th
 function applyTheme(){const dark=S.scheme==='dark'||(S.scheme==='system'&&sysDark());const a=ACC[S.acc];
  ph.classList.toggle('dark',dark);ph.style.setProperty('--acc',a[1]);ph.style.setProperty('--acci',dark?a[3]:a[2]);document.documentElement.style.setProperty('--acc',a[1]);[ph,document.documentElement].forEach(n=>n.style.setProperty('--accf',`color-mix(in oklab,${a[1]} 40%,${a[2]})`))}
 function render(nav){
- applyTheme();applyLang();
+ applyTheme();applyLang();if(!editing)editText=null; // what is being typed survives a redraw, and goes when editing ends
  const s=S.signedIn?cur():'signin';
  const old=ph.querySelector('.scr:not(.leave)');const cut=dir==='cut',oldTop=old?old.scrollTop:0;if(nav&&old)SCROLLS.set(lastScreen,oldTop);
  const st=!nav&&old&&lastScreen===s?oldTop:nav&&(cut||keepTop)&&lastScreen!==s?SCROLLS.get(s)||0:0;keepTop=false;
@@ -5371,7 +5377,7 @@ function render(nav){
  const snap=prevKids?mxMeasure(old):null,strips=prevKids?mxStrips(old):null;
  const wasNav=ph.querySelector(':scope>.nav:not(.fx-ghost)'),wasFab=ph.querySelector(':scope>.fab:not(.fx-ghost)'),arrive=nav&&!RM();
  const cam=s==='camera-life'||s==='camera-pro';
- const heroTop=s==='photo-note'&&entry(S.cur).img,imm=IMM.includes(s),dusk=imm&&s!=='agent',paper=heroTop?paperOf(heroTop):s==='entry-detail'?paperOf('night'):'';qLeave(s);
+ const heroTop=s==='photo-note'&&entry(S.cur).img,imm=IMM.includes(s),dusk=imm&&s!=='agent',paper=paperFor(s);qLeave(s);
  const body=(V[s]||(()=>later(s)))();if(s==='issue'&&nav)issP=0;
  const bar=S.signedIn&&hasBar(s)?`<nav class="nav ${arrive&&!wasNav?'mx-in':''}" aria-label="${S.mode==='pro'?'Pro':'Lifestyle'} tabs"><i class="ind"></i>${BAR[S.mode].slice(0,2).map(b=>tabBtn(b,s)).join('')}${S.mode==='pro'?`<button class="agb" data-a="go:agent" aria-label="Lumen, your personal agent${agNew()?', has something to show you':''}">${orb(56)}</button>`:`<button class="shut" data-a="go:camera-life" aria-label="Open camera">${LENS_BTN}</button>`}${BAR[S.mode].slice(2).map(b=>tabBtn(b,s)).join('')}</nav>`:'';
  if(!/^vault/.test(s))vLock(); // leaving the vault locks it
@@ -5570,16 +5576,17 @@ const A={
   S.entries.unshift(e);S.cur=id;S.lastShot=k;flash=true;S.stack.pop();S.stack.push('photo-note');save();render(true);
   setTimeout(()=>toast(S.auto?'Saved. Lumina drafted a few words':'Saved the photo only. Auto-write is off'),380)},
  fav:()=>{const e=entry(S.cur);e.fav=!e.fav;save();render();toast(e.fav?'Added to Favorites':'Removed from Favorites')},
- edit:()=>{editing=!editing;render()},
+ edit:()=>{editing=!editing;editText=null;render()},
  cancel:()=>{editing=false;render()},
  saveedit:()=>{const v=document.getElementById('edt').value.trim(),formal=cur()==='entry-detail',e=entry(S.cur),changed=v!==(formal?formalBody():e.body);if(changed){if(formal)X.formalBody=v;else{e.body=v;e.edited=true}}editing=false;save();render();if(changed)toast('Saved in your words')},
  // the draft is taken as it is: nothing changes but whose it is, and so its typeface
+ freshdraft:()=>{X.formalBody=null;save();render()},
  keepdraft:()=>{if(cur()==='entry-detail')X.formalBody=formalBody();else entry(S.cur).src='user';save();render();fxPlay(ph.querySelector('.scr:not(.leave) .read'),'fx-voice')},
  voice:a=>{if(a==='retry'){S.voice='retrying';render();clearTimeout(vt);vt=setTimeout(()=>{S.voice='done';save();if(['capture-hub','organize','entry-detail'].includes(cur()))render();toast('Transcribed on device')},1800)}else if(a==='skip'){S.voice='skipped';save();render()}else{S.voice='failed';save();render()}},
  draftleave:()=>{toast('Draft saved. Assets stay on this device');setTimeout(()=>{S.stack=[root()];save();render(true)},800)},
  link:v=>{S.link=v;save();render();if(v==='confirmed')toast('Linked to Old Town Walk')},
  dm:m=>{S.draftMode=m;save();render()},
- saveentry:()=>{X.formalBody=null;S.stack=[root(),'entry-detail'];save();render(true);toast('Saved as an entry, on this device first')},
+ saveentry:()=>{S.stack=[root(),'entry-detail'];save();render(true);toast('Saved as an entry, on this device first')},
  sync:()=>{S.synced=true;save();render();toast('Synced with end-to-end encryption')},
  winf:a=>{if(a==='remove'){S.weather={state:'removed',text:S.weather.text,prev:{state:S.weather.state,text:S.weather.text}};toast('Inference removed')}else if(a==='restore'){S.weather=S.weather.prev||{state:'ai',text:'Rain just stopped'}}else{S.weather={state:'ai',text:'Rain just stopped'};toast('Using the AI suggestion again')}save();render()},
  correct:()=>{const v=document.getElementById('wx').value.trim();if(!v){nope('wx');toast('Type a value, or cancel to keep it');return}S.weather={state:'user',text:v};S.stack.pop();save();render(true);toast('Updated everywhere')},
@@ -5626,10 +5633,10 @@ Object.assign(A,{
  rec:()=>{if(X.rec){clearInterval(recTimer);X.rec=false;X.media.unshift({kind:'audio',name:'Recording '+fmtT(X.recT),size:fmtT(X.recT)+' · simulated',url:''});X.recT=0;S.stack.pop();S.stack.push('media');dir='push';save();render(true);toast('Saved to Media Library')}
   else{X.rec=true;X.recT=0;rr();recTimer=setInterval(()=>{if(!X.rec||cur()!=='voice'){clearInterval(recTimer);X.rec=false;return}X.recT++;const t=document.getElementById('rect');if(t){t.textContent=fmtT(X.recT);fxPlay(t,'fx-tick')}},1000)}},
  lifetitle:()=>{const t=['Rain on the Window','Second Latte, Same Window','Streetlamps Through the Glass'];X.lifeTitle=t[(t.indexOf(X.lifeTitle)+1)%t.length];rr()},
- rew:t=>{X.lifeBody=t==='Make shorter'?'Rain on the glass. Streetlamps coming on across the road. I stayed for a second latte.':t==='Add the weather'?X.lifeBody.replace(/\s*\(10°C, light rain\)$/,'')+' (10°C, light rain)':'The rain wrote little rivers down the glass while I watched the streetlamps wake up one at a time. I ordered a second latte, mostly as an excuse to stay.';rr();toast('Rewritten on device. Change anything')},
+ rew:t=>{X.lifeAi=t!=='Add the weather'||X.lifeAi;X.lifeBody=t==='Make shorter'?'Rain on the glass. Streetlamps coming on across the road. I stayed for a second latte.':t==='Add the weather'?X.lifeBody.replace(/\s*\(10°C, light rain\)$/,'')+' (10°C, light rain)':'The rain wrote little rivers down the glass while I watched the streetlamps wake up one at a time. I ordered a second latte, mostly as an excuse to stay.';rr();toast('Rewritten on device. Change anything')},
  tagsfor:k=>{X.tagFor=k;go('tags')},
  lifelink:v=>{X.lifeLink=v;rr()},
- lifesave:()=>{const t=document.getElementById('lt'),b=document.getElementById('lb');if(t)X.lifeTitle=t.value;if(b)X.lifeBody=b.value;back();setTimeout(()=>toast('Note saved'),60)},
+ lifesave:()=>{const t=document.getElementById('lt'),b=document.getElementById('lb');if(t)X.lifeTitle=t.value;if(b)X.lifeBody=b.value;X.lifeAi=false;back();setTimeout(()=>toast('Note saved'),60)},
  conflict:k=>{X.conflict=k;rr();toast(k==='both'?'Kept both · the copy is named “The Long Way Home (2)”':'Kept the '+k+' version · the other stays in history 30 days')},
  linkas:k=>{X.linked[k]=!X.linked[k];rr()},
  cover:k=>{X.cover=k;rr();toast('Cover updated')},
@@ -5651,8 +5658,8 @@ Object.assign(A,{
  fp:v=>{X.fp=v;rr()},
  spot:i=>{X.spot=+i;go('spot-'+i)},
  prolink:v=>{X.proLink=v;rr()},
- prosave:()=>{const t=document.getElementById('pt'),b=document.getElementById('pb');if(t)X.proTitle=t.value;if(b){X.proBody=b.value.replace('\n\n'+TONES[S.tone],'');}rr();toast('Pro note saved')},
- insertdraft:()=>{X.inserted=true;S.stack=S.stack.filter(s=>s!=='draft');if(!S.stack.includes('editor-pro'))S.stack.push('editor-pro');dir='pop';save();render(true);setTimeout(()=>toast('Draft added at the end'),60)},
+ prosave:()=>{const t=document.getElementById('pt'),b=document.getElementById('pb');if(t)X.proTitle=t.value;if(b)X.proBody=b.value;X.inserted=false;rr();toast('Pro note saved')},
+ insertdraft:()=>{const d=TONES[S.tone];if(!X.proBody.includes(d))X.proBody+='\n\n'+d;X.inserted=true;S.stack=S.stack.filter(s=>s!=='draft');if(!S.stack.includes('editor-pro'))S.stack.push('editor-pro');dir='pop';save();render(true);setTimeout(()=>toast('Draft added at the end'),60)},
  shareto:k=>{X.share[k]=!X.share[k];rr()},
  publish:()=>{const names={ig:'Instagram',th:'Threads',long:'Long-image card',gpx:'GPX'};const to=Object.keys(X.share).filter(k=>X.share[k]).map(k=>names[k]).join(', ');X.past.unshift({to,t:'Today '+new Date().toTimeString().slice(0,5),k:X.cover});rr();burst();toast('Preview generated for '+to+' · nothing posted')},
  signupmode:v=>{X.signup=v==='1';rr()},
@@ -5685,6 +5692,8 @@ ph.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)
 ph.addEventListener('input',e=>{const id=e.target.id;
  if(id==='kq'){X.kq=e.target.value;save();const q=X.kq.trim();fxPatch(document.getElementById('kres'),q?kres(S.entries.filter(x=>match(x,q)),q):kempty())}
  if(id==='fq'){X.fq=e.target.value;save();fxPatch(document.getElementById('fres'),fres())}
+ if(id==='lb'){X.lifeBody=e.target.value;if(X.lifeAi){X.lifeAi=false;e.target.classList.remove('gsi');document.getElementById('lbai')?.remove()}save()}
+ if(id==='lt'){X.lifeTitle=e.target.value;save()}
  if(id==='locq'){X.locq=e.target.value;save();fxPatch(document.getElementById('locres'),locres())}
  if(id==='fpq'){X.fpq=e.target.value;save();const p=e.target.selectionStart;render();const n=document.getElementById('fpq');if(n){n.focus();n.setSelectionRange(p,p)}}
 });
@@ -5882,7 +5891,7 @@ function mxBegin(d){
  d.el.classList.remove('in-push','in-pop','in-fade','in-zoom','enter');d.el.style.animation='none';
  if(d.kind==='back'){const top=S.stack.pop(),p=cur();let html='';try{html=(V[p]||(()=>later(p)))()}finally{S.stack.push(top)}
   // the screen underneath is a still copy; the real one is rendered when the swipe completes
-  const u=d.under=document.createElement('div');u.className='scr leave s-'+p+(IMM.includes(p)?' imm':'')+(hasBar(p)?' hasbar':'')+(/^camera/.test(p)?' full':'')+(p==='photo-note'&&entry(S.cur).img?' top0':'');u.innerHTML=html;trDom(u);u.inert=true;u.setAttribute('aria-hidden','true');
+  const u=d.under=document.createElement('div');u.className='scr leave s-'+p+(IMM.includes(p)?' imm':'')+(hasBar(p)?' hasbar':'')+(/^camera/.test(p)?' full':'')+(p==='photo-note'&&entry(S.cur).img?' top0':'');u.style.cssText=paperFor(p);u.innerHTML=html;trDom(u);u.inert=true;u.setAttribute('aria-hidden','true');
   u.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));d.el.before(u);mapMount(u);u.scrollTop=SCROLLS.get(p)||0;d.el.classList.add('mx-top')}}
 function mxMove(d,v){
  d.pos=Math.max(0,v);
@@ -5968,7 +5977,7 @@ ph.addEventListener('click',e=>{
  // actions that don't re-render (toasts, file pickers, copy) still answer the press
  if(lastAct&&t.isConnected)fxPlay(t,'fx-act');lastAct=null;
 });
-ph.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;save();fxPatch(document.getElementById('feed'),feed())}if(e.target.id==='wx'){document.getElementById('after').textContent=e.target.value}});
+ph.addEventListener('input',e=>{if(e.target.id==='edt')editText=e.target.value;if(e.target.id==='q'){S.q=e.target.value;save();fxPatch(document.getElementById('feed'),feed())}if(e.target.id==='wx'){document.getElementById('after').textContent=e.target.value}});
 ph.addEventListener('change',e=>{if(e.target.id==='file'&&e.target.files[0]){const url=URL.createObjectURL(e.target.files[0]);const id='u'+Date.now();PH['u_'+id]={src:url,alt:'Imported photo'};
  S.entries.unshift({id,d:'Nov 15',dw:'Sun',t:'09:02',title:'Imported photo',img:'u_'+id,cats:['Thoughts'],loc:'Imported · place unknown',body:'',tags:['imported'],wx:'—',edited:false,fav:false,src:'photo',n:S.entries.length+1});S.cur=id;go('photo-note');toast('Imported for this session only')}});
 ph.addEventListener('keydown',e=>{if(e.target.id==='chart'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();const n=series().v.length;S.sel=Math.max(0,Math.min(n-1,S.sel+(e.key==='ArrowRight'?1:-1)));save();render();document.getElementById('chart').focus({preventScroll:true})}

@@ -1,11 +1,11 @@
-LUMINA ATLAS · Interactive prototype (all 115 screens) · v2.8.1
+LUMINA ATLAS · Interactive prototype (all 115 screens) · v2.9.0
 ==============================================================
 
 HOW TO OPEN
   Double-click index.html. It opens in your browser with the phone on
   the left and the contents, demo controls and design rationale on the right.
   Keep the "img" folder next to index.html. An internet connection is
-  only needed for the web fonts (Instrument Serif, Geist, Geist Mono).
+  only needed for the web fonts (Brygada 1918, Geist, Geist Mono).
 
 WHAT'S IN THIS FOLDER
   index.html     The complete prototype: 115 screens, shared state, motion.
@@ -17,6 +17,21 @@ WHAT'S IN THIS FOLDER
                  has the same layout as the original project to rebuild.
                  Without Python, run "source\build.ps1" in PowerShell: it
                  rebuilds index.html in place.
+
+NEW IN 2.9
+  Three voices   The typeface now tells you who is speaking. Monospace is what
+                 the phone recorded, the serif is what you wrote, and a
+                 dotted underline is Lumina's suggestion. Tap "Keep it as
+                 mine" and the line turns into your serif. P99 explains it.
+                 This replaces the Device, You and GPS tags.
+  Light          A journal page is tinted by the brightest parts of its
+                 photograph. The month report and the issue show the month as
+                 a strip of light, and the Light index colours each day.
+  Camera button  A plain round button with a soft pulse.
+  Editing        Edit works in place on P18 and is saved.
+  Charts         Heart rate, sleep, pace and fitness are lines with a labelled
+                 axis. Steps stay as bars that start at zero.
+  Without WebGL  The Agent's orb and the mood lights are drawn another way.
 
 NEW IN 2.8.1
   Send a photo   Open a journal and tap the paper plane on its photo (also in
@@ -73,7 +88,7 @@ EVENT MOTION
   source/motion.css and source/motion.js add the second layer:
   - Photos open from their card into the journal and return to it.
   - Lists glide when rows come or go; removed rows fade where they stood.
-  - Charts morph between ranges, numbers roll, AI text arrives word by word.
+  - Charts morph between ranges, and AI text arrives word by word.
   - Drag from the left edge to go back; pull a sheet down to close it.
   - Tap the viewfinder to move focus. Blocked forms shake their field.
   - Going back returns to where you were on the page.
@@ -87,7 +102,8 @@ WORLD ATLAS
   country" also sets Country & region in Settings. It works offline.
 
 LANGUAGES
-  Text added in 2.7 and 2.8 is in English only.
+  New text is translated into Chinese and Japanese. The other languages show
+  English for it. Most text added in 2.7 and 2.8 is in English only.
   20 languages: English, Chinese (Simplified and Traditional), Hindi,
   Spanish, Arabic, French, Bengali, Portuguese, Russian, Urdu, Indonesian,
   German, Japanese, Swahili, Turkish, Vietnamese, Korean, Persian, Italian.

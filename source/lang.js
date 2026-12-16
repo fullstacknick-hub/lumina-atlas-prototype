@@ -8,7 +8,7 @@ const isRTL=()=>RTL.test(LG());
 const INTL=()=>LG()+'-u-ca-gregory-nu-latn';
 const MEMO=new Map(),memo=(k,f)=>{let v=MEMO.get(k);if(v===undefined)MEMO.set(k,v=f());return v};
 const lut=l=>memo('lut|'+l,()=>{const m=new Map();TK.forEach((g,i)=>{const b=TRW[l][i].split('|');g.split('|').forEach((k,j)=>m.set(k.toLowerCase().replace(/’/g,"'"),b[j]))});
- TX.forEach(g=>{const L=g.trim().split('\n').map(x=>x.trim().split('|')),b=L.find(x=>x[0]===l);L[0].forEach((k,j)=>{k=k.toLowerCase().replace(/’/g,"'");if(j&&!m.has(k))m.set(k,b[j])})});return m});
+ TX.forEach(g=>{const L=g.trim().split('\n').map(x=>x.trim().split('|')),b=L.find(x=>x[0]===l);if(b)L[0].forEach((k,j)=>{k=k.toLowerCase().replace(/’/g,"'");if(j&&!m.has(k))m.set(k,b[j])})});return m});
 // keys write every number as #, and the numbers are put back in the order they came
 const NUM=/\d+(?:[.,:]\d+)*/g;
 const numd=(d,k,s)=>{const n=s.match(NUM);if(!n)return;const v=d.get(k.replace(NUM,'#'));let i=0;return v&&v.replace(/#/g,()=>n[i++]??'')};

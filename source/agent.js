@@ -21,8 +21,8 @@ const agSettled=k=>X.ag.kept.includes(k)||X.ag.gone.includes(k)||!!X.ag.fix[k];
 const agPending=()=>OBS.filter(o=>!agSettled(o.k)&&obsOf(o));
 const agNew=()=>agPending().length>0;
 let agFix='';
-// what Lumen says is the app's type; anything it quotes from your notes keeps your serif
-const agQt=s=>esc(s).replace(/“[^”]*”/g,'<span class="ser">$&</span>');
+// what Lumen says is the app's type; anything it quotes from your notes keeps your serif, unless the line was Lumina's own draft
+const agQt=s=>esc(s).replace(/“([^”]*)”/g,(q,t)=>S.entries.some(e=>voiceOf(e)==='gs'&&esc(e.body).includes(t.replace(/…$/,'')))?q:`<span class="ser">${q}</span>`);
 const evs=l=>`<div class="evs">${l.filter(Boolean).map(e=>`<button data-a="open:${e.id}">${e.img?pf(e.img):tNote(e)}<span><b class="ser">${esc(e.title)}</b><small>${e.d}</small></span></button>`).join('')}</div>`;
 
 /* ---------- P101: a room of its own, with three parts: Today, Talk, Memory ----------

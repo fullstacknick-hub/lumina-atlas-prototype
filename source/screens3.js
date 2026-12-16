@@ -128,7 +128,7 @@ V['editor-pro']=()=>`${backbar(`<button class="lnk" data-a="go:share-pro">${ic('
  <input class="ttlin" id="pt" value="${esc(X.proTitle)}" aria-label="Title">
  <div class="metaln">${ic('pin','style="width:14px;height:14px"')}Willow River Trail · stayed 38 min</div>
  <div class="metaln">${ic('mic','style="width:14px;height:14px"')}Audio cue · 0:12 at the bridge</div>
- <textarea class="ed" id="pb" aria-label="Body" style="min-height:150px">${esc(X.proBody)}${X.inserted?'\n\n'+TONES[S.tone]:''}</textarea>
+ <textarea class="ed" id="pb" aria-label="Body" style="min-height:150px">${esc(X.proBody)}</textarea>
  ${X.inserted?`<div class="lbl" style="margin-top:6px">Lumina’s draft was added at the end. You can change anything.</div>`:''}
  <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:6px">${X.tags.pro.map(t=>`<span class="pv nt">#${esc(t)}</span>`).join('')}<button class="lnk" data-a="tagsfor:pro">${ic('tag','style="width:14px;height:14px"')} Tags</button><span class="sp"></span><button class="lnk" data-a="go:writing-model">${ic('chip','style="width:14px;height:14px"')} Models</button></div>
  <div class="sec"><h2>Suggested link</h2></div>

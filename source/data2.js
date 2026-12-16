@@ -33,11 +33,11 @@ const stepper=(act,prev,next,what)=>`<span class="stepr"><button data-a="${act}:
 
 /* ---------- local accounts: each keeps its own settings, body metrics, posts, reports and Agent memory ---------- */
 // sample journals are shared, so a new account still has something to show; the vault has its own store (vault.js)
-const ACS=['mode','scheme','acc','auto','gen','whisper','tone','priv','hist'],ACX=['nick','bio','body','todos','tags','favs','follow','liked','later','saved','hidden','myposts','dr','picks','ag','rep','cv','pcf','issF','conn','devPri','seals','sdraft','sent','issNote','len','plan','fb','share','past','tl','tend','thide','comTab','moods'];
+const ACS=['mode','scheme','acc','auto','gen','whisper','tone','priv','hist'],ACX=['nick','bio','body','todos','tags','favs','follow','liked','later','saved','hidden','myposts','dr','picks','ag','rep','cv','pcf','issF','conn','devPri','seals','sdraft','sent','issNote','len','plan','fb','share','past','tl','tend','thide','comTab','moods','formalBody'];
 const acctName=a=>a===S.who?X.nick:S.accts[a]?S.accts[a].x.nick:a;
 function switchAcct(n){if(n===S.who)return;const pick=(o,l)=>Object.fromEntries(l.map(k=>[k,o[k]]));S.accts[S.who]=JSON.parse(JSON.stringify({s:pick(S,ACS),x:pick(S.x,ACX)}));
  const b=S.accts[n]||{s:pick(DEF(),ACS),x:{...pick(XDEF(),ACX),nick:n,bio:'',todos:[],seals:[],issNote:'',conn:{},follow:[],moods:[],ag:{...XDEF().ag}}}; // a copy, so two accounts never share an object
- const c=JSON.parse(JSON.stringify({s:b.s,x:b.x}));Object.assign(S,c.s);Object.assign(S.x,{moods:[]},c.x);S.who=n;vLock()}
+ const c=JSON.parse(JSON.stringify({s:b.s,x:b.x}));Object.assign(S,c.s);Object.assign(S.x,{moods:[],formalBody:null},c.x);S.who=n;vLock()}
 function resetAll(){qSound('');if(atOn)atStop();S=DEF();S.arch=ARCH0();S.x=XDEF();S.x.moods=MOODS0();vWipeAll();qm=false;sheet=null;editing=false}
 
 const timeActs={

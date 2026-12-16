@@ -137,7 +137,7 @@ function mxBegin(d){
  d.el.classList.remove('in-push','in-pop','in-fade','in-zoom','enter');d.el.style.animation='none';
  if(d.kind==='back'){const top=S.stack.pop(),p=cur();let html='';try{html=(V[p]||(()=>later(p)))()}finally{S.stack.push(top)}
   // the screen underneath is a still copy; the real one is rendered when the swipe completes
-  const u=d.under=document.createElement('div');u.className='scr leave s-'+p+(IMM.includes(p)?' imm':'')+(hasBar(p)?' hasbar':'')+(/^camera/.test(p)?' full':'')+(p==='photo-note'&&entry(S.cur).img?' top0':'');u.innerHTML=html;trDom(u);u.inert=true;u.setAttribute('aria-hidden','true');
+  const u=d.under=document.createElement('div');u.className='scr leave s-'+p+(IMM.includes(p)?' imm':'')+(hasBar(p)?' hasbar':'')+(/^camera/.test(p)?' full':'')+(p==='photo-note'&&entry(S.cur).img?' top0':'');u.style.cssText=paperFor(p);u.innerHTML=html;trDom(u);u.inert=true;u.setAttribute('aria-hidden','true');
   u.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));d.el.before(u);mapMount(u);u.scrollTop=SCROLLS.get(p)||0;d.el.classList.add('mx-top')}}
 function mxMove(d,v){
  d.pos=Math.max(0,v);

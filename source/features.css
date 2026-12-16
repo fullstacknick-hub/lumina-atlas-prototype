@@ -63,7 +63,7 @@
 .clu.fpn{width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);background:#fff;padding:2.5px;display:block;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 8px 16px -6px rgba(0,0,0,.5)}
 .fpi{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--card2)}
 .fpi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fpn>.num{position:absolute;right:-5px;bottom:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accf);color:#fff;font-size:11px;font-weight:600;line-height:20px;text-align:center;box-shadow:0 0 0 2px #fff}
+.fpn>.num{position:absolute;right:-5px;bottom:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;line-height:20px;text-align:center;box-shadow:0 0 0 2px #fff}
 .fpn[data-n]::before{content:none}
 .fpn[data-n]{box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 0 0 3px #fff,0 0 0 5px color-mix(in srgb,var(--acc) 60%,transparent),0 8px 16px -6px rgba(0,0,0,.5)}
 button.stop{width:100%;text-align:start}

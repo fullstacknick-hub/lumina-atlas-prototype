@@ -41,7 +41,7 @@ const XDEF=()=>({wk:0,calM:10,rpM:10,fold:{},rep:{},cv:{kind:'w',obj:'mag'},pcf:
  fp:'map',fpq:'',locq:'',spot:0,train:0,memo:0,lang:'en',region:'US',wsel:null,len:'Medium',
  share:{ig:true,th:true,long:false,gpx:false},past:[],plan:'annual',faq:0,fb:{s:'Good',t:''},conflict:null,
  nick:'Alex Rivera',bio:'Collecting small light: ginkgo mornings, rainy windows and the long way home.',
- exp:'md',formalBody:null,lifeLink:'pending',proLink:'pending',accounts:['Alex Rivera','Sam'],signup:false,mapSel:'e0',gal:0,lifeTitle:'Rain on the Window',lifeBody:'Drops on the glass merged into tiny streams. Looking through the rain, the streetlamps across the road lit up one by one. I ordered a second latte just to stay.',proTitle:'Evening Jog by the River',proBody:'Ran 6.42 km along Willow River. Crisp air after the rain, legs heavy for the first two kilometres, then easy. Bridge lights came on at 17:40.',inserted:false});
+ exp:'md',formalBody:null,lifeAi:false,lifeLink:'pending',proLink:'pending',accounts:['Alex Rivera','Sam'],signup:false,mapSel:'e0',gal:0,lifeTitle:'Rain on the Window',lifeBody:'Drops on the glass merged into tiny streams. Looking through the rain, the streetlamps across the road lit up one by one. I ordered a second latte just to stay.',proTitle:'Evening Jog by the River',proBody:'Ran 6.42 km along Willow River. Crisp air after the rain, legs heavy for the first two kilometres, then easy. Bridge lights came on at 17:40.',inserted:false});
 S.x=Object.assign(XDEF(),S.x||{});
 S.x.lang=LOLD[S.x.lang]||S.x.lang;S.x.region=ROLD[S.x.region]||S.x.region;if(!LANGS.some(l=>l[0]===S.x.lang))S.x.lang='en';
 S.x.media=[];S.x.rec=false;S.x.chat=[];
@@ -99,7 +99,7 @@ V['map']=()=>{const e=byId(X.mapSel)||S.entries[0];const also=S.entries.filter(x
  <p class="read ${voiceOf(e)}" style="${voiceOf(e)==='ser'?'font-size:19px;':''}margin-top:16px" key="${e.id}">${esc(e.body)}</p>${voiceOf(e)==='gs'?'<p class="lbl" style="margin:8px 0 0">Lumina drafted this from the photo.</p>':''}
  ${also.length?`<div class="sec"><h2>Also here</h2></div><div class="rel">${also.map(x=>`<button data-a="open:${x.id}">${x.img?pf(x.img,'height:104px'):`<div class="txtcard">${esc(x.title)}</div>`}<b>${esc(x.title)}</b><span class="lbl">${x.d}</span></button>`).join('')}</div>`:''}</div>
  <div class="sec"><h2>Nearby notes</h2></div>
- <button class="card" style="width:100%;text-align:start" data-a="go:entry-detail"><div class="mini3" style="margin-top:0">${['night','rain','river'].map(k=>pf(k)).join('')}</div><div class="ser" style="font-size:21px;line-height:1.1;margin-top:10px">The Long Way Home</div><div class="lbl" style="margin-top:3px">Yesterday · Willow River Promenade</div><p class="ser" style="font-size:17px;line-height:1.4;margin:8px 0 0">${esc(FORMAL.assisted[0].trim())}</p></button>`};
+ <button class="card" style="width:100%;text-align:start" data-a="go:entry-detail"><div class="mini3" style="margin-top:0">${['night','rain','river'].map(k=>pf(k)).join('')}</div><div class="ser" style="font-size:21px;line-height:1.1;margin-top:10px">The Long Way Home</div><div class="lbl" style="margin-top:3px">Yesterday · Willow River Promenade</div><p style="font-size:17px;line-height:1.4;margin:8px 0 0"><span class="${X.formalBody===null&&S.draftMode==='auto'?'gs':'ser'}">${esc(firstS(formalBody()))}</span></p></button>`};
 
 /* ---------- P05 Calendar ---------- */
 const NOV=Array.from({length:42},(_,i)=>{const d=i-5;return d});

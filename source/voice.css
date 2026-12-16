@@ -150,7 +150,7 @@
 
 /* ---------- P95 postcard: a suggestion on the card and in the field, until you type ---------- */
 .pcm .gs{font:400 14px/1.45 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none;letter-spacing:0;text-decoration-color:rgba(33,32,28,.4)}
-.ink.gsi{font:400 16px/1.5 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none}
+:is(.ink,.ed).gsi{font:400 16px/1.5 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none}
 .pcs button,.pcs .pf{border-radius:var(--rp)!important}
 
 /* ---------- P96 issue: the wide serif needs a smaller masthead ---------- */

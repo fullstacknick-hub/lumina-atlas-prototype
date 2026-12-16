@@ -443,7 +443,7 @@ img.lz.ok{filter:none;transform:none}
 .chart rect[data-a]{transition:opacity .3s,fill .3s}
 .enter .spk polyline{animation:wipe 1s var(--out) both .15s}
 .enter .tiles2 circle{animation:fadeIn .4s ease both 1.2s}
-@keyframes@keyframes draw{from{stroke-dashoffset:1}}@keyframes wipe{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px -4px -4px 0)}}
+@keyframes draw{from{stroke-dashoffset:1}}@keyframes wipe{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px -4px -4px 0)}}
 .enter .ring .rg{animation:ringin 1.3s var(--out) both .3s}
 @keyframes ringin{from{stroke-dasharray:0 200}}
 .enter .zones>*{transform-origin:0 50%;animation:growx .9s var(--out) both;animation-delay:calc(var(--i,0) * 70ms + 200ms)}
@@ -555,7 +555,7 @@ const pf=(k,style='',cls='',sz='s')=>`<div class="pf ${cls}" style="${style}">${
 const E0=[
 ['Nov 15','Sun','08:32','Autumn Moves Slowly','ginkgo',['Walks'],'North Park · Ginkgo Walk','Sunlight filtered through the ginkgo trees and landed right at my feet. I only meant to cut through the park, yet ended up walking this path twice.',['ginkgo','morning','park'],'9°C · clear'],
 ['Nov 15','Sun','08:02','Ten Minutes Waiting for the Bus',null,['Thoughts'],'Linden District · Stop 14','Skipped headphones today. A kid beside me recited multiplication tables the whole way, then right at seven times eight is fifty-six turned to ask Mom why the bus still wasn\'t here.',['commute','overheard'],'8°C · clear'],
-['Nov 14','Sat','18:10','The Long Way Home','night',['Walks','Night','Rain'],'Willow River Promenade','The rain had just stopped, so I detoured along the river before heading home. When the streetlights flickered on, the water filled with scattered light.',['river','after rain','dusk'],'11°C · wet'],
+['Nov 14','Sat','18:10','The Long Way Home','night',['Walks','Night','Rain'],'Willow River Promenade','Rain stopped right as I left, so I took the river path instead of the bus. The streetlights came on one after another, and the water held every one of them. Home an hour late, not sorry.',['river','after rain','dusk'],'11°C · wet'],
 ['Nov 13','Fri','16:40','Rain on the Window','rain',['Rain'],'Southgate Lane · Corner Café','Drops on the glass merged into tiny streams. Looking through the rain, the streetlamps across the road lit up one by one.',['café','rain'],'10°C · rain'],
 ['Nov 12','Thu','18:36','A Slow Letter',null,['Thoughts'],'Home','Wrote a letter to Grandma. Halfway through, I realized how long it had been since I last wrote her name by hand.',['letters','family'],'12°C · cloudy'],
 ['Nov 12','Thu','09:16','Morning, Kept for Myself','coffee',['Food'],'Old Town Café','The coffee is still steaming, and sunlight is inching across the table toward the cup. I want to sit here a little longer today.',['coffee','slow morning'],'10°C · sun'],
@@ -591,7 +591,7 @@ let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)||'null')||{})
 // saved before 2.9, when every sample journal was marked as a draft
 if(!S.voices){S.entries.forEach(e=>{if(/^e[1-9]\d*$/.test(e.id)&&e.src==='ai')e.src='user'});S.voices=1}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}; // false when storage is full
-let qm=false,editing=false,sheet=null,flash=false,playing=false;
+let qm=false,editing=false,editText=null,sheet=null,flash=false,playing=false;
 
 const ph=document.getElementById('ph');
 const cur=()=>S.stack[S.stack.length-1];
@@ -611,6 +611,7 @@ const readTone=k=>new Promise(r=>{const p=PH[k],i=new Image;if(!p||!p.q)return r
   const av=t=>lch(t.slice(0,3).map(v=>v/t[3])),[l,ch,hu]=av(all);const[,lc,lh]=av(sky);TONE[k]={h:lh,c:lc,s:rows.map(t=>{const[a,b,e]=av(t);return `oklch(${a.toFixed(3)} ${Math.min(.16,b*1.15).toFixed(3)} ${e.toFixed(0)})`}),d:`oklch(${Math.max(.5,Math.min(.68,l)).toFixed(3)} ${Math.max(.05,Math.min(.17,ch*1.5)).toFixed(3)} ${hu.toFixed(0)})`}}catch(_){}r()};i.src=p.q});
 // the page a photo sits on takes a little of its light. Lightness is fixed, so the text keeps its contrast
 const paperOf=k=>{const t=TONE[k],dk=ph.classList.contains('dark');return t?`--bg:oklch(${dk?.16:.978} ${Math.min(dk?.022:.014,t.c*.34).toFixed(4)} ${t.h.toFixed(0)});--card:oklch(${dk?.24:.938} ${Math.min(dk?.026:.02,t.c*.4).toFixed(4)} ${t.h.toFixed(0)})`:''};
+const paperFor=s=>s==='photo-note'&&entry(S.cur).img?paperOf(entry(S.cur).img):s==='entry-detail'?paperOf('night'):'';
 const lightOf=k=>TONE[k]?`linear-gradient(${TONE[k].s.map((c,i)=>`${c} ${i*25}%`).join(',')})`:'var(--card2)';
 const dotOf=k=>TONE[k]?TONE[k].d:'var(--acc)';
 // the days of a period side by side, each a slice of that day's photograph. A day of words is paper, a quiet day a hairline
@@ -619,7 +620,7 @@ const lightStrip=(days,es,lab)=>`<div class="lstrip" role="img" aria-label="${es
 const draftNote=t=>`<div class="dnote"><span class="sp">${t}</span><button class="lnk" data-a="keepdraft">Keep it as mine</button></div>`;
 const FORMAL={assisted:['Rain stopped right as I left, so I took the river path instead of the bus. ','When the streetlights flickered on, the water filled with scattered light.'],auto:['','The rain had just stopped, so I detoured along the river before heading home. When the streetlights flickered on, the water filled with scattered light.']};
 const formalBody=()=>X.formalBody??FORMAL[S.draftMode].join('');
-const editBox=t=>`<textarea class="ed" id="edt" aria-label="Journal text">${esc(t)}</textarea><div class="row" style="margin-top:10px"><button class="btn line" data-a="cancel">Cancel</button><button class="btn" data-a="saveedit">Save changes</button></div>`;
+const editBox=t=>`<textarea class="ed" id="edt" aria-label="Journal text">${esc(editText??t)}</textarea><div class="row" style="margin-top:10px"><button class="btn line" data-a="cancel">Cancel</button><button class="btn" data-a="saveedit">Save changes</button></div>`;
 const backbar=(right='',label='Back')=>`<div class="bar"><button class="back" data-a="back">${ic('left')}${label}</button><span class="sp"></span>${right}</div>`;
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function toast(m){const t=ph.querySelector('.toast');if(!t)return;const was=t.classList.contains('on');t.textContent=m;t.classList.add('on');if(was)fxPlay(t,'bump');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
@@ -782,9 +783,10 @@ V['organize']=()=>`${backbar(`<span class="lbl">Draft saved 18:44</span>`)}
   :S.link==='confirmed'?`<div class="row">${ic('link')}<div class="sp"><b>Linked to Old Town Walk</b><div class="xs" style="opacity:.8">Confirmed by you at 18:44</div></div><button class="lnk" style="color:inherit" data-a="link:pending">Undo</button></div>`
   :`<div class="row sub sm">${ic('x','style="width:16px;height:16px"')}<span class="sp">Dismissed. You can still link it from the entry later.</span><button class="lnk" data-a="link:pending">Undo</button></div>`}
  </div>
- <div class="sec"><h2>The words</h2><div class="seg" style="width:172px">${['assisted','auto'].map(m=>`<button class="${S.draftMode===m?'on':''}" data-a="dm:${m}">${m==='assisted'?'Assisted':'Auto'}</button>`).join('')}</div></div>
+ ${X.formalBody!==null?`<div class="sec"><h2>The words</h2><button class="lnk" data-a="freshdraft">Use Lumina’s draft instead</button></div>
+ <div class="read" style="margin-top:4px">${esc(X.formalBody)}</div>`:`<div class="sec"><h2>The words</h2><div class="seg" style="width:172px">${['assisted','auto'].map(m=>`<button class="${S.draftMode===m?'on':''}" data-a="dm:${m}">${m==='assisted'?'Assisted':'Auto'}</button>`).join('')}</div></div>
  <div class="read" style="margin-top:4px">${esc(FORMAL[S.draftMode][0])}<span class="gs">${esc(FORMAL[S.draftMode][1])}</span></div>
- <div class="xs sub" style="margin-top:12px">${S.draftMode==='assisted'?'Your sentence is kept word for word. The underlined part is Lumina’s, until you make it yours.':'Lumina wrote all of this from what you gathered. It stays underlined until you make it yours.'}</div>
+ <div class="xs sub" style="margin-top:12px">${S.draftMode==='assisted'?'Your sentence is kept word for word. The underlined part is Lumina’s, until you make it yours.':'Lumina wrote all of this from what you gathered. It stays underlined until you make it yours.'}</div>`}
  <button class="btn" style="margin-top:18px" data-a="saveentry">Save as entry</button>
  <div class="row" style="justify-content:center;gap:20px;margin-top:6px"><button class="lnk" style="color:var(--sub)" data-a="go:media">Save assets only</button><button class="lnk" style="color:var(--sub)" data-a="go:entry-detail">Preview first</button></div>`;
 
@@ -879,7 +881,7 @@ V['camera-pro']=()=>`<div class="vf"><div class="bgv" style="transform:scale(${z
 V['writing-model']=()=>`${S.stack.length>1?backbar():'<div style="height:8px"></div>'}<h1 style="margin-top:6px">Writing &amp; models</h1><div class="sub sm" style="margin-top:4px">How Lumina drafts, and where that happens.</div>
  <div class="card" style="margin-top:18px">
   <div class="tone">${Object.keys(TONES).map(t=>`<button class="${S.tone===t?'on':''}" data-a="tone:${t}">${t}</button>`).join('')}</div>
-  <div class="preview">${esc(TONES[S.tone])}</div>
+  <div class="preview gs">${esc(TONES[S.tone])}</div>
   <div class="row" style="margin-top:14px"><span class="lbl">${S.gen==='gemma'?'Gemma 3 · on device':'Gemini 2.5 Flash · cloud'}</span><span class="sp"></span><button class="btn sm" data-a="savedraft">Save draft</button></div>
  </div>
  <div class="glabel">Models &amp; inference</div>
@@ -957,7 +959,7 @@ V['appearance']=()=>`${backbar()}<h1 style="margin-top:8px">Appearance</h1>
  <div class="glabel">Appearance</div>
  <div class="seg">${[['light','Light','sun'],['dark','Dark','moon'],['system','System','phone']].map(([k,l,i])=>`<button class="${S.scheme===k?'on':''}" style="min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px" data-a="scheme:${k}">${ic(i,'style="width:16px;height:16px"')}${l}</button>`).join('')}</div>
  <div class="glabel">Accent</div>
- <div class="sw">${ACC.map((a,i)=>`<button class="${S.acc===i?'on':''}" data-a="acc:${i}" aria-pressed="${S.acc===i}"><span class="dot" style="background:${a[1]}">${S.acc===i?ic('check','style="width:16px;height:16px;stroke-width:2.2"'):''}</span>${a[0]}<small>${a[1]}</small></button>`).join('')}</div>
+ <div class="sw">${ACC.map((a,i)=>`<button class="${S.acc===i?'on':''}" data-a="acc:${i}" aria-pressed="${S.acc===i}"><span class="dot" style="background:${a[1]}">${S.acc===i?ic('check','style="width:16px;height:16px;stroke-width:2.2"'):''}</span>${a[0]}</button>`).join('')}</div>
  <p class="sub sm" style="margin:16px 0">Applies at once, in both modes. System follows your device. Accent text uses its own light and dark shade so it stays readable.</p>
  <button class="btn line" data-a="resettheme">Reset to default</button>`;
 
@@ -980,7 +982,7 @@ const SCROLLS=new Map(); // where each screen was left, so going back returns th
 function applyTheme(){const dark=S.scheme==='dark'||(S.scheme==='system'&&sysDark());const a=ACC[S.acc];
  ph.classList.toggle('dark',dark);ph.style.setProperty('--acc',a[1]);ph.style.setProperty('--acci',dark?a[3]:a[2]);document.documentElement.style.setProperty('--acc',a[1]);[ph,document.documentElement].forEach(n=>n.style.setProperty('--accf',`color-mix(in oklab,${a[1]} 40%,${a[2]})`))}
 function render(nav){
- applyTheme();applyLang();
+ applyTheme();applyLang();if(!editing)editText=null; // what is being typed survives a redraw, and goes when editing ends
  const s=S.signedIn?cur():'signin';
  const old=ph.querySelector('.scr:not(.leave)');const cut=dir==='cut',oldTop=old?old.scrollTop:0;if(nav&&old)SCROLLS.set(lastScreen,oldTop);
  const st=!nav&&old&&lastScreen===s?oldTop:nav&&(cut||keepTop)&&lastScreen!==s?SCROLLS.get(s)||0:0;keepTop=false;
@@ -991,7 +993,7 @@ function render(nav){
  const snap=prevKids?mxMeasure(old):null,strips=prevKids?mxStrips(old):null;
  const wasNav=ph.querySelector(':scope>.nav:not(.fx-ghost)'),wasFab=ph.querySelector(':scope>.fab:not(.fx-ghost)'),arrive=nav&&!RM();
  const cam=s==='camera-life'||s==='camera-pro';
- const heroTop=s==='photo-note'&&entry(S.cur).img,imm=IMM.includes(s),dusk=imm&&s!=='agent',paper=heroTop?paperOf(heroTop):s==='entry-detail'?paperOf('night'):'';qLeave(s);
+ const heroTop=s==='photo-note'&&entry(S.cur).img,imm=IMM.includes(s),dusk=imm&&s!=='agent',paper=paperFor(s);qLeave(s);
  const body=(V[s]||(()=>later(s)))();if(s==='issue'&&nav)issP=0;
  const bar=S.signedIn&&hasBar(s)?`<nav class="nav ${arrive&&!wasNav?'mx-in':''}" aria-label="${S.mode==='pro'?'Pro':'Lifestyle'} tabs"><i class="ind"></i>${BAR[S.mode].slice(0,2).map(b=>tabBtn(b,s)).join('')}${S.mode==='pro'?`<button class="agb" data-a="go:agent" aria-label="Lumen, your personal agent${agNew()?', has something to show you':''}">${orb(56)}</button>`:`<button class="shut" data-a="go:camera-life" aria-label="Open camera">${LENS_BTN}</button>`}${BAR[S.mode].slice(2).map(b=>tabBtn(b,s)).join('')}</nav>`:'';
  if(!/^vault/.test(s))vLock(); // leaving the vault locks it
@@ -1190,16 +1192,17 @@ const A={
   S.entries.unshift(e);S.cur=id;S.lastShot=k;flash=true;S.stack.pop();S.stack.push('photo-note');save();render(true);
   setTimeout(()=>toast(S.auto?'Saved. Lumina drafted a few words':'Saved the photo only. Auto-write is off'),380)},
  fav:()=>{const e=entry(S.cur);e.fav=!e.fav;save();render();toast(e.fav?'Added to Favorites':'Removed from Favorites')},
- edit:()=>{editing=!editing;render()},
+ edit:()=>{editing=!editing;editText=null;render()},
  cancel:()=>{editing=false;render()},
  saveedit:()=>{const v=document.getElementById('edt').value.trim(),formal=cur()==='entry-detail',e=entry(S.cur),changed=v!==(formal?formalBody():e.body);if(changed){if(formal)X.formalBody=v;else{e.body=v;e.edited=true}}editing=false;save();render();if(changed)toast('Saved in your words')},
  // the draft is taken as it is: nothing changes but whose it is, and so its typeface
+ freshdraft:()=>{X.formalBody=null;save();render()},
  keepdraft:()=>{if(cur()==='entry-detail')X.formalBody=formalBody();else entry(S.cur).src='user';save();render();fxPlay(ph.querySelector('.scr:not(.leave) .read'),'fx-voice')},
  voice:a=>{if(a==='retry'){S.voice='retrying';render();clearTimeout(vt);vt=setTimeout(()=>{S.voice='done';save();if(['capture-hub','organize','entry-detail'].includes(cur()))render();toast('Transcribed on device')},1800)}else if(a==='skip'){S.voice='skipped';save();render()}else{S.voice='failed';save();render()}},
  draftleave:()=>{toast('Draft saved. Assets stay on this device');setTimeout(()=>{S.stack=[root()];save();render(true)},800)},
  link:v=>{S.link=v;save();render();if(v==='confirmed')toast('Linked to Old Town Walk')},
  dm:m=>{S.draftMode=m;save();render()},
- saveentry:()=>{X.formalBody=null;S.stack=[root(),'entry-detail'];save();render(true);toast('Saved as an entry, on this device first')},
+ saveentry:()=>{S.stack=[root(),'entry-detail'];save();render(true);toast('Saved as an entry, on this device first')},
  sync:()=>{S.synced=true;save();render();toast('Synced with end-to-end encryption')},
  winf:a=>{if(a==='remove'){S.weather={state:'removed',text:S.weather.text,prev:{state:S.weather.state,text:S.weather.text}};toast('Inference removed')}else if(a==='restore'){S.weather=S.weather.prev||{state:'ai',text:'Rain just stopped'}}else{S.weather={state:'ai',text:'Rain just stopped'};toast('Using the AI suggestion again')}save();render()},
  correct:()=>{const v=document.getElementById('wx').value.trim();if(!v){nope('wx');toast('Type a value, or cancel to keep it');return}S.weather={state:'user',text:v};S.stack.pop();save();render(true);toast('Updated everywhere')},
@@ -1234,7 +1237,7 @@ ph.addEventListener('click',e=>{
  // actions that don't re-render (toasts, file pickers, copy) still answer the press
  if(lastAct&&t.isConnected)fxPlay(t,'fx-act');lastAct=null;
 });
-ph.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;save();fxPatch(document.getElementById('feed'),feed())}if(e.target.id==='wx'){document.getElementById('after').textContent=e.target.value}});
+ph.addEventListener('input',e=>{if(e.target.id==='edt')editText=e.target.value;if(e.target.id==='q'){S.q=e.target.value;save();fxPatch(document.getElementById('feed'),feed())}if(e.target.id==='wx'){document.getElementById('after').textContent=e.target.value}});
 ph.addEventListener('change',e=>{if(e.target.id==='file'&&e.target.files[0]){const url=URL.createObjectURL(e.target.files[0]);const id='u'+Date.now();PH['u_'+id]={src:url,alt:'Imported photo'};
  S.entries.unshift({id,d:'Nov 15',dw:'Sun',t:'09:02',title:'Imported photo',img:'u_'+id,cats:['Thoughts'],loc:'Imported · place unknown',body:'',tags:['imported'],wx:'—',edited:false,fav:false,src:'photo',n:S.entries.length+1});S.cur=id;go('photo-note');toast('Imported for this session only')}});
 ph.addEventListener('keydown',e=>{if(e.target.id==='chart'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();const n=series().v.length;S.sel=Math.max(0,Math.min(n-1,S.sel+(e.key==='ArrowRight'?1:-1)));save();render();document.getElementById('chart').focus({preventScroll:true})}

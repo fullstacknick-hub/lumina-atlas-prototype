@@ -12,12 +12,13 @@ foreach ($l in (Read-Src 'lang-data.js') -split "`n") {
  elseif ($l -match "^'.*\|") { $c = $l.Split('|').Count; if ($n -eq 1) { $want += $c } elseif ($c -ne $want[$at]) { throw "lang-data.js: $name group $($at + 1) has $c entries, expected $($want[$at])" }; $at++ }
 }
 
-# lang/*.txt: one topic per file, English first, then one line per language with the same number of entries
-$langs = $null
+# lang/*.txt: one topic per file, English first, then one line per language with the same number of entries.
+# New files need en, zh-Hans, zh-Hant and ja; the other 16 languages are optional and fall back to English
+$need = 'en','zh-Hans','zh-Hant','ja'
 $tx = foreach ($f in (Get-ChildItem (Join-Path $PSScriptRoot 'lang') -Filter *.txt | Sort-Object Name)) {
  $L = @([IO.File]::ReadAllText($f.FullName, $enc).Trim() -split "\r?\n"); $c = $L[0].Split('|').Count; $h = [regex]::Matches($L[0], '#').Count
- $ids = ($L | ForEach-Object { $_.Split('|')[0] }) -join ','; if (-not $langs) { $langs = $ids }
- if ($ids -ne $langs -or $L.Count -ne 20) { throw "lang/$($f.Name): languages are $ids" }
+ $ids = @($L | ForEach-Object { $_.Split('|')[0] }); $miss = @($need | Where-Object { $ids -cnotcontains $_ })
+ if ($miss.Count -or $ids[0] -ne 'en' -or @($ids | Select-Object -Unique).Count -ne $ids.Count) { throw "lang/$($f.Name): missing $($miss -join ', '), or a language is listed twice" }
  foreach ($x in $L) { if ($x.Split('|').Count -ne $c -or [regex]::Matches($x, '#').Count -ne $h) { throw "lang/$($f.Name): $($x.Split('|')[0]) does not match the English line" } }
  '`' + (($L -join "`n").Replace('\', '\\').Replace('`', '\`').Replace('${', '\${')) + '`'
 }

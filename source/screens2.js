@@ -4,7 +4,7 @@ V['editor-life']=()=>`${backbar(`<button class="lnk" data-a="sharelife">${ic('sh
  <input class="ttlin ${ttlGs()?'gs':''}" id="lt" value="${esc(X.lifeTitle)}" aria-label="Title" oninput="this.classList.remove('gs')">
  <div class="metaln">${ic('pin','style="width:14px;height:14px"')}Southgate Lane · Corner Café <span class="faint num">±3m</span></div>
  <div class="metaln">${ic('clock','style="width:14px;height:14px"')}<span class="num">Fri, Nov 13, 16:40</span></div>
- <textarea class="ed" id="lb" aria-label="Body" style="min-height:170px">${esc(X.lifeBody)}</textarea>
+ <textarea class="ed ${X.lifeAi?'gsi':''}" id="lb" aria-label="Body" style="min-height:170px">${esc(X.lifeBody)}</textarea>${X.lifeAi?'<div class="lbl" id="lbai" style="margin-top:6px">Lumina’s draft</div>':''}
  <div class="row" style="gap:8px;margin-top:10px">${['Rewrite warmer','Make shorter','Add the weather'].map(t=>`<button class="chip2" data-a="rew:${t}">${t}</button>`).join('')}</div>
  <div class="row" style="margin-top:16px;flex-wrap:wrap;gap:6px">${X.tags.life.map(t=>`<span class="pv nt">#${esc(t)}</span>`).join('')}<button class="lnk" data-a="tagsfor:life">${ic('tag','style="width:14px;height:14px"')} Manage tags</button></div>
  <div class="sec"><h2>Suggested link</h2></div>

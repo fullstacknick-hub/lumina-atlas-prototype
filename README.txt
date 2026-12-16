@@ -1,4 +1,4 @@
-LUMINA ATLAS · Interactive prototype (all 115 screens) · v2.9.0
+LUMINA ATLAS · Interactive prototype (all 115 screens) · v3.0.0
 ==============================================================
 
 HOW TO OPEN
@@ -17,6 +17,16 @@ WHAT'S IN THIS FOLDER
                  has the same layout as the original project to rebuild.
                  Without Python, run "source\build.ps1" in PowerShell: it
                  rebuilds index.html in place.
+
+NEW IN 3.0
+  Large type     Small text is gone from every screen: no subtitles, hints,
+                 footnotes, tags or badges. What is left is set larger.
+  Icons          All redrawn by one hand: an outline and one finer detail.
+                 The icon you choose draws itself.
+  Charts         Smoother lines and cleaner bars. Run a finger along a chart
+                 to read each day. The Light index shows the hours of daylight.
+  Depth          On a journal page the photo sinks as you scroll.
+  Languages      Most of the interface is now in Chinese and Japanese.
 
 NEW IN 2.9
   Three voices   The typeface now tells you who is speaking. Monospace is what

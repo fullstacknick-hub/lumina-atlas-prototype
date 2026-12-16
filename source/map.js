@@ -270,4 +270,4 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 
 /* ---------- small still maps ---------- */
 const miniMap=e=>{const k=placeKey(e.loc);if(!k)return `<div class="minimap none"><span class="sub sm">No location was saved with this entry.</span></div>`;const hid=k==='home'&&S.priv.home;
- return `<div class="minimap cmap" data-map="mini" data-p="${k}"><canvas class="mb" aria-hidden="true"></canvas>${hid?'':`<span class="mdot"></span>`}<span class="lbl mcap">${hid?'HOME AREA · EXACT SPOT HIDDEN':'SAMPLE MAP · ±3 M'}</span></div>`};
+ return `<div class="minimap cmap" data-map="mini" data-p="${k}"><canvas class="mb" aria-hidden="true"></canvas>${hid?'':`<span class="mdot"></span>`}${hid?'<span class="lbl mcap">Home area</span>':''}</div>`};

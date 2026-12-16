@@ -23,7 +23,7 @@ const agNew=()=>agPending().length>0;
 let agFix='';
 // what Lumen says is the app's type; anything it quotes from your notes keeps your serif, unless the line was Lumina's own draft
 const agQt=s=>esc(s).replace(/“([^”]*)”/g,(q,t)=>S.entries.some(e=>voiceOf(e)==='gs'&&esc(e.body).includes(t.replace(/…$/,'')))?q:`<span class="ser">${q}</span>`);
-const evs=l=>`<div class="evs">${l.filter(Boolean).map(e=>`<button data-a="open:${e.id}">${e.img?pf(e.img):tNote(e)}<span><b class="ser">${esc(e.title)}</b><small>${e.d}</small></span></button>`).join('')}</div>`;
+const evs=l=>`<div class="evs">${l.filter(Boolean).map(e=>`<button data-a="open:${e.id}">${e.img?pf(e.img):tNote(e)}<span><b class="ser">${esc(e.title)}</b></span></button>`).join('')}</div>`;
 
 /* ---------- P101: a room of its own, with three parts: Today, Talk, Memory ----------
    No tab bar. The cross at the top left always leaves; the screen opens out of the light in the bar and closes back into it. */
@@ -35,7 +35,7 @@ const agTop=t=>`<header class="agt"><button class="agx" data-a="agclose" aria-la
 const agComposer=ph0=>`<form class="agcomp" data-f="agsend"><input id="agin" placeholder="${ph0}" autocomplete="off" maxlength="200" aria-label="Message Lumen"><button class="agsend" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11.200l6-6 6 6"/></svg></button></form>`;
 // an insight is laid out around its own evidence: the photos and notes it was counted from
 const agCard=(o,i)=>{const v=obsOf(o);if(!v)return '';const l=v.ev.filter(Boolean),uniq=l.filter((e,j)=>!e.img||l.findIndex(x=>x.img===e.img)===j),main=uniq.find(e=>e.img),rest=uniq.filter(e=>e!==main).slice(0,2),open=agFix===o.k;
- return `<article class="ins" data-k="${o.k}" style="--i:${i}"><div class="insp ${rest.length?'':'solo'}">${[main,...rest].filter(Boolean).map((e,j)=>`<button class="${e.img?'':'w'}" data-a="open:${e.id}" aria-label="Open ${esc(e.title)}">${e.img?im(e.img,'',j?'s':'l'):`<span class="ser">${esc(firstS(e.body,86))}</span>`}<small>${e.d}</small></button>`).join('')}${l.length>3?`<span class="insn">${l.length} notes</span>`:''}</div>
+ return `<article class="ins" data-k="${o.k}" style="--i:${i}"><div class="insp ${rest.length?'':'solo'}">${[main,...rest].filter(Boolean).map((e,j)=>`<button class="${e.img?'':'w'}" data-a="open:${e.id}" aria-label="Open ${esc(e.title)}">${e.img?im(e.img,'',j?'s':'l'):`<span class="ser">${esc(firstS(e.body,86))}</span>`}</button>`).join('')}</div>
  <div class="insb"><h2><span class="gs">${v.t}</span></h2><p>${agQt(v.d)}</p>
  ${open?`<form class="agfx" data-f="agfix" data-k="${o.k}"><label class="lbl" for="agfx">What is closer to the truth?</label><textarea class="ink" id="agfx" rows="2" maxlength="160" placeholder="In your own words"></textarea><div class="row" style="margin-top:8px;gap:8px"><button type="button" class="btn sm line" data-a="agfixx">Cancel</button><button class="btn sm" type="submit">Remember this</button></div></form>`
  :`<button class="insm" data-a="agmore:${o.k}">What might it mean?${ic('right')}</button><div class="agr"><button class="k" data-a="agkeep:${o.k}">${ic('check')}Keep</button><button data-a="agwrong:${o.k}">Not quite</button><button data-a="aggo:${o.k}">Let it go</button></div>`}</div></article>`};
@@ -47,17 +47,17 @@ const agToday=()=>{const p=agPending(),n=agE().length,off=agOff();
  ${p.length?`<div class="hscr insd" id="insd" aria-label="Things Lumen noticed">${p.map(agCard).join('')}</div><div class="insx" aria-hidden="true">${p.length>1?p.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):''}</div>`
  :`<div class="aghush">${off?`<p>Turn on your journal and I will look for things worth mentioning.</p><button class="btn sm" data-a="go:agent-bounds">Choose sources</button>`:`<p>I will speak when something connects. Until then, ask me anything about your own notes.</p>`}</div>`}
  <div class="agsec"><h2 class="ser">Ask your own notes</h2></div>${agAsk()}
- <p class="lbl agn">Counted from the notes on this page. No AI model is connected.</p>`};
+`};
 
 const agTalk=()=>{const c=X.ag.chat,busy=agBusy();
- if(!c.length)return `<section class="agp talk">${orb(112)}<h1>Ask me about<br>your own notes.</h1><p>A place, a person, a kind of day. I answer with the entries I used, or say I found nothing.</p></section>${agAsk()}`;
- return `<div class="agc" id="agc" role="log" aria-live="polite">${c.map((m,i)=>m.r==='me'?`<div class="agme" style="--i:${i%4}">${esc(m.t)}</div>`:`<div class="agai" style="--i:${i%4}"><p class="bub ai">${agQt(m.t)}</p>${m.ev&&m.ev.length?`<div class="hscr agev">${m.ev.map(byId).filter(Boolean).map(e=>`<button data-a="open:${e.id}">${e.img?pf(e.img):`<span class="w ser">${esc(firstS(e.body,80))}</span>`}<b class="ser">${esc(e.title)}</b><small>${e.d}</small></button>`).join('')}</div>`:''}${m.act?`<button class="insm" data-a="${m.act[0]}">${m.act[1]}${ic('right')}</button>`:''}</div>`).join('')}${busy?`<div class="agthink">${orb(38,{think:1})}<span>Reading back…</span></div>`:`<div class="agrest">${orb(38)}<button class="lnk" data-a="agfresh">Start over</button></div>`}</div>`};
+ if(!c.length)return `<section class="agp talk">${orb(112)}<h1>Ask me about<br>your own notes.</h1></section>${agAsk()}`;
+ return `<div class="agc" id="agc" role="log" aria-live="polite">${c.map((m,i)=>m.r==='me'?`<div class="agme" style="--i:${i%4}">${esc(m.t)}</div>`:`<div class="agai" style="--i:${i%4}"><p class="bub ai">${agQt(m.t)}</p>${m.ev&&m.ev.length?`<div class="hscr agev">${m.ev.map(byId).filter(Boolean).map(e=>`<button data-a="open:${e.id}">${e.img?pf(e.img):`<span class="w ser">${esc(firstS(e.body,80))}</span>`}<b class="ser">${esc(e.title)}</b></button>`).join('')}</div>`:''}${m.act?`<button class="insm" data-a="${m.act[0]}">${m.act[1]}${ic('right')}</button>`:''}</div>`).join('')}${busy?`<div class="agthink">${orb(38,{think:1})}<span>Reading back…</span></div>`:`<div class="agrest">${orb(38)}<button class="lnk" data-a="agfresh">Start over</button></div>`}</div>`};
 
 const agMemory=()=>{const A0=X.ag,es=agE(),kept=OBS.filter(q=>A0.kept.includes(q.k)||A0.fix[q.k]);
- return `<section class="agmh"><h1>What I hold on to</h1><p>Only what you confirmed. The rest is counted fresh each time you ask.</p></section>
- ${kept.length?`<div class="agk">${kept.map((q,i)=>{const fx=A0.fix[q.k],ob=obsOf(q),w=fx||(ob||{}).t||q.n,ev=ob?ob.ev.filter(e=>e&&e.img).slice(0,3):[];return `<article style="--i:${i}">${ev.length?tPrint(ev.map(e=>e.img)):tNote(w)}<div class="sp"><p class="ser">${esc(w)}</p></div><button class="icb" data-a="agforget:${q.k}" aria-label="Forget this">${ic('x')}</button></article>`}).join('')}</div>`:`<button class="agnone" data-a="agtab:today">${orb(48)}<span><b>Nothing yet</b><small>Keep something from Today and it will stay here.</small></span></button>`}
+ return `<section class="agmh"><h1>What I hold on to</h1></section>
+ ${kept.length?`<div class="agk">${kept.map((q,i)=>{const fx=A0.fix[q.k],ob=obsOf(q),w=fx||(ob||{}).t||q.n,ev=ob?ob.ev.filter(e=>e&&e.img).slice(0,3):[];return `<article style="--i:${i}">${ev.length?tPrint(ev.map(e=>e.img)):tNote(w)}<div class="sp"><p class="ser">${esc(w)}</p></div><button class="icb" data-a="agforget:${q.k}" aria-label="Forget this">${ic('x')}</button></article>`}).join('')}</div>`:`<button class="agnone" data-a="agtab:today">${orb(48)}<b>Nothing yet</b></button>`}
  <div class="agsec"><h2 class="ser">Your months</h2></div>
- ${[10,9,8].map(m=>{const l=es.filter(e=>dateOf(e).getMonth()===m);if(!l.length)return '';const pl=tally(l,e=>placeOf(e).replace(/^Home .*/,'Home'))[0],by=l.slice().sort((a,b)=>words(b.body)-words(a.body)),ls=by[0],pic=l.filter(e=>e.img);return `<section class="agm"><button class="agmc" data-a="reportm:${m}" aria-label="${MONL[m]} report">${im(pic.length?REPX['m'+m].img:'river','','l')}<span><b class="ser">${MONL[m]}</b><small>${plural(l.length,'note')}${agSrc('places')?` · ${pl[0]==='Home'?'mostly at home':'mostly '+esc(pl[0])}`:''}</small></span></button><p class="ser">“${esc(firstS(ls.body,110))}”</p><div class="lbl">${ls.d} · where you said the most</div>${evs(by.slice(1,5))}</section>`}).join('')||'<p class="sub" style="padding:0 24px">Turn on your journal to see your months.</p>'}`};
+ ${[10,9,8].map(m=>{const l=es.filter(e=>dateOf(e).getMonth()===m);if(!l.length)return '';const by=l.slice().sort((a,b)=>words(b.body)-words(a.body)),ls=by[0],pic=l.filter(e=>e.img);return `<section class="agm"><button class="agmc" data-a="reportm:${m}" aria-label="${MONL[m]} report">${im(pic.length?REPX['m'+m].img:'river','','l')}<span><b class="ser">${MONL[m]}</b></span></button><p class="ser">“${esc(firstS(ls.body,110))}”</p>${evs(by.slice(1,5))}</section>`}).join('')||'<p class="sub" style="padding:0 24px">Turn on your journal to see your months.</p>'}`};
 V['agent']=()=>{const t=X.ag.tab==='chron'||X.ag.tab==='talk'?X.ag.tab:'today';
  return `<div class="aga" aria-hidden="true"></div>${agTop(t)}<main class="agb0 t-${t}">${t==='talk'?agTalk():t==='chron'?agMemory():agToday()}</main>${t==='chron'?'':agComposer(t==='talk'&&X.ag.chat.length?'Ask something else':'Ask about your notes')}`};
 // the dots under the deck follow the card in view
@@ -65,14 +65,14 @@ const agDeck=sc=>{const d=sc.querySelector('#insd'),x=sc.querySelector('.insx');
 
 /* ---------- P102 ---------- */
 const agThumb={journal:()=>tNote(S.entries.find(e=>e.body)||'Today'),history:()=>tPrint(['library','pier']),photos:()=>tPrint(['ginkgo','night','coffee']),places:()=>tMap('prom'),workouts:()=>tRoute(0),health:()=>tPulse()};
-V['agent-bounds']=()=>`${H('What Lumen can read','Switch a source off and it stops counting at once, including in what it already noticed.')}
- <div class="list tobl" style="margin-top:16px">${AGS.map(([k,t,d])=>`<div class="li ${agSrc(k)?'':'offs'}">${agThumb[k]()}<div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div>${tg(agSrc(k),'agsrc:'+k,t)}</div>`).join('')}</div>
+V['agent-bounds']=()=>`${H('What Lumen can read')}
+ <div class="list tobl" style="margin-top:16px">${AGS.map(([k,t,d])=>`<div class="li ${agSrc(k)?'':'offs'}">${agThumb[k]()}<div class="sp t">${t}</div>${tg(agSrc(k),'agsrc:'+k,t)}</div>`).join('')}</div>
  <div class="glabel">Never, and there is no switch</div>
- <div class="list never tobl">${[[tSeal(),'Private vault','Encrypted under your passcode. Lumen has no key'],[tObj('tmo',lum(48,{mood:[.8,.3],still:1,k:'nv'})),'Sanctuary and mood diary','How you feel is not a data source'],[tNote('What you would not put on a cover'),'Private reflections and plans','The closed part of your reports'],[tMap('home',.12),'Where you live','Only the word “home”']].map(([i,t,d])=>`<div class="li">${i}<div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div></div>`).join('')}</div>
+ <div class="list never tobl">${[[tSeal(),'Private vault'],[tObj('tmo',lum(48,{mood:[.8,.3],still:1,k:'nv'})),'Sanctuary and mood diary'],[tNote('What you would not put on a cover'),'Private reflections and plans'],[tMap('home',.12),'Where you live']].map(([i,t])=>`<div class="li">${i}<div class="sp t">${t}</div></div>`).join('')}</div>
  <div class="glabel">What it has kept</div>
- <div class="list">${li('bookmark','Memories you confirmed','',`<span class="num">${X.ag.kept.length+Object.keys(X.ag.fix).length}</span>`)}${li('eyeoff','Topics you let go','Never raised again',`<span class="num">${X.ag.gone.length}</span>`)}</div>
+ <div class="list">${li('bookmark','Memories you confirmed','',`<span class="num">${X.ag.kept.length+Object.keys(X.ag.fix).length}</span>`)}${li('eyeoff','Topics you let go','',`<span class="num">${X.ag.gone.length}</span>`)}</div>
  <button class="btn line" style="margin-top:14px" data-a="agclear">Forget everything and start over</button>
- <p class="sub sm" style="margin:14px 4px 0">This demo has no AI model. What you see is counted from the notes in this page, and nothing is sent anywhere.</p>`;
+`;
 
 /* ---------- replies ---------- */
 function agReply(q){const s=q.toLowerCase(),ids=l=>l.slice(0,4).map(e=>e.id),need=(k,n)=>agSrc(k)?null:{t:`You have switched off ${n}, so I can’t look. You can change that under the shield, top right.`,act:['go:agent-bounds','Open boundaries']};

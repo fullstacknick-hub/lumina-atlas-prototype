@@ -16,7 +16,7 @@ function sendPhoto(p){if(snd||isl)return;const me=snd={...p,place:false,ok:[],mo
  <header class="sndt"><button class="agx g" data-s="close" aria-label="Close">${ic('x')}</button><h2 class="ser" id="sndc" aria-live="polite">Who is it for?</h2><button class="sndd" data-s="close">Done</button></header>
  ${me.ppl.map((n,i)=>`<button class="sndp" data-s="to:${n}" style="left:${PSPOT[i][0]}px;top:${PSPOT[i][1]}px;--i:${i}" aria-label="Send to ${n}"><span class="sndr">${portraitOf(n,74)}<svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="43" pathLength="1"/></svg><i>${ic('check')}</i></span><b>${n}</b></button>`).join('')}
  <div class="sndf" id="sndf" aria-hidden="true"><span class="sndi">${im(p.img,'','l')}</span><em class="ser">${esc(p.title)}</em></div>
- <footer class="sndo"><button data-s="place" ${!p.loc||isHome(p.loc)?'disabled':''}>${ic('pin')}<span>${sndPlace()}</span></button><small>Camera details are left out. Demo: nothing is sent</small></footer>`;
+ <footer class="sndo"><button data-s="place" ${!p.loc||isHome(p.loc)?'disabled':''}>${ic('pin')}<span>${sndPlace()}</span></button></footer>`;
  me.el=sndEl.querySelector('#sndf');sndEl.hidden=false;sndEl.classList.remove('out');ph.inert=true;sndPaint();sndRun();
  sndEl.querySelectorAll('.sndp').forEach((n,i)=>mxA(n,[{opacity:0,scale:.3,translate:'0 60px'},{opacity:1,scale:1,translate:'0 0'}],{duration:760,delay:160+i*55,easing:SPR.snap,fill:'backwards'}));
  sndEl.tabIndex=-1;sndEl.focus({preventScroll:true});

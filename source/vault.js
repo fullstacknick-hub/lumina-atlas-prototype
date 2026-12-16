@@ -48,32 +48,31 @@ const vMask=s=>s.replace(/[^\s-]/g,(c,i)=>i<s.length-2?'•':c);
 V['vault']=()=>{const r=vRead();
  if(vStage==='new')return vPad('Choose a passcode','Six digits. It cannot be recovered, by anyone.');
  if(vStage==='again')return vPad('Once more','So a slip of the thumb does not lock you out.');
- if(!r)return `${backbar()}<div class="vintro"><span class="vseal">${ic('lock')}</span><h1>Private vault</h1><p class="sub">A drawer with its own key, for the few things that should not sit beside the rest of your journal.</p></div>
- <div class="list tobl" style="margin-top:20px">${[[tCard(),'IDs and cards','Numbers stay covered until you lift them'],[tPrint(['desk','tulips']),'Notes and photos','Not in search, reports or your atlas'],[tPulse(),'Health and place records','Not read by the Agent or any model']].map(([i,t,d])=>`<div class="li">${i}<div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div></div>`).join('')}</div>
+ if(!r)return `${backbar()}<div class="vintro"><span class="vseal">${ic('lock')}</span><h1>Private vault</h1></div>
+ <div class="list tobl" style="margin-top:20px">${[[tCard(),'IDs and cards'],[tPrint(['desk','tulips']),'Notes and photos'],[tPulse(),'Health and place records']].map(([i,t])=>`<div class="li">${i}<div class="sp t">${t}</div></div>`).join('')}</div>
  <button class="btn acc" style="margin-top:18px" data-a="vstart">Create the vault</button>
- <p class="sub xs" style="margin:14px 4px 0">${VSUB?'Encrypted in this browser with AES-256. A six-digit passcode keeps out someone holding your phone; it would not stop an expert with a copy of the file. This is a prototype, so use made-up details.':'This browser cannot encrypt, so the vault lasts only until the page closes.'}</p>`;
+ <p class="sub" style="margin:14px 0 0">${VSUB?'A six-digit passcode keeps out someone holding your phone; it would not stop an expert with a copy of the file.':'This browser cannot encrypt, so the vault lasts only until the page closes.'}</p>`;
  if(!vKey){const w=vWait();if(w)setTimeout(()=>{if(cur()==='vault'&&!vKey&&!vStage)render()},1000);return vPad('Vault is locked',`${plural(r.items.length,'item')} inside`)}
- const l=vItems.filter(o=>vCat==='all'||o.k===vCat),cloud=X.vcloud&&r.items[0];
- return `${backbar(`<button class="btn sm" data-a="vlock">${ic('lock','style="width:14px;height:14px"')}Lock now</button>`)}<h1 style="margin-top:6px">Private vault</h1><p class="sub sm" style="margin:6px 0 0">Open. Locks when you leave, or after ${X.vauto<60?X.vauto+' seconds':plural(X.vauto/60,'minute')} without a touch.</p>
+ const l=vItems.filter(o=>vCat==='all'||o.k===vCat);
+ return `${backbar(`<button class="btn sm" data-a="vlock">${ic('lock','style="width:14px;height:14px"')}Lock now</button>`)}<h1 style="margin-top:6px">Private vault</h1>
  <div class="cats" style="margin-top:14px">${[['all','All'],...Object.entries(VK).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button class="${vCat===k?'on':''}" data-a="vcat:${k}">${n}<span class="c">${k==='all'?vItems.length:vItems.filter(o=>o.k===k).length}</span></button>`).join('')}</div>
- ${l.length?`<div class="list tobl" style="margin-top:12px">${l.map(o=>`<button class="li" data-a="vopen:${o.id}">${o.img?`<span class="pf" style="width:42px;height:42px;flex:none">${pim(o.img,'s')}</span>`:`${tVault[o.k]()}`}<div class="sp"><div class="t ser" style="font-size:19px;line-height:1.15">${esc(o.t)||'Untitled'}</div><div class="d">${o.f.length?esc(vMask(o.f[0][1]))||'Empty':VK[o.k][0]}</div></div><span class="chev">${ic('right')}</span></button>`).join('')}</div>`:'<div class="empty">Nothing of this kind yet.</div>'}
+ ${l.length?`<div class="list tobl" style="margin-top:12px">${l.map(o=>`<button class="li" data-a="vopen:${o.id}">${o.img?`<span class="pf" style="width:42px;height:42px;flex:none">${pim(o.img,'s')}</span>`:`${tVault[o.k]()}`}<div class="sp t ser" style="font-size:19px;line-height:1.15">${esc(o.t)||'Untitled'}</div><span class="chev">${ic('right')}</span></button>`).join('')}</div>`:'<div class="empty">Nothing of this kind yet.</div>'}
  <div class="glabel">Put something away</div><div class="vadd">${Object.entries(VK).map(([k,[n,i]])=>`<button data-a="vadd:${k}">${tVault[k]()}<span>${n.replace(/s$/,'')}</span></button>`).join('')}</div><input type="file" id="vf" accept="image/*" hidden>
- <div class="sec"><h2>Who cannot see in</h2></div><div class="vno">${['Personal Agent','AI models','Search','Reports & covers','Community','Exports','Other accounts'].map(t=>`<span>${ic('lock')}${esc(t)}</span>`).join('')}</div>
+
  <div class="glabel">Lock after</div>${seg2([['30','30 s'],['60','1 min'],['300','5 min']],String(X.vauto),'vauto')}
- <div class="list" style="margin-top:12px"><div class="li"><span class="ico">${ic('cloud')}</span><div class="sp"><div class="t">Encrypted cloud copy</div><div class="d">${X.vcloud?'Only scrambled text would leave. The key does not.':'Off. The vault is only in this browser'}</div></div>${tg(X.vcloud,'vcloud','Encrypted cloud copy')}</div></div>
- ${cloud?`<div class="vct"><div class="lbl">All the cloud would hold (simulated)</div><code>${esc(cloud.ct.slice(0,132))}…</code></div>`:''}
+ <div class="list" style="margin-top:12px"><div class="li"><span class="ico">${ic('cloud')}</span><div class="sp"><div class="t">Encrypted cloud copy</div>${X.vcloud?'<div class="d">Only scrambled text leaves. The key does not.</div>':''}</div>${tg(X.vcloud,'vcloud','Encrypted cloud copy')}</div></div>
+
  <button class="signout" style="margin-top:20px" data-a="vwipe">${vDel==='all'?'Tap again. This cannot be undone':'Erase the vault'}</button>`};
 
 /* ---------- P106 ---------- */
 V['vault-item']=()=>{const o=vItems&&vItems.find(x=>x.id===vSel);if(!o)return V['vault']();const cov=o.f.some(f=>f[2]);
- return `${backbar(`<span class="lbl" id="vsv">${ic('lock','style="width:12px;height:12px;vertical-align:-2px;margin-right:4px"')}Encrypted</span>`,'Vault')}
- <div class="lbl" style="margin-top:8px">${VK[o.k][0]} · Added ${esc(o.at||'')}</div>
+ return `${backbar('','Vault')}
+ <div class="sub" style="margin-top:8px">${esc(o.at||'')}</div>
  <input class="ttlin" id="vt" value="${esc(o.t)}" maxlength="60" placeholder="Name it" aria-label="Name" autocomplete="off">
  ${o.img?`<div class="pf" style="height:280px;margin-top:12px">${pim(o.img)}</div>`:''}
- ${o.f.length?`<div class="card vcard2"><div class="row"><span class="lbl sp">Details</span>${cov?`<button class="lnk" data-a="vshow">${ic(vShow.on?'eyeoff':'eye','style="width:15px;height:15px;margin-right:4px"')}${vShow.on?'Cover':'Reveal for 10 s'}</button>`:''}</div>${o.f.map(([n,v,h],i)=>`<label class="vfd"><span class="lbl">${esc(n)}</span>${h&&!vShow.on&&v?`<span class="ser vmk">${esc(vMask(v))}</span>`:`<input class="ser" id="vf-${i}" value="${esc(v)}" maxlength="60" placeholder="Made-up details only" autocomplete="off" aria-label="${esc(n)}">`}</label>`).join('')}</div>`:''}
+ ${o.f.length?`<div class="card vcard2">${cov?`<div class="row"><span class="sp"></span><button class="lnk" data-a="vshow">${ic(vShow.on?'eyeoff':'eye','style="width:15px;height:15px;margin-right:4px"')}${vShow.on?'Cover':'Reveal for 10 s'}</button></div>`:''}${o.f.map(([n,v,h],i)=>`<label class="vfd"><span class="lbl">${esc(n)}</span>${h&&!vShow.on&&v?`<span class="ser vmk">${esc(vMask(v))}</span>`:`<input class="ser" id="vf-${i}" value="${esc(v)}" maxlength="60" placeholder="Made-up details only" autocomplete="off" aria-label="${esc(n)}">`}</label>`).join('')}</div>`:''}
  <textarea class="ink" id="vb" rows="${o.k==='note'?9:4}" maxlength="2000" style="margin-top:14px" placeholder="${o.k==='note'?'Write here. Nobody else reads this.':'A note to yourself'}" aria-label="Note">${esc(o.b)}</textarea>
- <div class="warnb vsafe">${ic('shield')}<span>The Agent, search and reports do not know this exists.</span></div>
- <button class="delb ${vDel===o.id?'ask':''}" style="margin:18px auto 0" data-a="vdel">${ic('trash')}${vDel===o.id?'Tap again to delete for good':'Delete'}</button>`};
+ <button class="delb ${vDel===o.id?'ask':''}" style="display:flex;margin:18px auto 0" data-a="vdel">${ic('trash')}${vDel===o.id?'Tap again to delete for good':'Delete'}</button>`};
 
 const vShake=()=>{const n=document.getElementById('vdots');if(n)fxPlay(n,'fx-nope')};
 const vaultActs={
@@ -95,6 +94,6 @@ const vaultActs={
  vcloud:()=>{X.vcloud=!X.vcloud;rr()}};
 let vSaveT=0;
 ph.addEventListener('input',e=>{const id=e.target.id||'';if(cur()!=='vault-item'||!vKey||!/^v(t|b|f-\d+)$/.test(id))return;const o=vItems.find(x=>x.id===vSel);if(!o)return;if(id==='vt')o.t=e.target.value;else if(id==='vb')o.b=e.target.value;else o.f[+id.slice(3)][1]=e.target.value;
- vPut(o).then(ok=>{const s=document.getElementById('vsv');if(s&&vKey){s.lastChild.textContent=ok?'Saved, encrypted':'Storage is full';clearTimeout(vSaveT);vSaveT=setTimeout(()=>{if(s.isConnected)s.lastChild.textContent='Encrypted'},1600)}})});
+ vPut(o).then(ok=>{if(!ok&&vKey){clearTimeout(vSaveT);vSaveT=setTimeout(()=>toast('This browser’s storage is full'),300)}})});
 ph.addEventListener('change',async e=>{if(e.target.id!=='vf')return;vPicking=false;if(!e.target.files[0]||!vKey)return;try{const img=await shrink(e.target.files[0]);if(!vKey)return;const o={id:'v'+Date.now(),k:'photo',t:'',b:'',f:[],img,at:dkey(TODAY)};vItems.unshift(o);if(!await vPut(o)){if(!vItems)return;vItems.shift();toast('This browser’s storage is full, so the photo was not added');return}vaultActs.vopen(o.id)}catch(_){toast('That file could not be read as a photo')}});
 addEventListener('keydown',e=>{if(!/^vault/.test(cur())||vKey||(!vStage&&!vRead())||e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key)){e.preventDefault();vaultActs.vk(e.key)}else if(e.key==='Backspace'){e.preventDefault();vaultActs.vk('del')}});

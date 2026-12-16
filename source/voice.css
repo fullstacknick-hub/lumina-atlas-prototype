@@ -258,3 +258,133 @@
 /* right to left: figures and units keep their own order, and a Latin title is cut at its end, not its start */
 .ph[dir=rtl] .num{direction:ltr;unicode-bidi:isolate}.ph[dir=rtl] :is(.lg,.kv,.kvs) .num{text-align:right}
 .ph[dir=rtl] .mx-ttl{unicode-bidi:plaintext}
+/* ---------- from A, round 2: what is left beside the titles ---------- */
+.act3 button,.faces button,.bub,.ol,.chip2{font-size:15px}
+.wov .lbl{font-size:12px}
+.spl .lbl,.fin .lbl{font-size:14px}
+.stgrid b{font-size:15px}
+.cmp div{font-size:15px}
+/* ================= agent B, round 2: after voice.css ================= */
+/* what is left is at least 15px */
+.rmk,.rmk .lnk,.stats3 .lbl,.kv .lbl,.fin .row .lbl,.vfd .lbl,.rl .sm,#vmsg{font-size:15px}
+.kv .lbl{letter-spacing:-.01em}
+.s-devices .li .v,.s-conn .li .v,.s-conn .li .d,.s-sessions .li .d,.s-compose .li .d,.s-vault .li .d{font-size:15px}
+.insb p{font-size:15.5px}
+.wkc p.sub{font-size:15px}
+.cnr{font-size:15px}
+/* report marks take no room until there is something to undo */
+.rmk:empty{display:none}
+.chips .rmk{margin-inline-start:4px}
+/* community: the author is a full line */
+.post .row>b{font-size:16px}
+.pkc b{font-size:18px;margin:0}
+/* share tray */
+.isq{margin:0;padding:0 24px 12px;font-size:15px;line-height:1.45;color:#c4c1ba}
+.islc .ish small,.islc .isd small{font-size:15px}
+/* world map: no card until a country is chosen */
+.wcd:empty{display:none}
+/* connected apps: the name under each mark */
+.aps b{font-size:14px;min-height:0}
+/* ===== agent C round 2: what is left of the small text is 14-15 px ===== */
+.qroom b{margin:0}
+.qwarm b{margin-bottom:2px}
+.qcare p{font-size:15px}.qcare small{font-size:14px;line-height:1.5}
+.qlb{font-size:15px}
+.qside{gap:14px}
+.qdt .lbl,.qdt p{font-size:15px}
+.qpt b{font-size:16px}.qpt small{font-size:15px}
+.qbt{min-height:84px}
+.thl p{margin:0;font-size:15px;line-height:1.5}
+.thc>.lbl,.selc .lbl,.vo .lbl{font-size:15px}
+.s-postcard .row.lbl{font-size:14px}
+.lxb .row{font-size:15px}
+.vo p{font-size:15px;margin-top:6px}
+
+/* ================= 3.0: large type, few words, finer drawing =================
+   A page is a title, pictures, large text and controls. Text under 15px is only for charts, maps and things inside a picture. */
+.one{font-size:16px;line-height:1.4}.hero .one{margin-top:12px;opacity:.94}.ttl2+.one{margin-top:10px}
+.lbl,.sm{font-size:15px}.xs{font-size:14px}
+.glabel{font:400 26px/1.15 var(--serif);font-size-adjust:var(--fsa);letter-spacing:-.012em;color:var(--ink);margin:40px 0 8px}
+.li{min-height:60px;padding:15px 0;gap:15px}.li .t{font-size:17px}.li .d{font-size:15px}.li .v{font-size:16px}
+.li .ico svg.i{width:24px;height:24px}
+.btn{font-size:16.5px;min-height:52px}.btn.sm{font-size:15.5px;min-height:42px}.lnk{font-size:16px}.seg button{font-size:15px}
+.ph h1{font-size:41px;line-height:1.04;letter-spacing:-.02em}
+.sec{margin:46px 0 16px}.sec h2{font-size:28px}
+.ahd{font-size:18px}.st{font-size:15px}
+.lg .k{font-size:16px}.lg .v,.lg .num{font-size:16px}.lg{padding:9px 0}
+.read{margin-top:28px}.dnote{font-size:15px}.dnote .lnk{font-size:15px}
+.tagl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:20px;font-size:16px;color:var(--sub)}
+.pbars{gap:5px;margin:22px 0 14px}.pbars i{flex:1;height:5px;border-radius:3px;background:var(--card2);transition:background .4s}.pbars i.on{background:var(--ink)}
+/* home */
+.dateline{font-size:17px;color:var(--sub);padding-bottom:20px}
+.cover{height:500px}.cover h3{font-size:50px;margin:0}.cover .bt{bottom:28px}
+.search input{font-size:16.5px}.search{height:52px}
+.tools{margin-top:12px}.tools button{font-size:14.5px;gap:9px;padding:16px 0 12px}.tools svg.i{width:27px;height:27px}
+.tease .ser{font-size:29px;line-height:1.1}.tease .gs{font-size:24px;line-height:1.3}.tease{gap:10px;padding-inline-end:40px}
+.auto{display:flex;align-items:center;gap:18px;margin-top:32px}.auto b{font-size:18px;font-weight:500;line-height:1.3}
+.day .n{font-size:27px}.day .lbl{font-size:14.5px}
+.memory{align-items:center}
+.jc h3{font-size:22px;margin-top:11px!important}.jc.txt h3{margin:0 0 8px!important}
+.lookb button>b{font-size:19px}
+.cats button{font-size:15.5px;min-height:38px}
+.rel button b{font-size:17px}
+/* quick menu */
+.qb{width:228px}.qb>button{min-height:56px}.qb b{font:500 17px/1.25 Geist,sans-serif}.qb span.c,.ph.dark .qb span.c{background:none;width:38px}.qb svg.i{width:24px;height:24px}
+/* camera */
+.camtop{align-items:center}.camloc{text-align:center;font-size:17px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.camhr{display:inline-flex;align-items:center;gap:7px}.camhr svg{width:15px;height:15px;color:#FF91B7;animation:beat .83s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{scale:1}20%{scale:1.22}}
+.exif{font-size:16px;background:none;backdrop-filter:none;justify-content:center;gap:30px;padding:0 0 6px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.modes{font-size:15.5px}.zooms button{font-size:14px!important}.raw{font-size:14px}
+/* settings */
+.card.prof{padding:6px 0 20px;gap:18px}.modecards{gap:14px}.modecards button{border-radius:0;overflow:visible;box-shadow:none;background:none}
+.modecards .pv2{height:104px;transition:box-shadow .35s}.modecards button.on::after{display:none}.modecards button.on .pv2{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.modecards .tx{padding:12px 0 0}.modecards .tx b{font-size:17px;font-weight:500}
+.sw button{font-size:15px}
+.stats3 b{font-size:32px}
+
+/* ---------- icons: an outline and one finer detail ---------- */
+svg.i{stroke-width:1.5}.i .h{stroke-width:1.15;opacity:.62}.i[data-f] .h{display:none}
+.nav .tab svg.i{width:25px;height:25px}.nav .tab{font-size:11.5px}.nav .tab.on svg.i{stroke-width:1.75}
+/* a chosen icon is drawn again, as if with a pen */
+@keyframes pen{from{stroke-dasharray:70;stroke-dashoffset:70}to{stroke-dasharray:70;stroke-dashoffset:0}}
+.nav .tab.on svg.i>*,.qb svg.i>*,.enter .empty svg.i>*{animation:pen .8s var(--out) backwards}
+.qb svg.i>*{animation-duration:1s;animation-delay:calc(var(--i,0)*45ms + 120ms)}
+.nav .tab.on svg.i .h{animation-delay:.22s}
+@media (hover:hover){.tools button:hover svg.i>*{animation:pen .8s var(--out) backwards}}
+
+/* ---------- charts: one hand for every line ---------- */
+.chart text{font:400 11.5px Geist,"SF Pro Text",system-ui,sans-serif;fill:var(--faint)}.chart text.on{fill:var(--ink);font-weight:500}
+.chart text.say{font:500 15px "Geist Mono",ui-monospace,monospace;fill:var(--ink);letter-spacing:-.04em}
+.chart.scrub{touch-action:pan-y;overflow:visible}
+.ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ar{opacity:.1;stroke:none}.ph.dark .ar{opacity:.18}
+.enter .chart .cbar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s var(--out) both;animation-delay:calc(var(--i,0)*22ms + 140ms)}
+.enter :is(.chart,.spk) .ln{animation:wipe 1.2s var(--out) both .18s}.enter :is(.chart,.spk) .ar{animation:arin .9s ease both .7s}
+@keyframes arin{from{opacity:0}}
+.enter .spk circle{animation:ckpop .5s var(--spring) both 1s}.spk circle{transform-box:fill-box;transform-origin:center}
+.spk,.spk svg{display:block;width:100%;height:auto;overflow:visible;margin-top:12px}
+.enter .tchart rect[data-a]{animation:none}
+.un{font:400 17px Geist,sans-serif;letter-spacing:0;color:var(--sub)}
+.tiles2{gap:38px 24px;margin-top:42px}.tlb{display:flex;align-items:center;gap:8px;font-size:15.5px;line-height:1.2;min-height:38px}.tlb svg.i{width:21px;height:21px;color:var(--sub)}
+.tiles2 .vv{font-size:34px;margin-top:6px}
+.lix text{font-size:11.5px}.rhy text{font-size:12px}
+.lixk{font-size:15px;gap:6px 18px;flex-wrap:wrap}.lixk i.lxs{width:20px;height:11px;border-radius:3px;box-shadow:none;background:linear-gradient(90deg,#F3B25E55,#E8793F55)}
+.enter .lix .dayl{transform-origin:0 0;animation:wipe 1.5s var(--out) both .1s}
+.wov i{border-radius:5px}.rings svg{width:138px;height:138px}.rings circle{stroke-width:9}
+
+/* ---------- motion: depth on scroll, type that settles ---------- */
+@supports (animation-timeline:scroll()){
+ .hero img.lz.ok,.enter .hero img.lz.ok,.enter.in-zoom .hero img.lz.ok{animation:sink linear both;animation-timeline:scroll(nearest);animation-range:0 560px}
+ .hero .bt{animation:lift linear both;animation-timeline:scroll(nearest);animation-range:120px 430px}
+}
+@keyframes sink{to{translate:0 150px;scale:1.08}}
+@keyframes lift{to{opacity:0;translate:0 -26px}}
+.enter:not(.in-zoom) .cover h3{animation:settle 1.1s var(--out) both .18s}
+@keyframes settle{from{opacity:0;translate:0 22px;letter-spacing:.01em}}
+.hero{overflow:hidden}
+.ph textarea{resize:none}
+.sw button{text-align:center}.wnew p{font-size:22px;line-height:1.25;margin:12px 0}
+:is(.qbr,.qsand,.sanc,.imm) h1,.qbt h1{font-size:34px}
+.hv small{font:400 17px Geist,sans-serif;letter-spacing:0}.hcards{gap:38px}.hcards .spk{max-height:92px}
+.hic svg.i{width:22px;height:22px}.qbt b{font-size:31px!important}
+.warnb{font-size:15.5px}.zl{font-size:13px}.qpad small,.vfd small{font-size:14px!important}.field .un,.unit{font-size:15px}

@@ -26,23 +26,23 @@ function islClose(){if(!isl)return;const p=isl.p;isl=null;islModal(false);islIdl
  if(islPrev&&islPrev.isConnected)islPrev.focus({preventScroll:true});islPrev=null}
 const islFocus=()=>{trEl.tabIndex=-1;trEl.focus({preventScroll:true})}; // the tray itself, so no button looks pre-chosen
 
-function islTargets(){const n=isl.to.length,all=n===TARGETS.length;trayShow(`<div class="ish"><span class="sp"><b>Share the cover</b><small>${n?n+' chosen':'Choose where it goes'}</small></span><button class="isx" data-i="close" aria-label="Cancel">${ic('x')}</button></div>
+function islTargets(){const n=isl.to.length,all=n===TARGETS.length;trayShow(`<div class="ish"><b class="sp">Share the cover</b><button class="isx" data-i="close" aria-label="Cancel">${ic('x')}</button></div>
  <button class="isa" role="checkbox" aria-checked="${all?'true':n?'mixed':'false'}" data-i="all"><i class="isk ${all?'on':''}">${ic(all?'check':'minus')}</i><span class="sp">Select all</span></button>
- <div class="isg">${TARGETS.map(([k,t,d])=>`<button role="checkbox" aria-checked="${isl.to.includes(k)}" class="${isl.to.includes(k)?'on':''}" data-i="to:${k}"><i class="isk ${isl.to.includes(k)?'on':''}">${ic('check')}</i><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
+ <div class="isg">${TARGETS.map(([k,t,d])=>`<button role="checkbox" aria-checked="${isl.to.includes(k)}" class="${isl.to.includes(k)?'on':''}" data-i="to:${k}"><i class="isk ${isl.to.includes(k)?'on':''}">${ic('check')}</i><span><b>${t}</b></span></button>`).join('')}</div>
  <button class="isb" data-i="review" ${n?'':'disabled'}>${n?'Review before sending':'Choose at least one'}</button>`)}
 // choosing a target only flips its tick, so the panel doesn't replay its entrance
 function islTick(){const n=isl.to.length,all=n===TARGETS.length;islC.querySelectorAll('[data-i^="to:"]').forEach(b=>{const on=isl.to.includes(b.dataset.i.slice(3));b.classList.toggle('on',on);b.setAttribute('aria-checked',on);b.querySelector('.isk').classList.toggle('on',on)});
- const a=islC.querySelector('[data-i="all"]');a.setAttribute('aria-checked',all?'true':n?'mixed':'false');const k=a.querySelector('.isk');k.classList.toggle('on',all);k.innerHTML=ic(all?'check':'minus');islC.querySelector('.ish small').textContent=n?n+' chosen':'Choose where it goes';const b=islC.querySelector('[data-i="review"]');b.disabled=!n;b.textContent=n?'Review before sending':'Choose at least one'}
-const isAd=t=>`<span class="isad">${isl.ed[t]?'Edited by you':'Adapted for '+TARGETS.find(x=>x[0]===t)[1].replace('Lumina ','')}</span>`;
+ const a=islC.querySelector('[data-i="all"]');a.setAttribute('aria-checked',all?'true':n?'mixed':'false');const k=a.querySelector('.isk');k.classList.toggle('on',all);k.innerHTML=ic(all?'check':'minus');const b=islC.querySelector('[data-i="review"]');b.disabled=!n;b.textContent=n?'Review before sending':'Choose at least one'}
+
 function islReview(){const p=isl.p,t=isl.tab=isl.to.includes(isl.tab)?isl.tab:isl.to[0];isl.to.forEach(k=>{if(!(k in isl.txt))isl.txt[k]=adapt(k,p)});
- trayShow(`<div class="ish"><span class="sp"><b>What will leave this phone</b><small>One cover, and the words below</small></span><button class="isx" data-i="close" aria-label="Cancel">${ic('x')}</button></div>
- <div class="isr"><ul>${[['Home area','No address or map goes along'],['Photo details','Time, camera and GPS removed'],['Private notes','Plans and reflections left out'],['Private vault','Locked. Not read']].map(([a,b])=>`<li>${ic('shield')}<span><b>${a}</b><small>${b}</small></span></li>`).join('')}</ul></div>
+ trayShow(`<div class="ish"><b class="sp">What will leave this phone</b><button class="isx" data-i="close" aria-label="Cancel">${ic('x')}</button></div>
+ <p class="isq">The cover and these words. Home, photo details, private notes and the vault stay here.</p>
  <div class="ist" role="tablist">${isl.to.map(k=>`<button role="tab" aria-selected="${k===t}" class="${k===t?'on':''}" data-i="tab:${k}">${TARGETS.find(x=>x[0]===k)[1].replace('Lumina ','')}</button>`).join('')}</div>
- <div class="isn"><span id="ismk">${isAd(t)}</span></div><textarea id="istx" rows="4" maxlength="400" aria-label="Post text">${esc(isl.txt[t])}</textarea>
+ <textarea id="istx" rows="4" maxlength="400" aria-label="Post text">${esc(isl.txt[t])}</textarea>
  <div class="isf"><button class="isb g" data-i="back">Back</button><button class="isb" data-i="send">Publish to ${isl.to.length}</button></div>`)}
 const pillRing=k=>`<svg class="isring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11.5"/><circle class="a" cx="15" cy="15" r="11.5" pathLength="1" style="stroke-dasharray:${k} 1"/></svg>`;
 async function islPublish(){const me=isl,p=me.p,names=me.to.map(k=>TARGETS.find(t=>t[0]===k));me.step='send';islEl.classList.add('busy');
- trayShow(`<div class="ish"><span class="sp"><b>On its way</b><small id="isnow">Adapting words and crop</small></span></div><ul class="isd" role="status">${names.map(([k,n])=>`<li data-t="${k}"><span class="sp">${n}</span><small>Waiting</small><i class="isdot"></i></li>`).join('')}</ul><div style="height:18px"></div>`);
+ trayShow(`<div class="ish"><b class="sp">On its way</b></div><ul class="isd" role="status">${names.map(([k,n])=>`<li data-t="${k}"><span class="sp">${n}</span><small>Waiting</small><i class="isdot"></i></li>`).join('')}</ul><div style="height:18px"></div>`);
  islPill(`<span class="isth">${pim(p.cover.img,'s')}</span>${pillRing(0)}`,196,37,19);let i=0;
  for(const [k] of names){const li=islC.querySelector(`[data-t="${k}"]`);li.classList.add('now');li.children[1].textContent=k==='com'?'Posting':'Preparing';islP.querySelector('.a').style.strokeDasharray=(i+.5)/names.length+' 1';await islWait(780);if(isl!==me)return;li.classList.replace('now','ok');li.children[1].textContent='Done';i++;islP.querySelector('.a').style.strokeDasharray=i/names.length+' 1'}
  let posted=false;if(me.to.includes('com')){const r=addPost({cap:me.txt.com,cover:p.cover});posted=r}
@@ -80,9 +80,9 @@ islw.addEventListener('click',e=>{if(e.target===islS){if(isl&&isl.step!=='send'&
  if(v==='close')islClose();else if(v==='to'){tgl(isl.to,a);isl.to.sort((m,n)=>TARGETS.findIndex(t=>t[0]===m)-TARGETS.findIndex(t=>t[0]===n));islTick()}
  else if(v==='all'){isl.to=isl.to.length===TARGETS.length?[]:TARGETS.map(t=>t[0]);islTick()}
  else if(v==='review'){isl.step='rev';islReview();islFocus()}else if(v==='back'){isl.step='to';islTargets();islFocus()}
- else if(v==='tab'){isl.tab=a;islC.querySelectorAll('.ist button').forEach(n=>{const on=n.dataset.i==='tab:'+a;n.classList.toggle('on',on);n.setAttribute('aria-selected',on)});document.getElementById('istx').value=isl.txt[a];document.getElementById('ismk').innerHTML=isAd(a)}
+ else if(v==='tab'){isl.tab=a;islC.querySelectorAll('.ist button').forEach(n=>{const on=n.dataset.i==='tab:'+a;n.classList.toggle('on',on);n.setAttribute('aria-selected',on)});document.getElementById('istx').value=isl.txt[a]}
  else if(v==='send')islPublish();else if(v==='view'){islPrev=null;islClose();X.comTab='mine';S.mode==='pro'?tab('community'):go('community')}});
-islw.addEventListener('input',e=>{if(e.target.id!=='istx'||!isl)return;isl.txt[isl.tab]=e.target.value;if(!isl.ed[isl.tab]){isl.ed[isl.tab]=true;document.getElementById('ismk').innerHTML=isAd(isl.tab)}});
+islw.addEventListener('input',e=>{if(e.target.id!=='istx'||!isl)return;isl.txt[isl.tab]=e.target.value;isl.ed[isl.tab]=true});
 addEventListener('keydown',e=>{if(!isl)return;if(e.key==='Escape'&&isl.step!=='send'&&isl.step!=='fly'){e.stopPropagation();islClose()}
  if(e.key==='Tab'){const l=[...islC.querySelectorAll('button:not([disabled]),textarea')];if(!l.length){e.preventDefault();return}const i=l.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===l.length-1||i<0){e.preventDefault();l[e.shiftKey?l.length-1:0].focus()}}},true);
 const islActs={};

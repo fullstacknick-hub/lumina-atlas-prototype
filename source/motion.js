@@ -83,9 +83,12 @@ function mxNumbers(n,o){
 function mxShape(n,o){
  const g=(e,a)=>e.getAttribute(a),tag=n.tagName;
  if(tag==='rect'||tag==='circle'){const A={},B={};
-  (tag==='rect'?['x','y','width','height']:['r']).forEach(a=>{if(g(n,a)!==g(o,a)&&g(n,a)&&g(o,a)&&!/%/.test(g(n,a)+g(o,a))){A[a]=g(o,a)+'px';B[a]=g(n,a)+'px'}});
+  (tag==='rect'?['x','y','width','height']:['cx','cy','r']).forEach(a=>{if(g(n,a)!==g(o,a)&&g(n,a)&&g(o,a)&&!/%/.test(g(n,a)+g(o,a))){A[a]=g(o,a)+'px';B[a]=g(n,a)+'px'}});
   [['fill','fill'],['opacity','opacity'],['stroke','stroke'],['stroke-dasharray','strokeDasharray']].forEach(([a,c])=>{if(g(n,a)!==g(o,a)&&g(n,a)&&g(o,a)){A[c]=g(o,a);B[c]=g(n,a)}});
   if(Object.keys(A).length)mxA(n,[A,B],{duration:620})}
+ else if(tag==='text'){const dx=g(o,'x')-g(n,'x'),dy=g(o,'y')-g(n,'y');if((dx||dy)&&n.classList.contains('say'))mxA(n,[{translate:`${dx}px ${dy}px`},{translate:'0px 0px'}],{duration:420})}
+ else if(tag==='path'){const to=g(n,'d'),fr=g(o,'d'),R=/-?\d*\.?\d+/g;if(!to||!fr||to===fr||to.replace(R,'#')!==fr.replace(R,'#'))return;const x=fr.match(R).map(Number),y=to.match(R).map(Number);
+  mxTween(620,p=>{if(p===1){n.setAttribute('d',to);return false}if(p&&!n.isConnected)return false;let i=0;n.setAttribute('d',to.replace(R,()=>{const k=i++;return +(x[k]+(y[k]-x[k])*p).toFixed(2)}))})}
  else if(tag==='line'||tag==='polyline'){(tag==='line'?['x1','x2','y1','y2']:['points']).forEach(a=>{const to=g(n,a),fr=g(o,a);if(to===fr||!to||!fr)return;
   const x=fr.trim().split(/[\s,]+/).map(Number),y=to.trim().split(/[\s,]+/).map(Number);if(x.length!==y.length||x.concat(y).some(isNaN))return;
   mxTween(620,p=>{if(p===1){n.setAttribute(a,to);return false}if(p&&!n.isConnected)return false;n.setAttribute(a,y.map((v,i)=>(x[i]+(v-x[i])*p).toFixed(2)).join(' '))})})}}
@@ -213,3 +216,10 @@ function mxSpark(el){if(RM()||!el)return;const b=ph.getBoundingClientRect(),k=mx
  const ring=document.createElement('s');ring.className='mx-ring';ring.style.left=x+'px';ring.style.top=y+'px';fxLayer.appendChild(ring);ring.animate([{scale:.3,opacity:.7},{scale:1.5,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>ring.remove();
  for(let i=0;i<9;i++){const n=document.createElement('s'),a=i/9*6.283+Math.random()*.5,d=24+Math.random()*20,z=3+Math.random()*3.5;n.className='mx-fleck';Object.assign(n.style,{left:x+'px',top:y+'px',width:z+'px',height:z+'px',background:['var(--acc)','#ffb45c','#ffe2a8'][i%3]});fxLayer.appendChild(n);
   n.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(${(Math.cos(a)*d).toFixed(1)}px,${(Math.sin(a)*d).toFixed(1)}px) scale(1)`,opacity:1,offset:.55},{transform:`translate(${(Math.cos(a)*d*1.16).toFixed(1)}px,${(Math.sin(a)*d*1.16+9).toFixed(1)}px) scale(0)`,opacity:0}],{duration:620+Math.random()*200,easing:'cubic-bezier(.15,.8,.35,1)'}).onfinish=()=>n.remove()}}
+
+/* --- a chart is read by running a finger along it --- */
+let mxCh=null;
+const mxRead=e=>{const t=document.elementFromPoint(e.clientX,e.clientY),r=t&&t.closest('.scrub rect[data-a]');if(!r||r.dataset.a===mxCh)return;mxCh=r.dataset.a;const i=mxCh.indexOf(':');A[mxCh.slice(0,i)](mxCh.slice(i+1));if(navigator.vibrate)try{navigator.vibrate(4)}catch(_){}};
+ph.addEventListener('pointerdown',e=>{const r=e.target.closest('.scrub rect[data-a]');if(r&&e.button<1)mxCh=r.dataset.a+' '},{passive:true});
+addEventListener('pointermove',e=>{if(mxCh&&e.buttons)mxRead(e)},{passive:true});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{mxCh=null},{passive:true}));

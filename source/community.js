@@ -23,13 +23,13 @@ const myPost=id=>X.myposts.find(p=>p.id===id);
 function addPost(p){const o={id:'m'+Date.now(),cap:(p.cap||'').trim(),img:p.img||null,cover:p.cover||null,place:p.place&&!isHome(p.loc)?areaOf(p.loc):'',t:'Today '+new Date().toTimeString().slice(0,5),l:0,me:false};X.myposts=[o,...X.myposts];if(save())return true;X.myposts=X.myposts.filter(x=>x!==o);save();return false}
 let delAsk=null;
 
-const myCard=(p,k,mine)=>`<article class="post mine" style="--i:${k}">${p.cover?coverHTML(p.cover):p.img?`<div class="pf" style="height:260px">${pim(p.img)}</div>`:''}
- <div class="row" style="margin-top:${p.cover||p.img?10:0}px">${avatar(X.nick||'Y')}<div class="sp"><b>${esc(X.nick)}</b>${p.place?`<div class="sub">${esc(p.place)}</div>`:''}</div></div>
- ${p.cap?`<p class="ser ${p.img||p.cover?'pcap':'ptx'}" style="margin:8px 0 6px;white-space:pre-line">${esc(p.cap)}</p>`:''}
+const myCard=(p,k,mine)=>`<article class="post mine" style="--i:${k}">${p.cover?coverHTML(p.cover):p.img?`<div class="pf">${pim(p.img)}</div>`:''}
+ <div class="row pwho">${avatar(X.nick||'Y',50)}<b class="sp ser">${esc(X.nick)}</b></div>
+ ${p.cap?`<p class="ser ${p.img||p.cover?'pcap':'ptx'}" style="white-space:pre-line">${esc(p.cap)}</p>`:''}
  <div class="row"><button class="rx ${p.me?'on':''}" data-a="mylike:${p.id}" aria-pressed="${p.me}" aria-label="Like your post">${p.me?fic('heart'):ic('heart')}<span class="num">${p.l+(p.me?1:0)}</span></button><span class="sp"></span>${mine?`<button class="delb ${delAsk===p.id?'ask':''}" data-a="mydel:${p.id}">${ic('trash')}${delAsk===p.id?'Tap again to delete':'Delete'}</button>`:''}</div></article>`;
-const nbCard=(p,k,why)=>`<article class="post" style="--i:${k}"><div class="pf" style="height:240px">${im(p.img,'','l')}</div>
- <div class="row" style="margin-top:10px">${avatar(p.u)}<b class="sp">${p.u}</b><button class="btn sm ${X.follow.includes(p.u)?'line':''}" data-a="follow:${p.u}">${X.follow.includes(p.u)?'Following':'Follow'}</button></div>
- <p class="ser pcap" style="margin:8px 0 6px">${p.cap}</p>
+const nbCard=(p,k,why)=>`<article class="post" style="--i:${k}"><div class="pf">${im(p.img,'','l')}</div>
+ <div class="row pwho">${avatar(p.u,50)}<b class="sp ser">${p.u}</b><button class="btn sm ${X.follow.includes(p.u)?'line':''}" data-a="follow:${p.u}">${X.follow.includes(p.u)?'Following':'Follow'}</button></div>
+ <p class="ser pcap">${p.cap}</p>
  <div class="row"><button class="rx ${X.liked.includes(p.i)?'on':''}" data-a="like:${p.i}">${X.liked.includes(p.i)?fic('heart'):ic('heart')}<span class="num">${p.l+(X.liked.includes(p.i)?1:0)}</span></button><button class="rx" data-a="toast:Comments are read-only in this preview">${ic('chat')}<span class="num">${p.c}</span></button><span class="sp"></span><button class="icb" data-a="post:${p.i}" aria-label="Post options">${ic('more')}</button></div></article>`;
 const picksCard=()=>{const l=picksOf();return picksOn()&&l.length?`<button class="pkc" data-a="go:picks"><b class="sp">${plural(l.length,'post')} for this morning</b><span class="pks">${l.map(p=>`<i>${im(POSTS[p.i].img,'','s')}</i>`).join('')}</span></button>`:`<button class="pkc" data-a="go:picks"><b class="sp">Daily picks</b><span class="lnk">Choose</span></button>`};
 
@@ -40,7 +40,7 @@ V['community']=()=>{const t=X.comTab,all=POSTS.map((p,i)=>({...p,i})).filter(p=>
  const km=p=>parseFloat(p.dist),list=t==='near'?all.sort((a,b)=>km(a)-km(b)):t==='follow'?all.filter(p=>X.follow.includes(p.u)):all.sort((a,b)=>score(b)-score(a));
  const body=t==='mine'?(X.myposts.length?X.myposts.map((p,i)=>myCard(p,i,true)).join(''):`<div class="emptyst" style="padding-top:44px"><div class="eh">${ic('pen')}</div><b>Nothing posted yet</b><button class="btn" style="width:auto;padding:0 22px" data-a="newpost">Write a post</button></div>`)
   :`${t==='you'?picksCard()+X.myposts.slice(0,1).map((p,i)=>myCard(p,i)).join(''):''}${list.length?list.map((p,k)=>{const w=t==='you'&&pk.find(x=>x.i===p.i);return nbCard(p,k,w?w.why:'')}).join(''):`<div class="empty">${t==='follow'?'Follow someone from Nearby to see them here.':'Every post is hidden. Restore them from Reduced recommendations.'}</div>`}`;
- return `${S.mode==='pro'?TH('Community','',`<span class="row" style="gap:8px">${tools}</span>`):`${backbar(tools)}<h1 style="margin-top:6px">Community</h1>`}
+ return `${S.mode==='pro'?TH('Community','',`<span class="row" style="gap:8px">${tools}</span>`):`${backbar(tools)}<h1>Community</h1>`}
  ${seg2([['you','For you'],['near','Nearby'],['follow','Following'],['mine','Mine']],t,'comtab','margin-top:14px')}
  ${body}`};
 
@@ -51,14 +51,14 @@ V['picks']=()=>{const K=X.picks,l=picksOf();return `${H('Daily picks')}
  <div class="tpg">${TOPICS.map(([k,n,p],i)=>{const on=K.topics.includes(k);return `<button class="${on?'on':''}" style="--i:${i}" data-a="pktopic:${k}" aria-pressed="${on}">${im(POSTS[p[0]].img,'','s')}<span>${n}</span>${on?`<i>${ic('check')}</i>`:''}</button>`}).join('')}</div>
  <div class="glabel">Arrives at</div>
  <div class="pkt" role="radiogroup" aria-label="Delivery time">${PTIMES.map((t,i)=>`<button role="radio" aria-checked="${K.time===t}" class="${K.time===t?'on':''}" data-a="pktime:${t}"><i style="--h:${i/(PTIMES.length-1)}"></i><span>${t}</span></button>`).join('')}</div>
- ${l.length?`<div class="sec"><h2>This morning</h2><button class="lnk" data-a="pktest">Preview the alert</button></div><div class="list">${l.map(p=>`<button class="li" data-a="post:${p.i}">${pf(POSTS[p.i].img,'width:56px;height:56px;flex:none')}<div class="sp t">${POSTS[p.i].u}</div><span class="chev">${ic('right')}</span></button>`).join('')}</div>`:''}
+ ${l.length?`<div class="sec"><h2>This morning</h2><button class="lnk" data-a="pktest">Preview the alert</button></div><div class="list">${l.map(p=>`<button class="li" data-a="post:${p.i}">${pf(POSTS[p.i].img)}<div class="sp t ser">${POSTS[p.i].u}</div><span class="chev">${ic('right')}</span></button>`).join('')}</div>`:''}
 `};
 
 /* ---------- P108 New Post ---------- */
-const drPrev=()=>{const d=X.dr;return `<div class="dpv">${d.img?`<div class="pf" style="height:230px">${pim(d.img)}</div>`:''}<div class="row" style="margin-top:${d.img?10:0}px">${avatar(X.nick||'Y',30)}<div class="sp"><b>${esc(X.nick)}</b>${d.place&&d.loc&&!isHome(d.loc)?`<div class="sub">${esc(areaOf(d.loc))}</div>`:''}</div></div><p class="ser ${d.img?'pcap':'ptx'}" id="dpc" style="margin:8px 0 0;white-space:pre-line">${d.cap?esc(d.cap):'<span class="faint">Your words appear here</span>'}</p></div>`};
+const drPrev=()=>{const d=X.dr;return `<div class="dpv">${d.img?`<div class="pf" style="height:300px">${pim(d.img)}</div>`:''}<div class="row pwho">${avatar(X.nick||'Y',50)}<div class="sp"><b class="ser">${esc(X.nick)}</b>${d.place&&d.loc&&!isHome(d.loc)?`<div class="one">${esc(areaOf(d.loc))}</div>`:''}</div></div><p class="ser ${d.img?'pcap':'ptx'}" id="dpc" style="white-space:pre-line">${d.cap?esc(d.cap):'<span class="faint">Your words appear here</span>'}</p></div>`};
 V['compose']=()=>{const d=X.dr,src=d.src||(d.img?/^data:/.test(d.img)?'up':'j':'t'),js=allE().filter(e=>e.img),home=isHome(d.loc),ok=d.cap.trim()||d.img;
- return `${backbar(`<button class="btn sm acc" id="drgo" data-a="drpost" ${ok?'':'disabled'}>Post</button>`,'Cancel')}<h1 style="margin-top:6px">New post</h1>
- <textarea class="ink" id="drcap" rows="4" maxlength="400" style="margin-top:14px" placeholder="What did you notice?" aria-label="Post text">${esc(d.cap)}</textarea>
+ return `${backbar(`<button class="btn sm acc" id="drgo" data-a="drpost" ${ok?'':'disabled'}>Post</button>`,'Cancel')}<h1>New post</h1>
+ <textarea class="ink" id="drcap" rows="5" maxlength="400" style="margin-top:14px" placeholder="What did you notice?" aria-label="Post text">${esc(d.cap)}</textarea>
  ${seg2([['j','From journal'],['up','Upload'],['t','Text only']],src,'drsrc','margin-top:8px')}
  ${src==='j'?`<div class="jpk hscr">${js.map(e=>`<button class="${d.img===e.img?'on':''}" data-a="drpick:${e.id}" aria-pressed="${d.img===e.img}" aria-label="${esc(e.title)}">${pf(e.img)}</button>`).join('')}</div>`:src==='up'?`<button class="upb" data-a="drup">${ic('img')}<b class="sp">${/^data:/.test(d.img||'')?'Choose another photo':'Choose a photo'}</b></button>`:''}
  <input type="file" id="drf" accept="image/*" hidden>

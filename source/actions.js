@@ -115,7 +115,8 @@ Object.assign(A,{
  sby:k=>{X.sdraft.by=k;rr()},
  seal:()=>{const d=X.sdraft,b=d.b.trim();if(!b){nope('sdb');toast('Write something to seal first');return}if(d.by==='date'&&!(d.date>'2026-11-15')){nope('sdon');toast('Pick a date after today');return}
   X.seals.unshift({by:d.by,on:d.by==='date'?d.date:d.place,made:'2026-11-15',b});d.b='';rr();const sc=ph.querySelector('.scr:not(.leave)');sc.scrollTo({top:0,behavior:RM()?'auto':'smooth'});toast('Sealed. See you then')},
- unseal:i=>{X.seals[+i].open=true;rr()},
+ // the seal breaks and the flap lifts first; then the letter takes the envelope's place
+ unseal:i=>{const el=ph.querySelector(`.scr:not(.leave) .env[data-k="${i}"]`),end=()=>cur()==='sealed'?rr():save();X.seals[+i].open=true;if(!el||RM()){end();return}el.classList.add('opening');setTimeout(end,950)},
  marks:()=>{X.mkok='';go('marks')},
  mkans:v=>{X.mkok=v;rr()},
  mkdone:()=>{S.stack.length>1?back():tab(root())},

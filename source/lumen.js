@@ -15,24 +15,38 @@ const vivid=(c,k)=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return c.map(x=>Math.max(0
 const moodPal=(v,e)=>{const s=x=>x*x*(3-2*x),k=s(v<.5?v*2:v*2-1),[a,b]=v<.5?['h','m']:['m','l'],E=s(s(Math.max(0,Math.min(1,e))));return MOOD_PAL.hs.map((_,i)=>{const c=mix3(mix3(MOOD_PAL[a+'s'][i],MOOD_PAL[b+'s'][i],k),mix3(MOOD_PAL[a+'t'][i],MOOD_PAL[b+'t'][i],k),E);return vivid(c,i===4?1:1+.8*(1-Math.abs(2*E-1)))})};
 const moodVars=(v,e)=>{const p=moodPal(v,e);return `--m0:${css3(p[0])};--m1:${css3(p[1])};--m2:${css3(p[2])};--m3:${css3(p[3])};--m4:${css3(p[4])}`};
 
-/* Light through mist: two slow pools of colour with no outline, falling away to nothing before the edge of the canvas.
+/* A drop of glass with light moving in it: petals that cross inside, a lit rim, a window on its shoulder.
    t time, e how stirred (0..1), a..f the mood's five colours from its depth to its highlight. The speed does not depend on e, so a change of mood never makes it jump. */
 const LUM_FS=`precision highp float;varying vec2 p;uniform float t,e;uniform vec3 a,b,c,d,f;
 void main(){
- float T=t*.3,r=length(p);
- // mist: the space bends a little, more when stirred
- vec2 w=p+(.07+.13*e)*vec2(sin(p.y*2.3+T*1.1),cos(p.x*2.1-T*.9));
- vec2 u=w-vec2(-.17+.12*sin(T*.7),.15+.12*cos(T*.6));
- vec2 v=w-vec2(.24+.14*cos(T*.5+1.),-.22+.14*sin(T*.6+2.));
- float k=exp(-dot(u,u)*3.2)*(.93+.07*sin(T*1.3)),m=exp(-dot(v,v)*3.8);
- vec3 col=mix(b,mix(a,b,.5),smoothstep(.3,1.,r)*.6);
- col=mix(col,d,m*.75);
- col=mix(col,c,k*.82);
- col=mix(col,f,k*k*k*(.3+.4*e));
- // a trace of grain, so the slow fall of light shows no bands
- col+=vec3((fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.014);
- float al=(1.-smoothstep(.3,.97,length(mix(p,w,.5))))*(1.-smoothstep(.84,1.,r));
- gl_FragColor=vec4(clamp(col,0.,1.)*al,al);}`;
+ float r=length(p),an=atan(p.y,p.x);
+ float R=.74+.010*sin(t*.8)+e*(.020*sin(an*3.+t*1.2)+.012*sin(an*5.-t*1.9));
+ vec2 q=p/R;float rr=length(q),z=sqrt(max(0.,1.-rr*rr));
+ vec2 u=q*(1.18-.46*z);float T=t*.4;
+ vec2 w=u*1.15;
+ for(int i=1;i<5;i++){float k=float(i);w+=(.62/k)*vec2(sin(k*1.6*w.y+T*1.2+k*1.3),cos(k*1.45*w.x-T+k*2.4));}
+ float n1=.5+.5*sin(w.x*1.5+w.y*.8),n2=.5+.5*sin(w.y*1.7-w.x*.6+T*.7),n3=.5+.5*sin(w.x*.9-w.y*1.2-T*.5);
+ vec3 col=mix(b,d,smoothstep(.45,1.,n1));
+ col=mix(col,c,smoothstep(.35,.95,n2));
+ col=mix(col,a,smoothstep(.52,1.,n3)*.82);
+ // petals of light that cross inside the glass
+ float g=0.;
+ for(int j=0;j<3;j++){float k=float(j),s=k*2.094+T*.32;vec2 m=vec2(u.x*cos(s)-u.y*sin(s),u.x*sin(s)+u.y*cos(s));
+  float y=m.y-.30*sin(m.x*2.1+T*1.7+k*1.9)*(1.-.55*m.x*m.x);g+=(.011+.006*e)/(abs(y)+.016)*smoothstep(1.02,.15,abs(m.x));}
+ col+=mix(c,f,.72)*g*.62*smoothstep(1.,.45,rr);
+ float core=exp(-dot(u,u)*5.2);col+=f*core*(.20+.10*sin(t*1.1));
+ // glass: darker towards the foot, a lit rim, a soft window and its echo
+ col*=.80+.34*z+.16*q.y;
+ float rim=pow(1.-z,3.2);col=mix(col,mix(c,f,.55),rim*(.34+.34*smoothstep(-.3,1.,q.y-q.x*.4)));
+ col-=a*.0+vec3(.10)*pow(1.-z,2.)*smoothstep(.2,-1.,q.y);
+ vec2 h=(q-vec2(-.30,.52))*mat2(.86,.5,-.5,.86);float hi=exp(-(h.x*h.x*7.+h.y*h.y*34.));col+=vec3(1.)*hi*.62;
+ vec2 h2=q-vec2(.36,-.60);col+=f*exp(-dot(h2,h2)*26.)*.26;
+ float al=1.-smoothstep(.972,1.,rr);
+ float o=max(0.,r-R),gl=exp(-o*10.5)*(.40+.12*e)*(1.-smoothstep(.74,1.,r));
+ vec3 hc=mix(b,c,.45+.35*sin(an+t*.4));
+ col=clamp(col,0.,1.);
+ vec3 O=col*al+hc*gl*(1.-al);float A=al+gl*(1.-al);
+ gl_FragColor=vec4(O,A);}`;
 /* The same light without WebGL: soft radial gradients in Canvas 2D, drawn small and scaled up.
    kind is 'orb' (the Agent's, round and full) or 'mood' (fades out). colours run from depth to highlight, as in MOOD_PAL. */
 const ORB_SOFT=['#d9481f','#ffb35c','#ffd9a0','#ef6a2f','#fff1d6'].map(hex3);

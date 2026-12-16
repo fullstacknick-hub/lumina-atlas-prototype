@@ -8,10 +8,13 @@
 <!-- fonts load without blocking: a slow font host must not hold back the page or its local photos -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..600;1,400..600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>(d=>{let p=null;try{p=localStorage.getItem("lumina-motion")}catch(e){}d.dataset.motion=p||"full"})(document.documentElement)</script>
 <style>
-:root{color-scheme:light dark;--pg:light-dark(#ececee,#1b1b1e);--pgink:light-dark(#19191b,#ededf0);--pgsub:light-dark(#55565c,#b2b2b9);--pgline:light-dark(#d3d3d7,#3a3a40);--pgcard:light-dark(#fff,#2a2a2e);--serif:"Brygada 1918","Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,SimSun,Georgia,serif;--fsa:.425}
+/* Until Instrument Serif has loaded, or with no connection: Times, brought to its width and line so nothing re-wraps */
+@font-face{font-family:"Lumina Latin";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Times");size-adjust:86%;ascent-override:115%;descent-override:36%;line-gap-override:0%}
+@font-face{font-family:"Lumina Latin";font-style:italic;src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Times Italic");size-adjust:88%;ascent-override:112%;descent-override:35%;line-gap-override:0%}
+:root{color-scheme:light dark;--pg:light-dark(#f1f0ef,#111110);--pgink:light-dark(#21201c,#eeeeec);--pgsub:light-dark(#63635e,#b5b3ad);--pgline:light-dark(#dad9d6,#31312e);--pgcard:light-dark(#fdfdfc,#191918);--serif:"Instrument Serif","Lumina Latin",Georgia,"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,SimSun,serif;--fsa:none}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -20,7 +23,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 input,textarea{font:inherit;color:inherit}
 img{max-width:100%}
 :focus-visible{outline:2px solid var(--acc,#E55524);outline-offset:2px}
-.mono{font-family:"Geist Mono","SF Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mono{font-family:Geist,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .ser{font-family:var(--serif);font-size-adjust:var(--fsa);font-weight:400}
 
 /* ---------- page ---------- */
@@ -72,24 +75,24 @@ aside h2{font:600 14px/1.3 Geist,sans-serif;margin:30px 0 12px}
 @media(max-width:559px){.wrap{padding:0 0 32px;gap:28px}.stagecol{display:block}.stage{overflow:hidden}aside{padding:0 16px}aside h1{font-size:48px}}
 
 /* ---------- device ---------- */
-/* only as much phone as the screen needs: a thin black edge and the shadow it casts */
-.device{position:absolute;left:0;top:0;width:428px;height:900px;transform-origin:0 0;padding:13px}
-.device::before{content:"";position:absolute;inset:6px;border-radius:62px;background:#0b0b0c;box-shadow:0 0 0 .5px light-dark(rgba(0,0,0,.5),rgba(255,255,255,.28)),0 44px 70px -42px rgba(16,18,28,.5),0 14px 26px -18px rgba(16,18,28,.28)}
-.device.bare{padding:0}
-.device.bare::before{display:none}
+.device{position:absolute;left:0;top:0;width:428px;height:900px;transform-origin:0 0;padding:13px;border-radius:68px;
+ background:linear-gradient(135deg,#d9d6d0 0%,#a8a59f 18%,#e8e6e1 34%,#8f8c86 58%,#cfccc6 78%,#9c9993 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 0 2.5px #3a3936,inset 0 0 0 4px #0c0c0c,0 50px 90px -40px rgba(30,25,20,.55),0 22px 34px -22px rgba(30,25,20,.4)}
+.device::before,.device::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(#b8b5ae,#8a8781);left:-2px}
+.device::before{top:196px;height:60px}.device::after{top:268px;height:60px}
+.device.bare{padding:0;border-radius:0;background:none;box-shadow:none}
+.device.bare::before,.device.bare::after{display:none}
 .device.bare .ph{border-radius:0}
 
-/* ---------- phone tokens: white paper and neutral ink, so the photographs bring the colour. --card fills only things that are objects or that need you ---------- */
-.ph{--bg:#fff;--bg2:#fafafa;--card:#f3f3f3;--card2:#e6e6e7;--line:rgba(20,20,26,.12);--ink:#19191b;--sub:#58595f;--faint:#6c6d74;--glass:rgba(255,255,255,.8);
+/* ---------- phone tokens: the colours of 2.8.1, every screen uses these and nothing else. --acc and --acci are set in applyTheme ---------- */
+.ph{--bg:#fdfdfc;--bg2:#f9f9f8;--card:#f1f0ef;--card2:#e9e8e6;--line:rgba(33,32,28,.1);--ink:#21201c;--sub:#63635e;--faint:#767670;--glass:rgba(253,253,252,.74);
  --so:#FFF0F1;--soi:#C82E3C;
- --us:#e8f3e9;--usi:#2a7e3b;--ai:#eeeeef;--aii:#58595f;--aib:#b9bac0;--warn:#fff5e9;--warni:#a14100;
- /* three voices: --serif is what you wrote, mono is what the phone recorded, Geist is the app and its guesses. --fsa evens out the x-height, so the wide serif fits where a narrow one was drawn */
- --serif:"Brygada 1918","Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,SimSun,Georgia,serif;--fsa:.425;--status-height:51px;--rp:4px;
+ --us:#e3f2e3;--usi:#2a7e3b;--ai:#ecebe8;--aii:#5b5a55;--aib:#c6c4bd;--warn:#fff7ed;--warni:#a14100;
+ --serif:"Instrument Serif","Lumina Latin",Georgia,"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,SimSun,serif;--fsa:none;--status-height:51px;--rp:20px;
  position:relative;width:402px;height:874px;border-radius:55px;overflow:hidden;background:var(--bg);color:var(--ink);
  font:15px/1.55 Geist,"SF Pro Text",system-ui,sans-serif;isolation:isolate;-webkit-font-smoothing:antialiased}
-/* dark is a darkroom: true black, so the prints are the only light */
-.ph.dark{--bg:#000;--bg2:#101011;--card:#19191b;--card2:#29292c;--line:rgba(240,240,246,.15);--ink:#ededf0;--sub:#b2b2b9;--faint:#8e8e96;--glass:rgba(24,24,26,.78);
- --so:#442829;--soi:#FF9198;--us:#14251a;--usi:#71d083;--ai:#222225;--aii:#b2b2b9;--aib:#56565e;--warn:#2b1a0a;--warni:#ffa057}
+.ph.dark{--bg:#111110;--bg2:#191918;--card:#222221;--card2:#2a2a28;--line:rgba(238,238,236,.1);--ink:#eeeeec;--sub:#b5b3ad;--faint:#8f8e86;--glass:rgba(25,25,24,.72);
+ --so:#442829;--soi:#FF9198;--us:#1b2a1e;--usi:#71d083;--ai:#292927;--aii:#b5b3ad;--aib:#55534d;--warn:#331e0b;--warni:#ffa057}
 .sb{position:absolute;top:0;left:0;right:0;height:var(--status-height);display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 46px;font:600 16px/1 Geist,sans-serif;z-index:55;pointer-events:none;color:var(--ink);transition:color .2s}
 .sb.w{color:#fff}
 /* one sheet of frosted paper under the clock and the bar together. Two would show a seam.
@@ -119,7 +122,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .sec h2{font:400 24px/1.1 var(--serif);font-size-adjust:var(--fsa);margin:0}
 .lnk{color:var(--acci);font-weight:500;font-size:13px;min-height:32px;display:inline-flex;align-items:center;gap:2px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;width:100%;transition:transform .12s,opacity .12s;font-size:15px}
-.btn.acc{background:var(--accf);color:#fff}
+.btn.acc{background:var(--acc);color:#fff}
 .btn:active{transform:scale(.985);opacity:.9}
 .btn.ghost{background:var(--card);color:var(--ink)}
 .btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
@@ -133,8 +136,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .icb.glass{background:rgba(20,20,18,.32);color:#fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 /* small chips: tags and quick fills. Where a fact came from is told by its typeface, not by a chip */
 .pv{display:inline-flex;align-items:center;gap:5px;font:400 12.5px/1 Geist,sans-serif;padding:6px 9px;border-radius:7px;white-space:nowrap;background:var(--card);color:var(--sub)}
-/* Lumina's guess, until you take it as yours */
-.gs{text-decoration:underline dotted 1.5px color-mix(in srgb,var(--ink) 38%,transparent);text-underline-offset:.28em;text-decoration-skip-ink:none}
+
 /* toggles & segmented */
 .tg{position:relative;width:50px;height:30px;border-radius:15px;background:var(--card2);flex:none;transition:background .2s}
 .ph.dark .tg[aria-checked=false]{background:#262624;box-shadow:inset 0 0 0 1.5px #6f6d66}
@@ -170,7 +172,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .nav .tab.on{color:var(--ink)}
 .nav .tab.on svg.i{stroke-width:2}
 .nav .tab svg.i{width:22px;height:22px}
-.shut{width:56px;height:56px;border-radius:50%;background:var(--accf);color:#fff;display:grid;place-items:center;margin:auto;box-shadow:0 0 0 4px var(--bg),0 8px 18px -6px var(--acc);transition:transform .12s}
+.shut{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;margin:auto;box-shadow:0 0 0 4px var(--bg),0 8px 18px -6px var(--acc);transition:transform .12s}
 .shut:active{transform:scale(.92)}
 .shut svg.i{width:25px;height:25px;stroke-width:1.8}
 .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,24px) scale(.94);opacity:0;background:rgba(17,17,16,.9);color:#eeeeec;font-size:13px;padding:10px 16px;border-radius:14px;z-index:90;transition:opacity .25s,transform .5s var(--spring);pointer-events:none;max-width:340px;width:max-content;text-align:center;backdrop-filter:blur(10px)}
@@ -195,7 +197,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .cover{position:relative;display:block;width:100%;height:440px;border-radius:24px;overflow:hidden;margin-top:16px;color:#fff;text-align:start}
 .cover img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
 .cover .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,transparent 26%,transparent 52%,rgba(0,0,0,.72) 100%)}
-.cover .tl{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;font:500 11px/1 "Geist Mono",monospace;opacity:.92}
+.cover .tl{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;font:500 11px/1 Geist,system-ui,sans-serif;opacity:.92}
 .cover .bt{position:absolute;left:20px;right:20px;bottom:18px}
 .cover h3{font:400 38px/1 var(--serif);font-size-adjust:var(--fsa);margin:0 0 8px}
 .cover p{margin:0;font-size:13.5px;line-height:1.55;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -218,7 +220,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);color:var(--sub)}
 .cats button.on{background:var(--ink);color:var(--bg);box-shadow:none}
-.cats button .c{font-family:"Geist Mono",monospace;font-size:10.5px;opacity:.6;margin-left:5px}
+.cats button .c{font-family:Geist,system-ui,sans-serif;font-size:10.5px;opacity:.6;margin-left:5px}
 .mas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:start}
 .mas .col{display:grid;gap:12px}
 .jc{display:block;width:100%;text-align:start}
@@ -267,10 +269,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .bigsh:active i{transform:scale(.9)}
 .bigsh.pro{box-shadow:inset 0 0 0 4px var(--acc)}
 .hint{font-size:12px;justify-self:center;background:rgba(20,20,18,.42);padding:7px 12px;border-radius:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.exif{display:flex;justify-content:space-between;font:500 11px/1 "Geist Mono",monospace;color:#FFD60A;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px)}
+.exif{display:flex;justify-content:space-between;font:500 11px/1 Geist,system-ui,sans-serif;color:#FFD60A;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px)}
 .exif span{display:grid;gap:5px;text-align:center}
 .exif small{font-size:9px;color:rgba(255,255,255,.55);letter-spacing:.06em}
-.raw{height:30px;padding:0 10px;border-radius:8px;font:700 11px/1 "Geist Mono",monospace;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);color:#fff;background:rgba(0,0,0,.3)}
+.raw{height:30px;padding:0 10px;border-radius:8px;font:700 11px/1 Geist,system-ui,sans-serif;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);color:#fff;background:rgba(0,0,0,.3)}
 .raw.on{background:#FFD60A;color:#000;box-shadow:none}
 .histo{display:flex;align-items:flex-end;gap:1px;height:26px;width:64px;padding:3px;border-radius:6px;background:rgba(0,0,0,.4)}
 .histo i{flex:1;background:rgba(255,255,255,.75);border-radius:1px}
@@ -283,14 +285,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .hero .tb{position:absolute;top:56px;left:12px;right:12px;display:flex;gap:6px;z-index:2}
 .hero .bt{position:absolute;left:20px;right:20px;bottom:22px}
 .hero h2{font:400 44px/1 var(--serif);font-size-adjust:var(--fsa);margin:8px 0 0}
-.plate{font:500 11px/1 "Geist Mono",monospace;opacity:.85;display:flex;gap:10px}
+.plate{font:500 11px/1 Geist,system-ui,sans-serif;opacity:.85;display:flex;gap:10px}
 .read{font:400 21px/1.5 var(--serif);font-size-adjust:var(--fsa);margin:22px 0 0}
 .read{white-space:pre-wrap;overflow-wrap:anywhere}
 .read.gs{font:400 17px/1.75 Geist,"SF Pro Text",system-ui,sans-serif;color:var(--ink)}
 .ttl2{font:400 40px/1.05 var(--serif);font-size-adjust:var(--fsa);margin:14px 0 0}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin-top:12px}
 .kv div{background:var(--card);padding:12px}
-.kv b{display:block;font:500 15px/1.2 "Geist Mono",monospace;margin-top:4px}
+.kv b{display:block;font:500 15px/1.2 Geist,system-ui,sans-serif;margin-top:4px}
 .ledger{border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:4px 16px}
 .lg{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0}
 .lg+.lg{box-shadow:inset 0 1px 0 var(--line)}
@@ -307,17 +309,17 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 /* ---------- capture / organize ---------- */
 .typerow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
 .typerow div{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:500}
-.typerow b{font:500 11px/1 "Geist Mono",monospace;color:var(--faint)}
+.typerow b{font:500 11px/1 Geist,system-ui,sans-serif;color:var(--faint)}
 .asset{border-radius:20px;background:var(--card);padding:16px;display:grid;gap:12px}
 .asset+.asset{margin-top:10px}
 .ahd{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
-.st{font:500 10.5px/1 "Geist Mono",monospace;padding:5px 8px;border-radius:7px;background:var(--us);color:var(--usi)}
+.st{font:500 10.5px/1 Geist,system-ui,sans-serif;padding:5px 8px;border-radius:7px;background:var(--us);color:var(--usi)}
 .st.bad{background:#ffe5e5;color:#c22a3a}.ph.dark .st.bad{background:#4a2426;color:#ff9198}
 .st.busy{background:var(--dv);color:var(--dvi)}
 .ph3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px}
 .ph3 button{position:relative;height:120px;border-radius:12px;overflow:hidden}
 .ph3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph3 span{position:absolute;left:6px;bottom:6px;font:500 9.5px/1 "Geist Mono",monospace;color:#fff;background:rgba(0,0,0,.45);padding:3px 5px;border-radius:5px}
+.ph3 span{position:absolute;left:6px;bottom:6px;font:500 9.5px/1 Geist,system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:3px 5px;border-radius:5px}
 .wave{display:flex;align-items:center;gap:2px;height:34px}
 .wave i{display:block;width:3px;border-radius:2px;background:var(--ink);opacity:.35}
 .wave i.pl{opacity:.9;background:var(--acc)}
@@ -344,17 +346,17 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .diff s{color:var(--faint)}
 
 /* ---------- Pro ---------- */
-.num{font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums}
-.probadge{font:600 10px/1 "Geist Mono",monospace;padding:4px 6px;border-radius:5px;background:var(--ink);color:var(--bg);letter-spacing:.06em}
+.num{font-family:Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.probadge{font:600 10px/1 Geist,system-ui,sans-serif;padding:4px 6px;border-radius:5px;background:var(--ink);color:var(--bg);letter-spacing:.06em}
 .chart{outline:0;display:block}
 .chart:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
-.big{font:500 44px/1 "Geist Mono",monospace;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big{font:500 44px/1 Geist,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .tiles2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:12px}
 .tiles2 button{background:var(--card);padding:14px;text-align:start;display:grid;gap:4px}
-.tiles2 .vv{font:500 24px/1 "Geist Mono",monospace;letter-spacing:-.03em}
+.tiles2 .vv{font:500 24px/1 Geist,system-ui,sans-serif;letter-spacing:-.03em}
 .spk{display:block;margin-top:6px}.spk svg{display:block;width:100%;height:30px;overflow:visible}.spx{display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--faint)}.spx i{font-style:normal}
 .zones{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:10px 0 8px}
-.zl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font:500 10px/1.3 "Geist Mono",monospace;color:var(--faint)}
+.zl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font:500 10px/1.3 Geist,system-ui,sans-serif;color:var(--faint)}
 .shield{display:flex;gap:14px;align-items:center;width:100%;text-align:start}
 .ring{width:54px;height:54px;flex:none}
 .tone{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -368,7 +370,7 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .meter i{display:block;height:100%;background:var(--ink)}
 .log{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0}
 .log+.log{box-shadow:inset 0 1px 0 var(--line)}
-.log .tm{font:500 11px/1.4 "Geist Mono",monospace;color:var(--faint);padding-top:2px}
+.log .tm{font:500 11px/1.4 Geist,system-ui,sans-serif;color:var(--faint);padding-top:2px}
 .week{display:flex;gap:3px;align-items:flex-end;height:36px}
 .week i{flex:1;background:var(--ink);opacity:.18;border-radius:2px}
 /* settings */
@@ -389,8 +391,8 @@ textarea.ed{width:100%;min-height:180px;border-radius:16px;border:1px solid var(
 .sw button{border-radius:16px;background:var(--card);padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:500;box-shadow:inset 0 0 0 1.5px transparent}
 .sw button.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .sw .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -6px 10px rgba(0,0,0,.15)}
-.sw small{font:400 10px/1 "Geist Mono",monospace;color:var(--faint)}
-.ph-pend{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;background:repeating-linear-gradient(135deg,var(--card) 0 10px,var(--card2) 10px 11px);color:var(--faint);font:500 10px/1.3 'Geist Mono',monospace;letter-spacing:.02em;text-transform:uppercase}
+.sw small{font:400 10px/1 Geist,system-ui,sans-serif;color:var(--faint)}
+.ph-pend{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;background:repeating-linear-gradient(135deg,var(--card) 0 10px,var(--card2) 10px 11px);color:var(--faint);font:500 10px/1.3 Geist,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .ph-pend span{background:var(--bg);padding:3px 6px;border-radius:5px;max-width:100%}
 .thumb .ph-pend span,.ph3 .ph-pend span,.av .ph-pend span{display:none}
 .slot{display:grid;place-items:center;text-align:center;min-height:540px;color:var(--sub)}
@@ -495,7 +497,7 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
 <div class="wrap">
  <div class="stagecol"><div class="stage" id="stage"><div class="device" id="dev"><div class="ph" id="ph"></div><div class="islw" id="islw"></div></div></div></div>
  <aside>
-  <div class="kick">Capstone prototype · all 115 screens · v3.0.0</div>
+  <div class="kick">Capstone prototype · all 115 screens · v3.1.0</div>
   <h1>Lumina Atlas<br>a field journal of light</h1>
   <p class="lede">Every entry begins as a photograph. The phone records the time and the place, you add the words, and Lumina makes a few suggestions you can keep or refuse. Tap through the phone, or open any of the 115 screens below.</p>
   <h2>Contents</h2>
@@ -513,15 +515,15 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
 
   <section class="rat">
    <h2>Design rationale</h2>
-   <p><b>Direction.</b> The first version leaned on illustration and a familiar card UI. This one treats the journal as a printed photo book on white paper. Photographs keep the square corners of prints, and nothing sits in a box unless it is an object or needs an answer. The serif is Brygada 1918, a revival of a typeface cast in metal for a country’s first books: a little uneven, and easy to read for a whole page.</p>
+   <p><b>Direction.</b> The photographs are the colour, so the journal around them is plain: off-white paper, sand grey, ink, and one orange for the thing to press. Each key screen has one large thing on it, which is a photograph, a drawing, or a single figure as tall as a photograph. Everything around it stays quiet. The serif is Instrument Serif, set very large, and the small print is gone.</p>
    <h3>One model, two depths</h3>
    <p>Lifestyle and Pro read the same entries, assets, theme and privacy state. Lifestyle opens on a single full-bleed cover story, a week strip and a two-column feed where photographs set the rhythm. Pro opens on numbers: a seven or thirty-day chart, four small-multiple trends, heart-rate zones and a privacy ring. Switching modes in Settings keeps you on Settings and changes the floating bar beneath your thumb, so the relationship is shown rather than explained.</p>
    <h3>The type tells you who is speaking</h3>
-   <p>Three voices, and no badges. What the phone recorded, such as the time, the place or an aperture, is set in a typewriter face. What you wrote is set in the journal’s serif. What Lumina suggests is set in the app’s own plain type with a dotted line under it, and it stays that way until you keep it. Then the sentence changes typeface in front of you, because now it is yours.</p>
-   <h3>The page takes the light of its photograph</h3>
-   <p>The app itself is white paper and black ink. Open an entry and the paper turns slightly towards the colours of that day’s photo. The same colours become the dots of the Light Index and the strip of light that runs under each month.</p>
+   <p>Three voices, and no badges. What you wrote stands upright in ink. What Lumina suggests is the same serif in pencil, slanted, and it stays that way until you keep it. Then ink runs over the words from the first letter to the last, because now they are yours. What the phone recorded is set in the plain type of the interface.</p>
+   <h3>A month laid across one day</h3>
+   <p>The month’s report cuts a slice from each day’s photograph and sets the slices side by side, so a month has a pattern of its own. The Light Index lays every entry across a single day, from early morning to midnight, and you can see when you tend to look up.</p>
    <h3>Giving it back</h3>
-   <p>Capturing is only half of a journal. Threads notices when notes return to the same person, object or place, shows the words that made it think so, and draws the connection as a dashed line. Your yes turns that line solid and green; your no removes it. Postcards, the monthly issue and sealed notes return entries to people, including a later you. The Atlas can play the month back pin by pin.</p>
+   <p>Capturing is only half of a journal. Threads notices when notes return to the same person, object or place, shows the words that made it think so, and hangs the pictures on one thread. The thread is dotted while it is a guess. Your yes makes it solid; your no cuts it. Postcards, the monthly issue and sealed notes return entries to people, including a later you. The Atlas can play the month back pin by pin.</p>
    <p>Check-in stopped counting streaks. A day without an entry is shown as a blank page, because a slow journal should never make you feel behind.</p>
    <h3>Human in the loop</h3>
    <p>Suggestions wait for consent. The suggested event link shows its evidence (two photos within 40 m and overlapping minutes) and does nothing until you confirm; both answers are reversible. The weather inference on The Long Way Home is shown as Lumina’s guess, with Correct and Remove beside it. Correct Entry shows a before and after, and your word then replaces the guess everywhere.</p>
@@ -532,7 +534,7 @@ aside>h1{animation-delay:.08s}aside>.lede{animation-delay:.16s}aside>h2,aside>.t
    <h3>Ergonomics</h3>
    <p>The centre of the bar holds what each mode is for: the camera in Lifestyle, the personal agent in Pro. The shutter sits inside the frosted bar as part of it, with no ring cut around it. The Quick Menu is a smaller button in the same glass; it steps aside while you scroll down and opens one labelled panel inside the right thumb's arc. Touch targets are at least 44 px, and accent text uses the spec's separate light and dark tokens so contrast holds in both appearances.</p>
    <h3>References</h3>
-   <p class="note">Studied for craft, not copied: Radix Colors and Radix Themes (neutral scales, 12-step logic), shadcn/ui (restraint, hairline borders), Vaul (bottom sheet behaviour), Sonner (quiet toasts), Vercel's Geist type family, and Apple's Journal, Health and Camera apps for capture and trend patterns.</p>
+   <p class="note">Studied for craft, not copied: transitions.dev and Codrops (motion that answers a touch or follows the scroll), Radix Colors and Radix Themes (neutral scales, 12-step logic), shadcn/ui (restraint, hairline borders), Vaul (bottom sheet behaviour), Sonner (quiet toasts), Vercel's Geist type family, and Apple's Journal, Health and Camera apps for capture and trend patterns.</p>
   </section>
   <section class="credits"><h2>Photo credits</h2><p class="note">Photographs from Unsplash, chosen through Lorem Picsum and used under the Unsplash License. Each caption links to the original and names the photographer.</p><p class="note">The Agent’s orb is powered by <a href="https://shaders.paper.design" target="_blank" rel="noopener">Paper Shaders</a>, © 2026 Paper, Apache License 2.0.</p><div class="cr" id="credits"></div></section>
  </aside>
@@ -600,24 +602,10 @@ const pcount=()=>['home','exif','local','cloudstrip'].filter(k=>S.priv[k]).lengt
 const tg=(on,act,label)=>`<button class="tg" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-a="${act}"></button>`;
 const pv=(k,t)=>`<span class="pv ${k}">${t}</span>`;
 
-/* ---------- the light of a photograph: its colours, read once from the tiny blur placeholder, so it works offline ---------- */
-// TONE[k] = {h,c: hue and strength of its brightest parts, the light itself · s: five colours from its top to its foot · d: one colour for a dot}
-const TONE={};
-const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;
-const oklab=(r,g,b)=>{r=lin(r);g=lin(g);b=lin(b);const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
-const lch=([l,a,b])=>[l,Math.hypot(a,b),(Math.atan2(b,a)*180/Math.PI+360)%360];
-const readTone=k=>new Promise(r=>{const p=PH[k],i=new Image;if(!p||!p.q)return r();i.onerror=r;i.onload=()=>{try{const w=i.width,h=i.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const d=x.getImageData(0,0,w,h).data,rows=Array.from({length:5},()=>[0,0,0,0]),all=[0,0,0,0],sky=[0,0,0,0];
-  for(let n=0;n<w*h;n++){const q=oklab(d[n*4],d[n*4+1],d[n*4+2]),g=.02+Math.hypot(q[1],q[2]),t=rows[Math.min(4,n/w/h*5|0)];[0,1,2].forEach(j=>{t[j]+=q[j]*g;all[j]+=q[j]*g;sky[j]+=q[j]*q[0]**6});t[3]+=g;all[3]+=g;sky[3]+=q[0]**6}
-  const av=t=>lch(t.slice(0,3).map(v=>v/t[3])),[l,ch,hu]=av(all);const[,lc,lh]=av(sky);TONE[k]={h:lh,c:lc,s:rows.map(t=>{const[a,b,e]=av(t);return `oklch(${a.toFixed(3)} ${Math.min(.16,b*1.15).toFixed(3)} ${e.toFixed(0)})`}),d:`oklch(${Math.max(.5,Math.min(.68,l)).toFixed(3)} ${Math.max(.05,Math.min(.17,ch*1.5)).toFixed(3)} ${hu.toFixed(0)})`}}catch(_){}r()};i.src=p.q});
-// the page a photo sits on takes a little of its light. Lightness is fixed, so the text keeps its contrast
-const paperOf=k=>{const t=TONE[k],dk=ph.classList.contains('dark');return t?`--bg:oklch(${dk?.16:.978} ${Math.min(dk?.022:.014,t.c*.34).toFixed(4)} ${t.h.toFixed(0)});--card:oklch(${dk?.24:.938} ${Math.min(dk?.026:.02,t.c*.4).toFixed(4)} ${t.h.toFixed(0)})`:''};
-const paperFor=s=>s==='photo-note'&&entry(S.cur).img?paperOf(entry(S.cur).img):s==='entry-detail'?paperOf('night'):'';
-const lightOf=k=>TONE[k]?`linear-gradient(${TONE[k].s.map((c,i)=>`${c} ${i*25}%`).join(',')})`:'var(--card2)';
-const dotOf=k=>TONE[k]?TONE[k].d:'var(--acc)';
-// the days of a period side by side, each a slice of that day's photograph. A day of words is paper, a quiet day a hairline
-const lightStrip=(days,es,lab)=>`<div class="lstrip" role="img" aria-label="${esc(lab)}">${days.map(d=>{const l=es.filter(e=>e.d===d),p=l.find(e=>e.img);return `<i class="${p?'':l.length?'w':'q'}" ${p?`style="background:${lightOf(p.img)}"`:''}></i>`}).join('')}</div>`;
-// a suggestion that can be taken over: the line changes typeface when it becomes yours
-const draftNote=t=>`<div class="dnote"><span class="sp">${t}</span><button class="lnk" data-a="keepdraft">Keep it as mine</button></div>`;
+// the days of a period side by side, each a slice of that day's photograph. A day of words is a plain bar, a quiet day a faint one
+const lightStrip=(days,es,lab)=>`<div class="lstrip" role="img" aria-label="${esc(lab)}">${days.map(d=>{const l=es.filter(e=>e.d===d),p=l.find(e=>e.img);return `<i class="${p?'':l.length?'w':'q'}" ${p?`style="background-image:url(${srcOf(p.img)})"`:''}></i>`}).join('')}</div>`;
+// a suggestion that can be taken over: the pencil is gone over in ink when it becomes yours
+const draftNote=()=>`<button class="btn sm ghost keep" data-a="keepdraft">${ic('pen')}Keep Lumina’s words</button>`;
 const FORMAL={assisted:['Rain stopped right as I left, so I took the river path instead of the bus. ','When the streetlights flickered on, the water filled with scattered light.'],auto:['','The rain had just stopped, so I detoured along the river before heading home. When the streetlights flickered on, the water filled with scattered light.']};
 const formalBody=()=>X.formalBody??FORMAL[S.draftMode].join('');
 const editBox=t=>`<textarea class="ed" id="edt" aria-label="Journal text">${esc(editText??t)}</textarea><div class="row" style="margin-top:10px"><button class="btn line" data-a="cancel">Cancel</button><button class="btn" data-a="saveedit">Save changes</button></div>`;
@@ -647,6 +635,9 @@ SECTIONS.forEach(([t,l])=>l.forEach(([k,p,n])=>LABEL[k]=[p,n]));
 const LATER={map:['Memory Atlas','P04','map'],'journal-calendar':['Calendar','P05','cal'],footprints:['Footprints','P53','pin'],fitness:['Fitness','P45','run'],voice:['Voice Recorder','P14','mic'],stars:['My Favorites','P10','heart'],todos:['To-Do List','P11','list'],checkin:['Daily Check-In','P12','check'],community:['Stroll Community','P26','chat'],album:['Light Gallery','P08','img'],event:['Old Town Walk','P25','map'],health:['Health Data','P38','pulse'],sources:['Data Sources','P47','phone'],export:['Export Notes','P86','share'],'pro-journal':['Pro Journal','P65','notes'],run:['Run Detail','P46','run'],storage:['Data & Storage','P85','db'],profile:['Profile','P78','user'],lang:['App Language','P81','globe'],region:['Country & Region','P82','pin'],about:['About Lumina','P89','star'],help:['Help & FAQ','P90','help'],feedback:['Feedback','P91','chat'],subscription:['Subscription','P87','star'],search:['Search Journals','P06','search']};
 const BAR={life:[['assistant-home','Journal','notes'],['map','Atlas','map'],['journal-calendar','Calendar','cal'],['settings','Me','user']],pro:[['summary','Overview','pulse'],['footprints','Footprints','pin'],['community','Community','chat'],['settings','Settings','gear']]};
 const hasBar=s=>isTab(s); // the tab bar belongs to the tabs; every other screen has a way back
+// a screen whose top is one large field (.sky in light.css): the title and one big thing stand in it
+const SK=(t,inner='',right='',cls='')=>`${backbar(right)}<section class="lit sky ${cls}"><h1>${t}</h1>${inner}</section>`;
+const srcOf=k=>PH[k]?PH[k].src||`img/s/${k}.webp`:'';
 const IMM=['agent','sanctuary','mood-check','breathe','let-go'];
 const isTab=s=>BAR[S.mode].some(b=>b[0]===s);
 const EXIF={ginkgo:['24 mm','ƒ/1.78','1/640 s','ISO 64'],night:['24 mm','ƒ/1.78','1/30 s','ISO 1250'],rain:['48 mm','ƒ/1.78','1/60 s','ISO 640'],coffee:['24 mm','ƒ/1.78','1/250 s','ISO 80']};
@@ -659,10 +650,11 @@ const emblem=(s=30)=>`<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-h
 V['assistant-home']=()=>{
  const today=S.entries.filter(e=>e.img)[0],plain=!S.q&&S.cat==='All';
  const wk=weekOf(X.wk);
- return `<div class="mast"><div class="wm">Lumina</div><button class="icb" data-a="go:stars" aria-label="My Favorites">${ic('heart')}</button></div>
- <div class="dateline" data-nt>${LG()==='en'?'Sunday, 15 November':dfmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(2026,10,15))}</div>
- ${plain?`<button class="cover" data-a="open:${today.id}">${im(today.img)}<div class="sh"></div><div class="bt"><h3>${esc(today.title)}</h3></div></button>`:''}
+ const day=new Date(2026,10,15);
+ return `<div class="mast"><div class="wm">Lumina<i>.</i></div><button class="icb" data-a="go:stars" aria-label="My Favorites">${ic('heart')}</button>
+  <div class="when" data-nt>${dfmt({weekday:'long'}).format(day)}<br>${dfmt({month:'long'}).format(day)}</div><div class="sun" aria-hidden="true">${day.getDate()}</div></div>
  <label class="search">${ic('search')}<input id="q" type="search" placeholder="Search journals" value="${esc(S.q)}" data-in="q" aria-label="Search journals"></label>
+ ${plain?`<button class="cover" data-a="open:${today.id}">${im(today.img)}<div class="sh"></div><div class="bt"><h3>${esc(today.title)}</h3></div></button>`:''}
  <div class="tools">
   <button data-a="import">${ic('img')}Photo</button>
   <button data-a="importaudio">${ic('music')}Audio</button>
@@ -670,12 +662,12 @@ V['assistant-home']=()=>{
   <button data-a="go:media">${ic('lib')}Library</button>
  </div>
  ${plain?qCard():''}
- ${(()=>{const i=THREADS.findIndex((_,k)=>!kept(k)&&!X.thide.includes(k));return `<button class="tease" data-a="go:threads"><span class="ser">${i<0?'Your stories from November':`<span class="gs">${THREADS[i].t}</span>`}</span>${i<0?'':tline(i)}</button>`})()}
+ ${(()=>{const i=THREADS.findIndex((_,k)=>!kept(k)&&!X.thide.includes(k));return i<0?`<button class="tease" data-a="go:threads"><span class="ser">Your stories from November</span></button>`:tcard(i,'go:threads')})()}
  <div class="auto"><b class="sp">Write a journal after each photo</b>${tg(S.auto,'auto','Write a journal with AI after each photo')}</div>
  <div class="sec wkh"><button class="sp" style="text-align:start" data-a="go:week"><h2>${X.wk===0?'This week':X.wk===-1?'Last week':wk.lab}</h2></button>${stepper('wk',X.wk>WKMIN,X.wk<0,'week')}</div>
  <div class="strip" data-pull="${X.wk>WKMIN?'wk:-1':''}|${X.wk<0?'wk:1':''}" aria-label="Days, ${wk.lab}">${wk.days.map((dt,i)=>{const d=dkey(dt),l=wk.es.filter(x=>x.d===d),e=l.find(x=>x.img)||l[0];return `<button class="day ${S.day===d?'on':''}" data-a="${e?'open:'+e.id:'toast:A quiet day. Nothing was written'}" aria-label="${d}${e?', '+esc(e.title):', quiet day'}">${e&&e.img?pf(e.img):e?`<div class="empty wd ser">${esc(e.title)}</div>`:`<div class="empty qd"></div>`}<div class="n">${dt.getDate()}</div><div class="lbl">${DAYN[i]}</div></button>`}).join('')}</div>
  <div class="sec"><h2>One year ago</h2></div>
- <button class="memory" data-a="open:e11">${pf('tulips')}<div class="ser" style="font-size:27px;line-height:1.12">The first tulips on Southgate Lane</div></button>
+ <button class="memory" data-a="open:e11">${pf('tulips','','','l')}<div class="ser">The first tulips on Southgate Lane</div></button>
  <div class="sec"><h2>Look back</h2></div>
  <div class="lookb"><button data-a="go:issue"><span class="lbi">${im('ginkgo','','s')}<b class="ser">Lumina</b></span><b class="ser">November issue</b></button><button data-a="pcnew:${today.id}"><span class="lbi pcmini"><span>${im(today.img,'','s')}</span></span><b class="ser">Send a postcard</b></button><button data-a="go:sealed"><span class="lbi sealmini"><i>${ic('lock')}</i></span><b class="ser">Sealed notes</b></button></div>
  <div class="sec"><h2>Recent journals</h2><button class="lnk" data-a="go:album">Gallery</button></div>
@@ -715,7 +707,7 @@ V['photo-note']=()=>{
  return `${e.img?`<div class="hbar"><button class="icb glass" data-a="back" aria-label="Back">${ic('left')}</button><span class="sp"><span class="mx-ttl" aria-hidden="true">${esc(e.title)}</span></span>${actions}</div><div class="hero">${im(e.img)}<div class="sh"></div>
   <div class="bt"><h2>${esc(e.title)}</h2><div class="one">${when}</div></div></div>`
  :`${backbar(actions)}<div class="ttl2">${esc(e.title)}</div><div class="one sub">${when}</div>`}
- ${editing?editBox(e.body):`<p class="read ${draft?'gs':''}">${e.body?esc(e.body):'<span class="sub">No words yet.</span>'}</p>${draft?draftNote('Lumina drafted this from the photo.'):''}`}
+ ${editing?editBox(e.body):`<p class="read cap ${draft?'gs':''}">${e.body?esc(e.body):'<span class="sub">No words yet.</span>'}</p>${draft?draftNote():''}`}
  ${(e.tags||[]).length?`<div class="tagl">${e.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
  <div class="sec"><h2>${esc(e.loc.split(' · ')[0])}</h2></div>
  ${miniMap(e)}
@@ -727,7 +719,7 @@ V['photo-note']=()=>{
 
 const vtxt={failed:'The recording is safe. It just has no transcript yet.',retrying:'Transcribing',done:'“Streetlights just came on. The whole river is full of little lights. I’m taking the long way.”',skipped:''};
 V['capture-hub']=()=>`${backbar()}
- <h1 class="ttl2" style="margin-top:8px">Evening by the river</h1>
+ <h1 class="ttl2">Evening by the river</h1>
  <div class="steps" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div>
  <div class="asset"><div class="ahd">Photographs<span class="sp"></span><button class="lnk" data-a="go:gallery">Add</button></div>
   <div class="ph3">${['night','rain','river'].map(k=>`<button data-a="go:gallery" aria-label="Choose photo">${im(k,'','s')}</button>`).join('')}</div></div>
@@ -739,13 +731,13 @@ V['capture-hub']=()=>`${backbar()}
   ${S.voice==='skipped'?`<div class="acts"><button class="lnk" data-a="voice:undo">Transcribe after all</button></div>`:''}</div>
  <div class="asset"><div class="ahd">Video<span class="sp"></span><span class="st ${S.video<100?'busy':''}" id="vst">${S.video<100?'Processing '+S.video+'%':'Ready'}</span></div><div class="prog"><i id="vbar" style="width:${S.video}%"></i></div></div>
  <div class="asset"><div class="ahd">Willow River Promenade<span class="sp"></span>${tMap('prom')}</div></div>
- <div class="row" style="margin-top:26px"><button class="btn line" data-a="draftleave">Save draft</button><button class="btn" data-a="go:organize">Done &amp; organize</button></div>`;
+ <div class="row" style="margin-top:26px"><button class="btn line" data-a="draftleave">Save draft</button><button class="btn acc" data-a="go:organize">Done &amp; organize</button></div>`;
 
 function wxRow(){const w=S.weather;
  if(w.state==='removed')return '';
  return `<div class="lg"><span class="k">Weather</span><span class="v">${w.state==='user'?`<span class="ser">${esc(w.text)}</span>`:`<span class="gs">${esc(w.text)}</span>`}</span></div>`}
 V['organize']=()=>`${backbar()}
- <h1 class="ttl2" style="margin-top:8px">Organize this entry</h1>
+ <h1 class="ttl2">Organize this entry</h1>
  <div class="steps" role="img" aria-label="Step 2 of 3"><i class="on"></i><i class="on"></i><i></i></div>
  <div class="ledger" style="margin-top:22px">
   <div class="lg"><span class="k">Time</span><span class="v num">Sat Nov 14, 18:10</span></div>
@@ -767,10 +759,10 @@ V['organize']=()=>`${backbar()}
 
 V['entry-detail']=()=>{const w=S.weather,mine=X.formalBody!==null,[a,b]=FORMAL[S.draftMode];
  return `${backbar(editing?'':`<button class="lnk" data-a="edit">Edit</button>`)}
- <h1 class="ttl2" style="margin-top:8px">The Long Way Home</h1>
- <div class="one sub" style="margin:10px 0 22px">Nov 14, 18:10</div>
+ <h1 class="ttl2">The Long Way Home</h1>
+ <div class="one" style="margin:14px 0 24px">Nov 14, 18:10</div>
  <div class="collage">${['night','rain','river'].map(k=>pf(k)).join('')}</div>
- ${editing?editBox(formalBody()):`<p class="read">${mine?esc(formalBody())||'<span class="sub">No words yet.</span>':`${esc(a)}<span class="gs">${esc(b)}</span>`}</p>${mine?'':draftNote('The underlined part is Lumina’s.')}`}
+ ${editing?editBox(formalBody()):`<p class="read cap">${mine?esc(formalBody())||'<span class="sub">No words yet.</span>':`${esc(a)}<span class="gs">${esc(b)}</span>`}</p>${mine?'':draftNote()}`}
  <div class="sec"><h2>${w.state==='user'?'Weather, in your words':'Lumina’s guess'}</h2></div>
  ${w.state==='removed'?`<div class="row"><span class="sp sub">Removed</span><button class="lnk" data-a="winf:restore">Undo</button></div>`
  :`<div class="infer ${w.state==='user'?'u':''}"><div class="infw">${w.state==='user'?`<span class="ser">${esc(w.text)}</span>`:`<span class="gs">${esc(w.text)}</span>`}</div>
@@ -783,7 +775,7 @@ V['entry-detail']=()=>{const w=S.weather,mine=X.formalBody!==null,[a,b]=FORMAL[S
  <div class="row" style="margin-top:22px"><button class="btn line" data-a="go:capture-hub">Add assets</button><button class="btn" data-a="go:share-pro">Share copy</button></div>
 `};
 
-V['correction']=()=>`${backbar('','Cancel')}<h1 class="ttl2" style="margin-top:8px">Correct entry</h1>
+V['correction']=()=>`${backbar('','Cancel')}<h1 class="ttl2">Correct entry</h1>
  <div class="field" style="margin-top:26px"><input id="wx" aria-label="Weather &amp; environment" value="${esc(S.weather.state==='removed'?'':S.weather.text)}" autocomplete="off"></div>
  <div class="list" style="margin:10px 0 24px">${['Rain just stopped','Light drizzle','Clear after rain','Misty, wet pavement'].map(s=>`<button class="li" data-a="fill:${s}"><span class="sp ser" style="font-size:21px">${s}</span></button>`).join('')}</div>
  <button class="btn acc" data-a="correct">Confirm change</button>`;
@@ -810,26 +802,22 @@ const spark=(v,color='var(--ink)')=>{const mx=Math.max(...v),mn=Math.min(...v),w
 V['summary']=()=>{
  const {v,labels}=series();const sel=Math.min(S.sel,v.length-1);
  const avg=v.reduce((a,b)=>a+b,0)/v.length,top=niceTop(Math.max(...v)),pc=pcount();
- const W=340,G=34,Hh=170,T0=24,bw=(W-G)/v.length,bar=Math.min(bw*.56,14),y=x=>+(Hh-x/top*(Hh-T0)).toFixed(1),cx=i=>+(i*bw+bw/2).toFixed(1);
- const tk=x=>x>=1000?x/1000+'k':x,say=fmt(v[sel]),hw=say.length*4.1,sx=Math.max(hw,Math.min(W-G-hw,cx(sel)));
- return `<div class="row" style="padding-top:8px"><h1 class="ttl2 sp">Overview</h1><button class="icb" data-a="go:pro-journal" aria-label="All notes">${ic('notes')}</button></div>
+ const W=354,G=34,Hh=196,T0=36,bw=(W-G)/v.length,bar=Math.min(bw*.66,26),y=x=>+(Hh-x/top*(Hh-T0)).toFixed(1),cx=i=>+(i*bw+bw/2).toFixed(1);
+ const tk=x=>x>=1000?x/1000+'k':x,say=fmt(v[sel]),hw=say.length*5.6,sx=Math.max(hw,Math.min(W-G-hw,cx(sel)));
+ const tile=(c,act,i,t,val,un,d)=>`<button class="lit" data-a="${act}"><span class="tlb">${ic(i)}${t}</span><span class="vv">${val}${un?`<small>${un}</small>`:''}</span>${spark(d,c)}</button>`;
+ return `<section class="lit sky top"><div class="row"><h1 class="sp">Overview</h1><button class="icb" data-a="go:pro-journal" aria-label="All notes">${ic('notes')}</button></div>
  <div class="seg" style="margin-top:22px">${[['steps','Steps'],['walk','Walk & run'],['cap','Captures']].map(([k,l])=>`<button class="${S.metric===k?'on':''}" data-a="metric:${k}">${l}</button>`).join('')}</div>
- <div class="row" style="margin-top:26px;align-items:flex-end"><div class="sp"><div class="sub" style="font-size:16px">Daily average</div><div class="big" style="margin-top:8px;font-size:52px">${fmt(avg)}${S.metric==='walk'?`<span class="un"> km</span>`:''}</div></div><div class="seg" style="width:136px;flex:none">${[7,30].map(p=>`<button class="${S.period===p?'on':''}" data-a="period:${p}" aria-label="${p} days">${p}d</button>`).join('')}</div></div>
- <svg class="chart scrub" tabindex="0" id="chart" viewBox="0 0 ${W} ${Hh+26}" width="100%" style="margin-top:14px" role="img" aria-label="${unit()} per day. Use left and right arrow keys to step through days.">
+ <div class="row fcap"><span class="sp">Daily average</span><div class="seg mini">${[7,30].map(p=>`<button class="${S.period===p?'on':''}" data-a="period:${p}" aria-label="${p} days">${p}d</button>`).join('')}</div></div>
+ <div class="fig" style="--fs:150px">${fmt(avg)}${S.metric==='walk'?`<small>km</small>`:''}</div>
+ <svg class="chart scrub" tabindex="0" id="chart" viewBox="0 0 ${W} ${Hh+26}" width="100%" style="margin-top:20px" role="img" aria-label="${unit()} per day. Use left and right arrow keys to step through days.">
   ${[top,top/2].map(x=>`<line x1="0" x2="${W-G}" y1="${y(x)}" y2="${y(x)}" stroke="var(--line)"/><text x="${W}" y="${y(x)+4}" text-anchor="end">${tk(x)}</text>`).join('')}
-  <line x1="${cx(sel)}" x2="${cx(sel)}" y1="${T0-4}" y2="${Hh}" stroke="var(--acc)" stroke-opacity=".35"/>
-  ${v.map((x,i)=>{const h=Math.max(bar/2,Hh-y(x));return `<rect x="${(cx(i)-bar/2).toFixed(1)}" y="${(Hh-h).toFixed(1)}" width="${bar.toFixed(1)}" height="${h.toFixed(1)}" rx="${(bar/2).toFixed(1)}" fill="${i===sel?'var(--acc)':'var(--ink)'}" opacity="${i===sel?1:.15}" class="cbar" style="--i:${i}"/>`}).join('')}
-  <line x1="0" x2="${W-G}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--ink)" stroke-opacity=".55" stroke-dasharray="1 4" stroke-linecap="round" stroke-width="1.5"/>
-  <text class="say num" x="${sx.toFixed(1)}" y="13" text-anchor="middle">${say}</text>
+  ${v.map((x,i)=>{const h=Math.max(bar/2,Hh-y(x));return `<rect x="${(cx(i)-bar/2).toFixed(1)}" y="${(Hh-h).toFixed(1)}" width="${bar.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(bar/2,9).toFixed(1)}" fill="${i===sel?'var(--acc)':'var(--ink)'}" opacity="${i===sel?1:.16}" class="cbar" style="--i:${i}"/>`}).join('')}
+  <line x1="0" x2="${W-G}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--acc)" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="2"/>
+  <text class="say num" x="${sx.toFixed(1)}" y="${Math.max(20,y(v[sel])-9)}" text-anchor="middle">${say}</text>
   ${(v.length===7?labels.map((l,i)=>i):[1,8,15,22,28]).map(i=>`<text class="${i===sel?'on':''}" x="${cx(i)}" y="${Hh+19}" text-anchor="middle">${v.length===7?DAYN[i]:labels[i]}</text>`).join('')}
   ${v.map((x,i)=>`<rect data-a="sel:${i}" x="${(i*bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${Hh+26}" fill="transparent" style="cursor:pointer"/>`).join('')}
- </svg>
- <div class="tiles2">
-  <button data-a="go:trend-1"><span class="tlb">${ic('pulse')}Resting heart rate</span><span class="vv">58<small class="un"> bpm</small></span>${spark(series('hr',7).v,'#C33662')}</button>
-  <button data-a="go:trend-2"><span class="tlb">${ic('bed')}Sleep</span><span class="vv">7:24</span>${spark(series('sleep',7).v,'#2776C6')}</button>
-  <button data-a="metric:walk"><span class="tlb">${ic('route')}Distance</span><span class="vv">35.8<small class="un"> km</small></span>${spark(series('walk',7).v,'#28795C')}</button>
-  <button data-a="metric:cap"><span class="tlb">${ic('cam')}Captures</span><span class="vv">${23+S.shots}</span>${spark(series('cap',7).v,'var(--acc)')}</button>
- </div>
+ </svg></section>
+ <div class="bento"><div>${tile('#C33662','go:trend-1','pulse','Resting heart rate',58,'bpm',series('hr',7).v)}${tile('var(--ink)','metric:walk','route','Distance','35.8','km',series('walk',7).v)}</div><div>${tile('#2776C6','go:trend-2','bed','Sleep','7:24','',series('sleep',7).v)}${tile('var(--acc)','metric:cap','cam','Captures',23+S.shots,'',series('cap',7).v)}</div></div>
  <div class="sec"><h2>Today’s activity</h2><button class="lnk" data-a="go:fitness">Fitness</button></div>
  ${fitRings()}
  <div class="sec"><h2>Latest workout</h2><button class="lnk" data-a="go:sessions">All workouts</button></div>
@@ -848,7 +836,7 @@ V['camera-pro']=()=>`<div class="vf"><div class="bgv" style="transform:scale(${z
   <button class="bigsh pro" data-a="shoot:pro" aria-label="Take photo"><i></i></button>
   <span style="justify-self:end"><button class="icb glass" data-a="toast:Recording a voice note with the photo" aria-label="Record voice with photo">${ic('mic')}</button></span></div></div></div>`;
 
-V['writing-model']=()=>`${S.stack.length>1?backbar():'<div style="height:8px"></div>'}<h1 class="ttl2" style="margin-top:6px">Writing &amp; models</h1>
+V['writing-model']=()=>`${S.stack.length>1?backbar():'<div style="height:8px"></div>'}<h1 class="ttl2">Writing &amp; models</h1>
  <div class="tone" style="margin-top:24px">${Object.keys(TONES).map(t=>`<button class="${S.tone===t?'on':''}" data-a="tone:${t}">${t}</button>`).join('')}</div>
  <div class="preview gs" style="margin-top:18px">${esc(TONES[S.tone])}</div>
  <button class="btn sm" style="margin-top:20px" data-a="savedraft">Save draft</button>
@@ -862,18 +850,18 @@ V['writing-model']=()=>`${S.stack.length>1?backbar():'<div style="height:8px"></
  ${S.hist.length?`<div class="sec"><h2>Generation history</h2><button class="lnk" data-a="clearhist">Clear</button></div>
  <div class="list">${S.hist.map(([n,t,d],i)=>`<div class="li"><div class="sp"><div class="t">${esc(n)}</div></div><button class="lnk" data-a="restorestyle:${i}">Restore</button></div>`).join('')}</div>`:''}`;
 
-V['models']=()=>`${backbar()}<h1 class="ttl2" style="margin-top:8px">Models &amp; inference</h1>
+V['models']=()=>`${backbar()}<h1 class="ttl2">Models &amp; inference</h1>
  <div class="list" role="radiogroup" aria-label="Note generation" style="margin-top:22px">
   ${[['gemma','On device','core'],['gemini','Cloud','cloud']].map(([k,t,i])=>`<button class="li" role="radio" aria-checked="${S.gen===k}" data-a="gen:${k}">${gly(i)}<div class="sp"><div class="t">${t}</div></div><span class="radio ${S.gen===k?'on':''}"></span></button>`).join('')}
  </div>
- ${S.gen==='gemini'?`<div class="warnb" style="margin:10px 0">${ic('cloud')}<span>Your text is sent to the cloud, ${S.priv.cloudstrip?'without coordinates':'<b>with coordinates</b>'}. Photos and audio stay on the phone.</span></div>`:''}
- <div class="list">
+ ${S.gen==='gemini'?`<div class="warnb" style="margin:10px 0">${ic('cloud')}<span>Your text is sent to the cloud, ${S.priv.cloudstrip?'without':'with'} coordinates. Photos and audio stay on the phone.</span></div>`:''}
+ <div class="list" style="margin-top:14px">
   <div class="li">${gly('voice')}<div class="sp"><div class="t">Voice transcription</div></div>${tg(S.whisper,'whisper','Whisper on-device transcription')}</div>
   <button class="li" data-a="go:privacy">${gly('redact')}<div class="sp"><div class="t">Processing &amp; redaction</div></div><span class="chev">${ic('right')}</span></button>
  </div>`;
 
 V['report']=()=>{const logs=[...(S.gen==='gemini'?[['Now',S.priv.cloudstrip?'Sent draft text, without coordinates':'Sent draft text, with coordinates','cloud']]:[]),['09:41','Wrote a description for 1 photo','img'],['08:32','Tagged a journal place','pin'],['Sat','Transcribed a 0:42 voice memo','mic'],['Sat','Linked a run to an evening note','run'],['Thu','Organized 3 photos into an entry','img']];
- return `${backbar()}<h1 class="ttl2" style="margin-top:8px">Data &amp; privacy</h1>
+ return `${backbar()}<h1 class="ttl2">Data &amp; privacy</h1>
  <div class="list" style="margin-top:20px">
   <button class="li" data-a="go:privacy"><span class="ico">${ic('shield')}</span><div class="sp"><div class="t">Privacy protection</div></div><span class="chev">${ic('right')}</span></button>
   ${li('lock','Private vault','','','go:vault')}
@@ -886,26 +874,26 @@ V['report']=()=>{const logs=[...(S.gen==='gemini'?[['Now',S.priv.cloudstrip?'Sen
  <div class="list">${logs.map(([t,w,i])=>`<div class="li"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${w}</div></div><span class="v">${t}</span></div>`).join('')}</div>`};
 
 V['privacy']=()=>{const pc=pcount();
- return `${backbar()}<h1 class="ttl2" style="margin-top:8px">Privacy dashboard</h1>
- <div class="row pbars" role="img" aria-label="${pc} of 4 protections active">${['home','exif','local','cloudstrip'].map(k=>`<i class="${S.priv[k]?'on':''}"></i>`).join('')}</div>
- <div class="list">${[['home','Hide 300 m around home','map'],['exif','Strip photo EXIF when sharing','img'],['local','Process photos &amp; audio on device','phone'],['cloudstrip','Strip coordinates before cloud','pin'],['e2e','End-to-end encrypted backup','key']].map(([k,t,i])=>`<div class="li"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${t}</div></div>${tg(S.priv[k],'priv:'+k,t)}</div>`).join('')}
+ return `${SK('Privacy dashboard',`<div class="fig" style="--fs:210px;margin-top:20px">${pc}<small>of 4 active</small></div>
+ <div class="row pbars" role="img" aria-label="${pc} of 4 protections active">${['home','exif','local','cloudstrip'].map(k=>`<i class="${S.priv[k]?'on':''}"></i>`).join('')}</div>`)}
+ <div class="list" style="margin-top:18px">${[['home','Hide 300 m around home','map'],['exif','Strip photo EXIF when sharing','img'],['local','Process photos and audio on device','phone'],['cloudstrip','Strip coordinates before cloud','pin'],['e2e','End-to-end encrypted backup','key']].map(([k,t,i])=>`<div class="li"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${t}</div></div>${tg(S.priv[k],'priv:'+k,t)}</div>`).join('')}
  ${li('lock','Private vault','','','go:vault')}${li('shield','Agent boundaries','','','go:agent-bounds')}</div>`};
 
 V['settings']=()=>{const pro=S.mode==='pro';
  const grp=(t,rows)=>`<div class="glabel">${t}</div><div class="list">${rows.map(([i,tt,d,to])=>`<button class="li" data-a="go:${to}"><span class="ico">${ic(i)}</span><div class="sp"><div class="t">${tt}</div></div>${d?`<span class="v">${d}</span>`:''}<span class="chev">${ic('right')}</span></button>`).join('')}</div>`;
- return `<button class="card prof" style="margin-top:4px" data-a="go:profile" aria-label="Profile">${portraitOf(X.nick,78)}<span class="sp"><span class="ser" style="font-size:36px;line-height:1.05">${esc(X.nick)}</span></span><span class="chev">${ic('right')}</span></button>
+ return `<button class="lit sky top prof" data-a="go:profile" aria-label="Profile">${portraitOf(X.nick,104)}<span class="ser">${esc(X.nick)}</span></button>
  <div class="modecards" role="radiogroup" aria-label="Mode">${[['life','Lifestyle'],['pro','Pro']].map(([k,t])=>`<button role="radio" aria-checked="${S.mode===k}" class="${S.mode===k?'on':''}" data-a="mode:${k}"><div class="pv2">${k==='life'?im('ginkgo'):`<svg viewBox="0 0 160 74" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;background:var(--card)"><g fill="var(--ink)" opacity=".2">${[30,44,26,50,38,56,42].map((h,i)=>`<rect x="${14+i*20}" y="${64-h}" width="10" height="${h}" rx="5"/>`).join('')}</g><rect x="134" y="8" width="10" height="56" rx="5" fill="var(--acc)"/></svg>`}</div><div class="tx"><b>${t}</b></div></button>`).join('')}</div>
  ${grp('Personalization',[['sun','Appearance',{light:'Light',dark:'Dark',system:'System'}[S.scheme],'appearance'],['globe','App language',LANGS.find(l=>l[0]===LG())[1],'lang'],['pin','Country &amp; region',cName(X.region),'region']])}
  ${grp('Writing',[['pen','Writing tone',S.tone,'tone'],['layers','Writing &amp; models','','writing-model'],['chip','Models &amp; inference',S.gen==='gemma'?'On device':'Cloud','models'],['text','Three Voices','','marks']])}
  ${grp(pro?'Atlas &amp; data':'Data',pro?[['shield','Data &amp; privacy','','report'],['lock','Private vault','','vault'],['phone','Device sources','','sources'],['star','Lumina Atlas Pro','','subscription']]:[['shield','Data &amp; privacy','','report'],['lock','Private vault','','vault'],['db','Data &amp; storage','','storage'],['moon','Sanctuary &amp; mood diary','','sanctuary'],['check','Daily check-in','','checkin'],['chat','Community &amp; saved','','community'],['notes','Note assistant','','assistant-tools'],['star','Lumina Atlas Pro','','subscription']])}
- ${grp('Support',[['help','Help &amp; FAQ','','help'],['chat','Send feedback','','feedback'],['share','Share Lumina','','invite'],['leaf','About Lumina','3.0.0','about']])}
+ ${grp('Support',[['help','Help &amp; FAQ','','help'],['chat','Send feedback','','feedback'],['share','Share Lumina','','invite'],['leaf','About Lumina','3.1.0','about']])}
  <button class="signout" data-a="signout">Sign out</button>`};
 
-V['appearance']=()=>`${backbar()}<h1 class="ttl2" style="margin-top:8px">Appearance</h1>
- <div class="pf" style="height:260px;margin-top:20px;color:#fff">${im('ginkgo')}<div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7))"></div><div class="ser" style="position:absolute;left:20px;right:20px;bottom:20px;font-size:34px;line-height:1.05">Autumn Moves Slowly</div></div>
+V['appearance']=()=>`${backbar()}<h1 class="ttl2">Appearance</h1>
+ <div class="lit" style="height:250px;margin-top:24px;padding:22px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px"><span class="ser" style="font-size:44px;line-height:.92">Autumn Moves Slowly</span><span class="fig" style="--fs:190px;margin:0 0 -30px;color:var(--acc)" aria-hidden="true">15</span></div>
  <div class="seg" style="margin-top:26px">${[['light','Light','sun'],['dark','Dark','moon'],['system','System','phone']].map(([k,l,i])=>`<button class="${S.scheme===k?'on':''}" style="min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px" data-a="scheme:${k}">${ic(i,'style="width:18px;height:18px"')}${l}</button>`).join('')}</div>
  <div class="glabel">Accent</div>
- <div class="sw">${ACC.map((a,i)=>`<button class="${S.acc===i?'on':''}" data-a="acc:${i}" aria-pressed="${S.acc===i}"><span class="dot" style="background:${a[1]}">${S.acc===i?ic('check','style="width:17px;height:17px;stroke-width:2.2"'):''}</span>${a[0]}</button>`).join('')}</div>
+ <div class="sw">${ACC.map((a,i)=>`<button class="${S.acc===i?'on':''}" data-a="acc:${i}" aria-pressed="${S.acc===i}"><span class="dot"><i style="background:${a[1]}">${S.acc===i?ic('check','style="width:28px;height:28px;stroke-width:2"'):''}</i></span>${a[0]}</button>`).join('')}</div>
  <button class="btn line" style="margin-top:26px" data-a="resettheme">Reset to default</button>`;
 
 /*SCREENS*/
@@ -919,7 +907,7 @@ const later=s=>{const [t,p,i]=LATER[s]||['Coming soon','P—','clock'];return `$
 let lastScreen=null,dir='fade',navX=null,keepTop=false;
 const SCROLLS=new Map(); // where each screen was left, so going back returns there
 function applyTheme(){const dark=S.scheme==='dark'||(S.scheme==='system'&&sysDark());const a=ACC[S.acc];
- ph.classList.toggle('dark',dark);ph.style.setProperty('--acc',a[1]);ph.style.setProperty('--acci',dark?a[3]:a[2]);document.documentElement.style.setProperty('--acc',a[1]);[ph,document.documentElement].forEach(n=>n.style.setProperty('--accf',`color-mix(in oklab,${a[1]} 40%,${a[2]})`))}
+ ph.classList.toggle('dark',dark);ph.style.setProperty('--acc',a[1]);ph.style.setProperty('--acci',dark?a[3]:a[2]);document.documentElement.style.setProperty('--acc',a[1])}
 function render(nav){
  applyTheme();applyLang();if(!editing)editText=null; // what is being typed survives a redraw, and goes when editing ends
  const s=S.signedIn?cur():'signin';
@@ -932,15 +920,15 @@ function render(nav){
  const snap=prevKids?mxMeasure(old):null,strips=prevKids?mxStrips(old):null;
  const wasNav=ph.querySelector(':scope>.nav:not(.fx-ghost)'),wasFab=ph.querySelector(':scope>.fab:not(.fx-ghost)'),arrive=nav&&!RM();
  const cam=s==='camera-life'||s==='camera-pro';
- const heroTop=s==='photo-note'&&entry(S.cur).img,imm=IMM.includes(s),dusk=imm&&s!=='agent',paper=paperFor(s);qLeave(s);
+ const heroTop=s==='photo-note'&&entry(S.cur).img,imm=IMM.includes(s),dusk=imm&&s!=='agent';qLeave(s);
  const body=(V[s]||(()=>later(s)))();if(s==='issue'&&nav)issP=0;
  const bar=S.signedIn&&hasBar(s)?`<nav class="nav ${arrive&&!wasNav?'mx-in':''}" aria-label="${S.mode==='pro'?'Pro':'Lifestyle'} tabs"><i class="ind"></i>${BAR[S.mode].slice(0,2).map(b=>tabBtn(b,s)).join('')}${S.mode==='pro'?`<button class="agb" data-a="go:agent" aria-label="Lumen, your personal agent${agNew()?', has something to show you':''}">${orb(56)}</button>`:`<button class="shut" data-a="go:camera-life" aria-label="Open camera">${LENS_BTN}</button>`}${BAR[S.mode].slice(2).map(b=>tabBtn(b,s)).join('')}</nav>`:'';
  if(!/^vault/.test(s))vLock(); // leaving the vault locks it
  ph.innerHTML=`<div class="sb ${cam||heroTop||dusk?'w':imm?'t':s==='world'?'wb':''}" id="sb"><span class="num" style="font-family:Geist">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.3a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="currentColor"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
- <div class="scr s-${s} ${cam?'full':''} ${imm?'imm':''} ${heroTop?'top0':''} ${bar?'hasbar':''} ${fresh?'enter':''} ${fresh&&(!anim||d==='fade')?'in-fade':''} ${anim&&d!=='fade'?'in-'+d:''}" id="scr" ${paper?`style="${paper}"`:''}>${body}</div>
+ <div class="scr s-${s} ${cam?'full':''} ${imm?'imm':''} ${heroTop?'top0':''} ${bar?'hasbar':''} ${fresh?'enter':''} ${fresh&&(!anim||d==='fade')?'in-fade':''} ${anim&&d!=='fade'?'in-'+d:''}" id="scr">${body}</div>
  ${s==='assistant-home'?`${qmenu()}<button class="fab ${arrive&&!wasFab?'mx-in':''}" data-a="qm" aria-expanded="${qm}" aria-label="${qm?'Close quick menu':'Open quick menu'}" style="${qm?'transform:rotate(45deg)':''}">${ic('plus')}</button>`:''}
  ${bar}
- ${sheet==='signout'?`<div class="scrim" data-a="closesheet"><div class="sheet" data-stop="1"><div class="grab"></div><div class="ser" style="font-size:28px;line-height:1.1">Sign out of ${esc(X.nick)}?</div><p class="sub sm" style="margin:8px 0 20px">Journals stay on this device under this account. Switching modes and switching accounts are separate.</p><button class="signout" style="margin-top:0" data-a="dosignout">Sign out</button><button class="btn line" style="margin-top:10px" data-a="closesheet">Cancel</button></div></div>`:''}
+ ${sheet==='signout'?`<div class="scrim" data-a="closesheet"><div class="sheet" data-stop="1"><div class="grab"></div><div class="ser" style="font-size:28px;line-height:1.1">Sign out of ${esc(X.nick)}?</div><p class="sub" style="margin:10px 0 22px;font-size:17px">Your journals stay on this phone.</p><button class="signout" style="margin-top:0" data-a="dosignout">Sign out</button><button class="btn line" style="margin-top:10px" data-a="closesheet">Cancel</button></div></div>`:''}
  ${flash?'<div class="flash"></div>':''}
  <div class="homeind ${cam||dusk?'w':''}"></div>
  <div class="toast" role="status" aria-live="polite"></div><input type="file" id="afile" accept="audio/*" hidden><input type="file" id="mfile" accept="image/*" hidden>`;
@@ -1206,7 +1194,6 @@ function fit(){const narrow=innerWidth<560;dev.classList.toggle('bare',narrow);c
 const ro=new ResizeObserver(fit);ro.observe(document.body);fit();
 render(true);
 // the photos' colours are ready a moment later; a screen already showing them is drawn once more
-Promise.all(Object.keys(PH).map(readTone)).then(()=>{if(/^(photo-note|entry-detail|week|light-index|issue|month-report|journal-calendar)$/.test(cur())&&!editing&&!ph.contains(document.activeElement))render()});
 }
 </script>
 </body>

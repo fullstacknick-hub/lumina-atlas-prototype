@@ -11,6 +11,9 @@ const lut=l=>memo('lut|'+l,()=>{const m=new Map();TK.forEach((g,i)=>{const b=TRW
  TX.forEach(g=>{const L=g.trim().split('\n').map(x=>x.trim().split('|')),b=L.find(x=>x[0]===l);if(b)L[0].forEach((k,j)=>{k=k.toLowerCase().replace(/’/g,"'");if(j&&!m.has(k))m.set(k,b[j])})});return m});
 // keys write every number as #, and the numbers are put back in the order they came
 const NUM=/\d+(?:[.,:]\d+)*/g;
+// a key may hold one {} for a name or a date; what stands there is translated on its own. Longest keys first
+const holes=l=>memo('{}|'+l,()=>[...lut(l)].filter(x=>x[0].includes('{}')).map(([k,v])=>[...k.split('{}'),v]).sort((a,b)=>(b[0]+b[1]).length-(a[0]+a[1]).length));
+const holed=(s,k)=>{for(const [a,b,v] of holes(LG()))if(k.length>a.length+b.length&&k.startsWith(a)&&k.endsWith(b))return v.replace('{}',()=>T(s.slice(a.length,s.length-b.length)));return null};
 const numd=(d,k,s)=>{const n=s.match(NUM);if(!n)return;const v=d.get(k.replace(NUM,'#'));let i=0;return v&&v.replace(/#/g,()=>n[i++]??'')};
 const dfmt=(o,loc=INTL())=>memo('d|'+loc+JSON.stringify(o),()=>new Intl.DateTimeFormat(loc,o));
 const cNames=(l,style)=>memo('cn|'+l+style,()=>new Intl.DisplayNames([l,'en'],{type:'region',style}));
@@ -32,7 +35,7 @@ function trDate(s){let m;
 function trPart(s){const d=lut(LG()),up=isUp(s),cap=v=>up?v.toLocaleUpperCase(LG()):v;const k=s.toLowerCase().replace(/’/g,"'");let v=d.get(k)??numd(d,k,s);
  if(/^search \d+ journals/i.test(s))v=d.get('search journals');
  if(v===undefined){const c=COUNT.exec(s);v=c?`${d.get(c[2].toLowerCase())}: ${c[1]}`:trDate(s)}
- return v==null?null:cap(v)}
+ v??=holed(s,k);return v==null?null:cap(v)}
 // translate one piece of text; parts joined by " · " are looked up one by one
 function T(s){if(LG()==='en'||!s||!/[a-z]/i.test(s))return s;
  if(/°C( ·)? clear\b/i.test(s))s=s.replace(/(°C)(?: ·)? clear\b/i,'$1 · '+(isUp(s.replace(/.*°C/,''))?'CLEAR SKY':'Clear sky'));

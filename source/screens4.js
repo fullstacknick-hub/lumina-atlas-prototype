@@ -1,15 +1,14 @@
 /* ---------- P77 Local Sign-in ---------- */
-V['signin']=()=>`<div class="signhero"><div class="stack3">${['ginkgo','night','coffee'].map((k,i)=>`<div class="sp3" style="--r:${[-9,3,12][i]}deg;--x:${[-70,0,70][i]}px;--i:${i}">${pf(k,'height:100%')}</div>`).join('')}</div><div class="emb">${emblem(46)}</div></div>
- <div style="text-align:center"><div class="wm" style="font:400 44px/1 var(--serif);font-size-adjust:var(--fsa)">Lumina<i style="color:var(--acci)">.</i></div><h1 style="margin-top:10px;font-size:30px">${X.signup?'Make a nickname':'Welcome back'}</h1></div>
+V['signin']=()=>`<section class="lit sky top signs"><div class="wm" aria-label="Lumina">Lumina</div><div class="stack3">${['ginkgo','night','coffee'].map((k,i)=>`<div class="sp3" style="--r:${[-9,3,12][i]}deg;--x:${[-86,0,86][i]}px;--i:${i}">${pf(k,'height:100%')}</div>`).join('')}</div></section>
+ <h1 style="margin-top:30px">${X.signup?'Make a nickname':'Welcome back'}</h1>
  ${X.signup?`<form data-f="signup" style="margin-top:22px"><div class="field"><input id="nick" placeholder="Nickname" autocomplete="off" aria-label="Nickname"></div><button class="btn acc" style="margin-top:12px" type="submit">Create &amp; sign in</button><button class="btn line" style="margin-top:8px" type="button" data-a="signupmode:0">I already have one</button></form>`
- :`<div class="list" style="margin-top:22px">${X.accounts.map((a,i)=>`<button class="li" data-a="signinas:${esc(a)}">${portraitOf(a,46)}<div class="sp"><div class="t">${esc(acctName(a))}</div></div><span class="chev">${ic('right')}</span></button>`).join('')}</div>
+ :`<div class="list" style="margin-top:22px">${X.accounts.map((a,i)=>`<button class="li" data-a="signinas:${esc(a)}">${portraitOf(a,58)}<div class="sp t ser">${esc(acctName(a))}</div><span class="chev">${ic('right')}</span></button>`).join('')}</div>
  <button class="btn acc" style="margin-top:14px" data-a="signinas:${esc(S.who)}">Continue as ${esc(X.nick)}</button><button class="btn line" style="margin-top:8px" data-a="signupmode:1">Sign up</button>`}`;
 
 /* ---------- P78 Profile ---------- */
-V['profile']=()=>`${H('Profile')}
- <div style="text-align:center;margin-top:18px">${portraitOf(X.nick,116,'ringed')}</div>
- <form data-f="profile" style="margin-top:18px"><div class="field"><label class="sub" for="pn" style="display:block;margin-bottom:6px;font-size:15px">Nickname</label><input id="pn" value="${esc(X.nick)}" autocomplete="off"></div>
- <div class="field" style="margin-top:12px"><label class="sub" for="pbio" style="display:block;margin-bottom:6px;font-size:15px">Bio</label><textarea id="pbio" class="ser" rows="3" style="font-size:18px;line-height:1.4">${esc(X.bio)}</textarea></div>
+V['profile']=()=>`${SK('Profile',`<div class="prf">${portraitOf(X.nick,190)}</div>`)}
+ <form data-f="profile" style="margin-top:26px"><div class="field"><label class="sub" for="pn" style="display:block;margin:0 4px 8px;font-size:16px">Nickname</label><input id="pn" value="${esc(X.nick)}" autocomplete="off"></div>
+ <div class="field" style="margin-top:12px"><label class="sub" for="pbio" style="display:block;margin:0 4px 8px;font-size:16px">Bio</label><textarea id="pbio" class="ser" rows="3" style="font-size:25px;line-height:1.24">${esc(X.bio)}</textarea></div>
  ${S.mode==='pro'?`<div class="glabel" style="margin-left:0">Body metrics</div><div class="row" style="gap:10px"><label class="field sp bmf"><span class="sub" style="font-size:15px">Height</span><input id="pht" inputmode="decimal" maxlength="5" value="${esc(X.body.h)}" aria-label="Height in centimetres"><em>cm</em></label><label class="field sp bmf"><span class="sub" style="font-size:15px">Weight</span><input id="pwt" inputmode="decimal" maxlength="5" value="${esc(X.body.w)}" aria-label="Weight in kilograms"><em>kg</em></label></div>`:''}
  <button class="btn" style="margin-top:16px" type="submit">Save profile</button></form>`;
 
@@ -24,10 +23,9 @@ V['tone']=()=>{const base=TONES[S.tone];const s=base.split(/(?<=\.)\s/);const tx
 
 
 /* ---------- P85 Data & Storage ---------- */
-V['storage']=()=>`${H('Data &amp; storage')}
- <div class="card" style="margin-top:16px"><div class="big" style="font-size:34px">1.42<small class="sm sub" style="font-family:Geist;letter-spacing:0"> GB of 8 GB used</small></div>
+V['storage']=()=>`${SK('Data &amp; storage',`<div class="fig" style="--fs:200px;margin-top:24px">1.42<small>GB of 8 GB used</small></div>
   <div class="stor">${[['Photos',1.08,'var(--acc)'],['Audio',.19,'#2776C6'],['Tracks',.09,'#28795C'],['Notes',.06,'var(--ink)']].map(([t,g,c],i)=>`<i style="flex:${g};background:${c};--i:${i}" title="${t}"></i>`).join('')}</div>
-  <div class="storl" style="font-size:15px">${[['Photos','var(--acc)'],['Audio','#2776C6'],['Tracks','#28795C'],['Notes','var(--ink)']].map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div></div>
+  <div class="storl">${[['Photos','var(--acc)'],['Audio','#2776C6'],['Tracks','#28795C'],['Notes','var(--ink)']].map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`)}
  <div class="glabel">What is in it</div>
  <div class="stgrid"><button class="sc1" data-a="go:album"><span class="scm">${['ginkgo','night','pier','coffee','oldtown'].map(k=>`<i>${im(k,'','s')}</i>`).join('')}</span><b>Photos</b></button>
  <button data-a="go:audio"><span class="sca">${im('night','','s')}<span class="twv">${Array.from({length:26},(_,i)=>`<i style="height:${(14+Math.abs(Math.sin(i*1.7)*54+Math.sin(i*.6)*28)).toFixed(0)}%"></i>`).join('')}</span><em class="num">0:42</em></span><b>Voice &amp; sound</b></button>
@@ -38,43 +36,39 @@ V['storage']=()=>`${H('Data &amp; storage')}
  ${S.mode==='pro'?`<div class="glabel">Privacy redaction &amp; sync</div><div class="list"><div class="li"><div class="sp"><div class="t">Hide 300 m around home</div></div>${tg(S.priv.home,'priv:home','Hide 300 m around home')}</div><div class="li"><div class="sp"><div class="t">Strip shared photo EXIF</div></div>${tg(S.priv.exif,'priv:exif','Strip EXIF')}</div><div class="li"><div class="sp"><div class="t">End-to-end encrypted backup</div></div>${tg(S.priv.e2e,'priv:e2e','Encrypted backup')}</div></div>`:''}`;
 
 /* ---------- P86 Export ---------- */
-V['export']=()=>`${H('Export notes')}
- <div class="card" style="margin-top:16px"><div class="big" style="font-size:34px">${S.entries.length}<small class="sub" style="font-family:Geist;letter-spacing:0;font-size:15px"> entries</small></div></div>
+V['export']=()=>`${SK('Export notes',`<div class="fig" style="--fs:230px;margin-top:22px">${S.entries.length}<small>entries</small></div>`)}
  <div class="glabel">Format</div>
  <div class="list tobl">${[['md','Markdown'],['json','JSON']].map(([k,t])=>`<button class="li" data-a="exp:${k}">${tDoc(k)}<div class="sp"><div class="t">${t}</div></div>${radio(X.exp===k)}</button>`).join('')}</div>
- <p class="sub" style="margin:12px 0;font-size:15px">Original photos are not included.</p>
+ <p class="one sub" style="margin:16px 2px 18px">Original photos are not included.</p>
  <button class="btn acc" data-a="download">${ic('dl')}Download notes</button>`;
 
 /* ---------- P87 Subscription / P88 details ---------- */
 V['subscription']=()=>`${H('Subscription')}
- <div class="card procard" style="margin-top:16px"><div class="ser" style="font-size:30px;margin:0 0 6px">Lumina Atlas Pro</div><div class="row" style="font-size:15px"><span class="sp">Renews Jan 2027</span>${ic('check')}</div></div>
+ <div class="card procard"><div class="ser">Lumina<br>Atlas Pro</div><div class="one">Renews Jan 2027</div></div>
  <div class="glabel">Included Pro benefits</div>
  <div class="list">${[['core','Dual-engine AI'],['watch','Wearable data'],['out','Open export']].map(([g,t])=>`<div class="li">${gly(g)}<div class="sp"><div class="t">${t}</div></div></div>`).join('')}</div>
  <div class="glabel">Plan</div>
- <div class="plans">${[['annual','Annual','$14.99','/ year'],['monthly','Monthly','$1.99','/ month']].map(([k,t,p,u])=>`<button class="plan ${X.plan===k?'on':''}" data-a="plan:${k}"><div class="row"><b class="sp">${t}</b>${X.plan===k?chk(true):''}</div><div style="font-size:26px;font-weight:500;line-height:1.1;margin-top:8px">${p}<small class="sub" style="font-weight:400;font-size:15px"> ${u}</small></div></button>`).join('')}</div>
+ <div class="plans">${[['annual','Annual','$14.99','/ year'],['monthly','Monthly','$1.99','/ month']].map(([k,t,p,u])=>`<button class="plan ${X.plan===k?'on':''}" data-a="plan:${k}"><div class="row"><b class="sp">${t}</b>${X.plan===k?chk(true):''}</div><div class="ser plp">${p}<small> ${u}</small></div></button>`).join('')}</div>
  <button class="btn line" style="margin-top:14px" data-a="go:support-plan">Manage subscription in App Store</button>
  <div class="glabel">Free vs Pro</div>
  <div class="cmp">${[['','Free','Pro'],['Photo journals','✓','✓'],['On-device AI','✓','✓'],['Cloud model option','–','✓'],['Health &amp; workouts','–','✓'],['GPX &amp; JSON export','–','✓']].map((r,i)=>`<div class="${i?'':'h'}">${r.map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}</div>`;
 V['support-plan']=()=>`${H('Subscription details')}
- <div class="card" style="margin-top:16px"><b style="font-size:20px">Lumina Atlas Pro</b></div>
+ <div class="card procard"><div class="ser">Lumina<br>Atlas Pro</div></div>
  <div class="list" style="margin-top:12px">${li('db','Data &amp; storage','','','go:storage')}${S.mode==='pro'?li('shield','Privacy dashboard','','','go:privacy'):''}</div>`;
 
 /* ---------- P89 About / P90 Help / P91 Feedback / P92 Invite ---------- */
-V['about']=()=>`${H('About Lumina')}
- <div style="text-align:center;margin-top:26px"><div class="embspin" style="color:var(--ink);display:inline-block">${emblem(72)}</div><div style="font:400 40px/1 var(--serif);font-size-adjust:var(--fsa);margin-top:10px">Lumina Atlas</div></div>
- <div class="card" style="margin-top:22px"><div class="row"><span class="sp">Version</span><b>3.0.0</b></div></div>
+V['about']=()=>`${SK('About Lumina',`<div class="embs"><div class="embspin">${emblem(230)}</div></div><div class="fig" style="--fs:118px">3.1.0</div>`)}
  <div class="sec"><h2>What’s new</h2></div>
- <div class="ser wnew">${['Larger type, and far fewer words','Icons and charts drawn again','A finger along a chart reads each day','Photographs that sink as you scroll'].map(t=>`<p>${t}</p>`).join('')}</div>
- <div class="list" style="margin-top:20px">${li('text','Why the typeface changes','','','marks')}${li('help','Help &amp; FAQ','','','go:help')}${li('share','Share Lumina','','','go:invite')}</div>`;
+ <div class="ser wnew">${['The familiar colours are back','One large thing on each page','A real thread through your stories','A month laid across one day'].map(t=>`<p>${t}</p>`).join('')}</div>
+ <div class="list" style="margin-top:28px">${li('text','Three voices','','','marks')}${li('help','Help &amp; FAQ','','','go:help')}${li('share','Share Lumina','','','go:invite')}</div>`;
 const FAQ=[['How do I start my first journal?','In Lifestyle mode, tap the camera in the centre of the bar and take a photo. In Pro, the camera is at the top of Journal. If “Write a journal after each photo” is on, a draft appears, and it is yours to change.'],['Where can I find earlier photos?','Calendar shows every day with a thumbnail. Search finds titles, places and words; Memory Atlas finds them by place.'],['How do I switch to Pro mode?','Me → Mode → Pro. You stay on the same screen and keep every journal; only the tabs and the depth change.'],['Does sharing include my exact location?','No. Publish & Share removes exact GPS and EXIF, and hides 300 m around home if that protection is on.']];
 V['help']=()=>`${H('Help &amp; FAQ')}
  <div class="faq" style="margin-top:16px">${FAQ.map(([q,a],i)=>`<div class="fq ${X.faq===i?'open':''}"><button data-a="faq:${i}" aria-expanded="${X.faq===i}"><span class="sp">${q}</span><span class="pm">${ic('plus')}</span></button><div class="fa"><div><p>${a}</p></div></div></div>`).join('')}</div>
  <div class="list" style="margin-top:16px">${li('sun','Appearance &amp; theme','','','go:appearance')}${S.mode==='pro'?li('shield','Privacy dashboard','','','go:privacy'):''}</div>`;
 V['feedback']=()=>`${H('Feedback')}
  <div class="faces">${[['Okay','check'],['Good','smile'],['Love It','heart']].map(([t,i],k)=>`<button class="${X.fb.s===t?'on':''}" data-a="fbs:${t}"><span>${k===2?fic('heart'):ic(i)}</span>${k===2?'Love it':t}</button>`).join('')}</div>
- <form data-f="fbsave"><div class="field" style="margin-top:16px"><label class="sub" for="fbt" style="display:block;margin-bottom:6px;font-size:15px">What could be improved?</label><textarea id="fbt" class="ser" rows="5" style="font-size:18px;line-height:1.4" placeholder="Anything at all">${esc(X.fb.t)}</textarea></div>
- <button class="btn" style="margin-top:14px" type="submit">Save locally</button></form>`;
+ <form data-f="fbsave"><div class="field" style="margin-top:16px"><label class="sub" for="fbt" style="display:block;margin:0 4px 8px;font-size:16px">What could be improved?</label><textarea id="fbt" class="ser" rows="5" style="font-size:25px;line-height:1.24" placeholder="Anything at all">${esc(X.fb.t)}</textarea></div>
+ <button class="btn acc" style="margin-top:14px" type="submit">Save locally</button></form>`;
 V['invite']=()=>`${H('Share app')}
- <div style="text-align:center;margin-top:24px"><div style="color:var(--ink);display:inline-block">${emblem(52)}</div><div style="font:400 38px/1 var(--serif);font-size-adjust:var(--fsa);margin-top:8px">Lumina Atlas</div></div>
- <div class="infer" style="margin-top:26px"><p style="font-size:17px;line-height:1.5;margin:0" id="invtx">I’ve been using Lumina Atlas to capture small moments: a photo, a place, a few honest words. It keeps everything on my phone. Try it with me?</p></div>
+ <div class="lit invc">${emblem(64)}<p class="ser" id="invtx">I’ve been using Lumina Atlas to capture small moments: a photo, a place, a few honest words. It keeps everything on my phone. Try it with me?</p></div>
  <button class="btn acc" style="margin-top:14px" data-a="copyinv">${ic('copy')}Copy invite text</button>`;

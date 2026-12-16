@@ -42,15 +42,15 @@ const agCard=(o,i)=>{const v=obsOf(o);if(!v)return '';const l=v.ev.filter(Boolea
 const AGQ=[['How was my week?','week'],['When did I last see the sea?','pier'],['What do I write about rain?','rain'],['What do you know about me?','desk']];
 const agAsk=()=>`<div class="agq">${AGQ.map(([q,k],i)=>`<button style="--i:${i}" data-a="agask:${q}">${im(k==='week'?'ginkgo':k,'','s')}<span>${q}</span></button>`).join('')}</div>`;
 
-const agToday=()=>{const p=agPending(),n=agE().length,off=agOff();
- return `<section class="agp">${orb(138,{cls:'aghero'})}<h1>${agHello()}</h1><p>${off?'I am not reading anything right now.':p.length?`I read back through ${plural(n,'note')}. ${p.length===1?'One thing':p.length<7?['','One','Two','Three','Four','Five','Six'][p.length]+' things':p.length+' things'} connected.`:`I read back through ${plural(n,'note')}. Nothing new to bring up.`}</p></section>
+const agToday=()=>{const p=agPending(),off=agOff();
+ return `<section class="agp">${orb(190,{cls:'aghero'})}<h1>${agHello()}</h1></section>
  ${p.length?`<div class="hscr insd" id="insd" aria-label="Things Lumen noticed">${p.map(agCard).join('')}</div><div class="insx" aria-hidden="true">${p.length>1?p.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):''}</div>`
  :`<div class="aghush">${off?`<p>Turn on your journal and I will look for things worth mentioning.</p><button class="btn sm" data-a="go:agent-bounds">Choose sources</button>`:`<p>I will speak when something connects. Until then, ask me anything about your own notes.</p>`}</div>`}
  <div class="agsec"><h2 class="ser">Ask your own notes</h2></div>${agAsk()}
 `};
 
 const agTalk=()=>{const c=X.ag.chat,busy=agBusy();
- if(!c.length)return `<section class="agp talk">${orb(112)}<h1>Ask me about<br>your own notes.</h1></section>${agAsk()}`;
+ if(!c.length)return `<section class="agp talk">${orb(150)}<h1>Ask me about your own notes.</h1></section>${agAsk()}`;
  return `<div class="agc" id="agc" role="log" aria-live="polite">${c.map((m,i)=>m.r==='me'?`<div class="agme" style="--i:${i%4}">${esc(m.t)}</div>`:`<div class="agai" style="--i:${i%4}"><p class="bub ai">${agQt(m.t)}</p>${m.ev&&m.ev.length?`<div class="hscr agev">${m.ev.map(byId).filter(Boolean).map(e=>`<button data-a="open:${e.id}">${e.img?pf(e.img):`<span class="w ser">${esc(firstS(e.body,80))}</span>`}<b class="ser">${esc(e.title)}</b></button>`).join('')}</div>`:''}${m.act?`<button class="insm" data-a="${m.act[0]}">${m.act[1]}${ic('right')}</button>`:''}</div>`).join('')}${busy?`<div class="agthink">${orb(38,{think:1})}<span>Reading back…</span></div>`:`<div class="agrest">${orb(38)}<button class="lnk" data-a="agfresh">Start over</button></div>`}</div>`};
 
 const agMemory=()=>{const A0=X.ag,es=agE(),kept=OBS.filter(q=>A0.kept.includes(q.k)||A0.fix[q.k]);

@@ -21,33 +21,39 @@ const repOf=P=>({...repDef(P),...X.rep[P.key]});
 const repEd=(P,f)=>!!(X.rep[P.key]&&f in X.rep[P.key]);
 const repSet=(P,f,v)=>{X.rep={...X.rep,[P.key]:{...(X.rep[P.key]||{}),[f]:v}};if(P.key==='m10'&&f==='close')X.issNote=v;save()};
 const repKind=()=>cur()==='month-report'?'m':cur()==='week'?'w':X.cv.kind;
-// a draft is named in words and set in the app's own type (.gs); once you change it, it turns into your serif and can be undone
-const repMark=(P,f)=>`<span class="rmk" data-f="${f}">${repEd(P,f)?`<button class="lnk" data-a="repundo:${f}">Use the draft</button>`:f==='title'?'Lumina drafted this from your journal.':''}</span>`;
+// a draft is in pencil (.gs); once you change it, it is in ink and can be undone
+const repMark=(P,f)=>`<span class="rmk" data-f="${f}">${repEd(P,f)?`<button class="lnk" data-a="repundo:${f}">Use the draft</button>`:''}</span>`;
 const repVoice=(P,f)=>repEd(P,f)?'ser':'gs';
 
 /* ---------- the share cover: it is given these fields and nothing else ---------- */
 const coverOf=P=>{const r=repOf(P);return{mast:P.name,no:P.no,lab:P.lab,kw:r.kw[0]||'',title:r.title,sum:firstS(r.sum,150),img:r.img,fr:r.fr,st:[[P.es.length,'notes'],[photoCount(P.es),'photos'],[placeCount(P.es),'places']]}};
-const coverHTML=(c,cls='')=>`<div class="mcov ${cls}">${frame(c.fr,`<span class="mci">${pim(c.img)}<span class="mcs"></span><span class="mct"><span class="mcl"><span>${c.no}</span><span>${esc(c.lab)}</span></span><span class="mcm ser">Lumina</span></span><span class="mcb">${c.kw?`<span class="mck" data-cv="kw">${esc(c.kw)}</span>`:''}<span class="mch ser" data-cv="title">${esc(c.title)}</span><span class="mcd" data-cv="sum">${esc(c.sum)}</span><span class="mcn">${c.st.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</span></span></span>`,esc(c.lab))}</div>`;
+const coverHTML=(c,cls='')=>`<div class="mcov ${cls}">${frame(c.fr,`<span class="mci">${pim(c.img)}<span class="mcs"></span><span class="mct"><span class="mcm ser">Lumina</span><span class="mcx ser">${c.no.replace(/\D/g,'')}</span></span><span class="mcb">${c.kw?`<span class="mck ser" data-cv="kw">${esc(c.kw)}</span>`:''}<span class="mch ser" data-cv="title">${esc(c.title)}</span></span></span>`,esc(c.lab))}</div>`;
 
+// the report opens on its cover, standing in front of its own number
 const repHead=P=>{const w=P.kind==='w',can=w?[X.wk>WKMIN,X.wk<0]:[X.rpM>MMIN,X.rpM<MMAX];
- return `${backbar()}<div class="row" style="margin-top:6px"><h1 class="sp">${w?X.wk===0?'This week':'Week '+P.no.slice(4):P.long}</h1>${stepper(w?'wk':'rpm',can[0],can[1],w?'week':'month')}</div><div class="sub" style="margin-top:5px">${P.lab}${(w?X.wk===0:X.rpM===MMAX)?' · so far':w?' · 2026':''}</div>
- ${seg2([['week','Weekly'],['month-report','Monthly']],w?'week':'month-report','repkind','margin-top:14px')}`};
-const repWords=(P,r)=>`<div class="rcw"><button class="rcv" data-a="cvopen:${P.kind}" aria-label="Open the share cover">${coverHTML(coverOf(P))}</button><div class="sp"><textarea class="rtt ${repVoice(P,'title')}" id="rep-title" rows="3" maxlength="60" aria-label="Cover title">${esc(r.title)}</textarea>${repMark(P,'title')}</div></div>
- <div class="chips" style="margin-top:16px">${r.kw.map((k,i)=>`<button class="tagx ${i?'':'on'}" data-a="repkwx:${i}" aria-label="Remove ${esc(k)}">${esc(k)}${ic('x','style="width:13px;height:13px"')}</button>`).join('')}${r.kw.length<5?`<form class="kwf" data-f="repkw"><input id="repkw" maxlength="18" placeholder="Add a word" autocomplete="off" aria-label="Add a keyword"></form>`:''}${repMark(P,'kw')}</div>
+ return `${backbar()}<section class="lit sky rep"><div class="row"><h1 class="sp">${w?X.wk===0?'This week':'Week '+P.no.slice(4):P.long}</h1>${stepper(w?'wk':'rpm',can[0],can[1],w?'week':'month')}</div>
+ ${seg2([['week','Weekly'],['month-report','Monthly']],w?'week':'month-report','repkind','margin-top:20px')}
+ <div class="rcs"><span class="fig" aria-hidden="true">${P.no.slice(4)}</span><button class="rcv" data-a="cvopen:${P.kind}" aria-label="Open the share cover">${coverHTML(coverOf(P))}</button></div></section>`};
+const repWords=(P,r)=>`<textarea class="rtt ${repVoice(P,'title')}" id="rep-title" rows="2" maxlength="60" aria-label="Cover title">${esc(r.title)}</textarea>${repMark(P,'title')}
+ <div class="chips" style="margin-top:20px">${r.kw.map((k,i)=>`<button class="tagx ${i?'':'on'}" data-a="repkwx:${i}" aria-label="Remove ${esc(k)}">${esc(k)}${ic('x','style="width:17px;height:17px"')}</button>`).join('')}${r.kw.length<5?`<form class="kwf" data-f="repkw"><input id="repkw" maxlength="18" placeholder="Add a word" autocomplete="off" aria-label="Add a keyword"></form>`:''}${repMark(P,'kw')}</div>
  <textarea class="ink ${repVoice(P,'sum')}" id="rep-sum" rows="5" maxlength="360" style="margin-top:18px" aria-label="Summary">${esc(r.sum)}</textarea>${repMark(P,'sum')}`;
-const repHi=(P,r)=>r.hi.length?`<div class="sec"><h2>Highlights</h2>${repMark(P,'hi')}</div><div class="hil">${r.hi.map((h,i)=>{const e=byId(r.hid[i]);return `<div class="hir">${e?`<button data-a="open:${e.id}" aria-label="Open ${esc(e.title)}">${e.img?pf(e.img):tNote(e)}</button>`:''}<textarea class="${e&&!repEd(P,'hi')?voiceOf(e):'ser'}" id="rep-hi-${i}" rows="3" maxlength="150" aria-label="Highlight ${i+1}">${esc(h)}</textarea></div>`}).join('')}</div>`:'';
-const repPriv=(P,r)=>{const w=P.kind==='w',f=w?'plan':'close';return `<div class="pvb"><div class="row"><span class="ico2">${ic('lock')}</span><b class="sp">Only for you</b></div>
+const repHi=(P,r)=>r.hi.length?`<div class="sec"><h2>Highlights</h2>${repMark(P,'hi')}</div><div class="hil">${r.hi.map((h,i)=>{const e=byId(r.hid[i]);return `<div class="hir">${e?`<button data-a="open:${e.id}" aria-label="Open ${esc(e.title)}">${e.img?pf(e.img):`<span class="txtthumb ser">${esc(e.title)}</span>`}</button>`:''}<textarea class="${e&&!repEd(P,'hi')?voiceOf(e):'ser'}" id="rep-hi-${i}" rows="3" maxlength="150" aria-label="Highlight ${i+1}">${esc(h)}</textarea></div>`}).join('')}</div>`:'';
+const repPriv=(P,r)=>{const w=P.kind==='w',f=w?'plan':'close';return `<div class="pvb lit"><div class="row"><h2 class="sp">Only for you</h2>${ic('lock')}</div>
  <label class="glabel" for="rep-${f}">${w?'Next week':'Closing note'}</label><textarea class="ink" id="rep-${f}" rows="3" maxlength="400" placeholder="${w?'One or two things, kindly sized':'What do you want to remember about '+P.long+'?'}">${esc(f==='close'&&P.key==='m10'?X.issNote:r[f])}</textarea>
  <label class="glabel" for="rep-priv">Private reflection</label><textarea class="ink" id="rep-priv" rows="3" maxlength="600" placeholder="What you would not put on a cover">${esc(r.priv)}</textarea></div>`};
 const repGo=P=>`<div class="row" style="margin-top:18px;gap:8px"><button class="btn acc" data-a="cvopen:${P.kind}">${ic('share')}Make the cover</button>${P.kind==='m'&&P.key==='m10'?`<button class="btn line" data-a="go:issue">${ic('book')}Read the issue</button>`:''}</div>`;
 
 /* ---------- P09 Weekly Report ---------- */
-const rhythm=P=>{const W=340,L=24,cw=(W-L)/7,y=h=>10+(h-6)/18*132;return `<svg class="rhy" viewBox="0 0 ${W} 172" width="100%" role="group" aria-label="Notes by day and hour">${[6,12,18,24].map(h=>`<line x1="${L}" x2="${W}" y1="${y(h)}" y2="${y(h)}" stroke="var(--line)"/><text x="0" y="${y(h)+3}">${h===24?'12a':h===12?'12p':h>12?h-12+'p':h+'a'}</text>`).join('')}${P.days.map((d,i)=>`<text x="${L+cw*i+cw/2}" y="168" text-anchor="middle">${DAYN[i][0]} ${d.getDate()}</text>`).join('')}${P.es.map((e,i)=>{const d=(dateOf(e).getDay()+6)%7,r=4+Math.sqrt(words(e.body))*1.15;return `<g data-a="open:${e.id}" role="button" tabindex="0" aria-label="${esc(e.title)}, ${e.d} ${e.t}, ${words(e.body)} words" style="--i:${i}"><circle cx="${(L+cw*d+cw/2).toFixed(1)}" cy="${y(hourOf(e)).toFixed(1)}" r="${r.toFixed(1)}" fill="${e.img?dotOf(e.img):'var(--bg)'}" stroke="${e.img?'var(--bg)':'var(--ink)'}" stroke-width="1.5"/></g>`}).join('')}</svg>`};
+// the week across one day: each column is a day, from first light at the top to midnight at the bottom
+const rhythm=P=>{const W=362,H=440,L=42,cw=(W-L-10)/7,y=h=>44+(h-6)/18*(H-70);return `<svg class="lix rhy" viewBox="0 0 ${W} ${H}" width="100%" role="group" aria-label="Notes by day and hour">
+ <defs><linearGradient id="dayv" x1="0" y1="0" x2="0" y2="1">${SKYAT.map(([h,c])=>`<stop offset="${(y(h)/H).toFixed(3)}" style="stop-color:${c}"/>`).join('')}</linearGradient></defs><rect width="${W}" height="${H}" rx="28" fill="url(#dayv)"/>
+ ${[[6,'6 am'],[12,'noon'],[18,'6 pm'],[24,'12 am']].map(([h,t])=>`<text x="12" y="${y(h)+(h===24?-4:4)}">${t}</text>`).join('')}${P.days.map((d,i)=>`<text x="${(L+cw*i+cw/2+4).toFixed(1)}" y="24" text-anchor="middle">${DAYN[i]}</text>`).join('')}
+ ${P.es.map((e,i)=>{const d=(dateOf(e).getDay()+6)%7,cx=+(L+cw*d+cw/2+4).toFixed(1),cy=+y(hourOf(e)).toFixed(1);return `<g class="lxd" data-a="open:${e.id}" role="button" tabindex="0" aria-label="${esc(e.title)}, ${e.d} ${e.t}, ${words(e.body)} words" style="--i:${i}">${ptSvg(e,cx,cy)}</g>`}).join('')}</svg>`};
 V['week']=()=>{const P=perOf('w'),r=repOf(P),wd=wordsIn(P.es);
  return `${repHead(P)}
  ${repWords(P,r)}
- <div class="sec"><h2>Writing rhythm</h2><span class="sub">${wd} words</span></div>
- <div>${P.es.length?rhythm(P):'<p style="margin:0">Seven blank pages. They belong in the book too.</p>'}</div>
+ <div class="sec"><h2>Writing rhythm</h2></div>
+ <div>${P.es.length?rhythm(P):'<p class="ser lead">Seven blank pages. They belong in the book too.</p>'}</div>
  ${repHi(P,r)}${repPriv(P,r)}${repGo(P)}
  ${P.es.length?`<div class="sec"><h2>Every note</h2></div><div class="list">${P.es.map(e=>erow(e)).join('')}</div>`:''}`};
 
@@ -58,17 +64,16 @@ const heat=P=>{const M=P.M,rows=Math.ceil((M.first+M.days)/7)*7;
  return `<div class="cg7 lbl">${wkL().map(d=>`<span>${d}</span>`).join('')}</div><div class="cg7 days hmc">${Array.from({length:rows},(_,i)=>{const d=i-M.first+1;if(d<1||d>M.days)return '<span></span>';if(new Date(2026,M.m,d)>TODAY)return `<span class="cd later" style="--i:${i}">${d}</span>`;const l=M.es.filter(e=>e.d===dayKey(M,d)),p=l.find(e=>e.img);return l.length?`<button class="cd ${p?'':'pap'}" style="--i:${i}" data-a="open:${(p||l[0]).id}" aria-label="${dayKey(M,d)}, ${plural(l.length,'note')}">${p?pf(p.img,'','cdp'):''}<span>${d}</span></button>`:`<span class="cd" style="--i:${i}">${d}</span>`}).join('')}</div>`};
 V['month-report']=()=>{const P=perOf('m'),r=repOf(P);
  return `${repHead(P)}
- <div style="margin-top:20px">${lightStrip(Array.from({length:P.M.days},(_,i)=>dayKey(P.M,i+1)),allE(),`The light of ${P.long}, day by day`)}</div>
  ${repWords(P,r)}
  <div class="sec"><h2>The shape of ${P.long}</h2></div>${heat(P)}
- <div class="stats3 rst">${[[P.es.length,'notes'],[wordsIn(P.es),'words'],[photoCount(P.es),'photos']].map(([a,b])=>`<div><b>${a}</b><span class="lbl">${b}</span></div>`).join('')}</div>
+ <div style="margin:22px 0 12px">${lightStrip(Array.from({length:P.M.days},(_,i)=>dayKey(P.M,i+1)),allE(),`The light of ${P.long}, day by day`)}</div>
+ ${stat3([[P.es.length,'notes'],[wordsIn(P.es),'words'],[photoCount(P.es),'photos']])}
  ${repHi(P,r)}${repPriv(P,r)}${repGo(P)}`};
 
 /* ---------- P104 Cover Studio ---------- */
 const OBJS=[['mag','Magazine'],['env','Letter'],['film','Contact sheet']];
 V['cover-studio']=()=>{const P=perOf(X.cv.kind),r=repOf(P),c=coverOf(P),ks=[...new Set([r.img,...P.es.filter(e=>e.img).map(e=>e.img),...(P.es.length<3?['river','ginkgo','oldtown']:[])])];
- return `${backbar(`<button class="lnk" data-a="cvpng">${ic('dl','style="width:15px;height:15px;margin-right:4px"')}Save image</button>`)}<h1 style="margin-top:6px">Cover studio</h1><p class="sub" style="margin:6px 0 0">Only the cover leaves this phone.</p>
- <div class="cvs" id="cvs">${coverHTML(c)}</div>
+ return `${SK('Cover studio',`<div class="cvs" id="cvs">${coverHTML(c)}</div><div class="one" style="text-align:center">Only the cover leaves this phone.</div>`,`<button class="lnk" data-a="cvpng">${ic('dl')}Save image</button>`)}
  <div class="glabel">Frame</div>${framePick(r.fr,'cvframe',r.img)}
  <div class="glabel">Photo</div><div class="rel pcs">${ks.map(k=>`<button class="${k===r.img?'on':''}" data-a="cvimg:${k}" aria-pressed="${k===r.img}" aria-label="Use this photo">${pf(k)}</button>`).join('')}</div>
  <div class="glabel">Send it as</div>${seg2(OBJS,X.cv.obj,'cvobj')}

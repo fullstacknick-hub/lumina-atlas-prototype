@@ -40,7 +40,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!vPicking)
 
 const vDots=()=>`<div class="vdots ${vBusy?'busy':''}" id="vdots" role="status" aria-label="${vPin.length} of 6 digits">${[0,1,2,3,4,5].map(i=>`<i class="${i<vPin.length?'on':''}"></i>`).join('')}</div>`;
 const vWait=()=>{const r=vRead();return r?Math.max(0,Math.ceil(((r.until||0)-Date.now())/1000)):0};
-const vPad=(t,d)=>{const w=vStage?0:vWait();return `${backbar('')}<div class="vpad"><span class="vseal ${vBusy?'busy':''}">${ic('lock')}</span><h1>${t}</h1><p class="sub sm" id="vmsg">${w?`Too many tries. Wait ${w} s`:vMsg||d}</p>${vDots()}
+const vPad=(t,d)=>{const w=vStage?0:vWait();return `${backbar('')}<div class="vpad"><span class="vseal ${vBusy?'busy':''}">${ic('lock')}</span><h1>${t}</h1><p id="vmsg">${w?`Too many tries. Wait ${w} s`:vMsg||d}</p>${vDots()}
  <div class="vkeys ${w?'off':''}">${[1,2,3,4,5,6,7,8,9,'',0,'del'].map(k=>k===''?'<span></span>':`<button data-a="vk:${k}" ${w||vBusy?'disabled':''} aria-label="${k==='del'?'Delete':k}">${k==='del'?ic('left'):k}</button>`).join('')}</div></div>`};
 const vMask=s=>s.replace(/[^\s-]/g,(c,i)=>i<s.length-2?'•':c);
 
@@ -48,15 +48,15 @@ const vMask=s=>s.replace(/[^\s-]/g,(c,i)=>i<s.length-2?'•':c);
 V['vault']=()=>{const r=vRead();
  if(vStage==='new')return vPad('Choose a passcode','Six digits. It cannot be recovered, by anyone.');
  if(vStage==='again')return vPad('Once more','So a slip of the thumb does not lock you out.');
- if(!r)return `${backbar()}<div class="vintro"><span class="vseal">${ic('lock')}</span><h1>Private vault</h1></div>
- <div class="list tobl" style="margin-top:20px">${[[tCard(),'IDs and cards'],[tPrint(['desk','tulips']),'Notes and photos'],[tPulse(),'Health and place records']].map(([i,t])=>`<div class="li">${i}<div class="sp t">${t}</div></div>`).join('')}</div>
+ if(!r)return `${SK('Private vault',`<div class="vdoor">${ic('lock')}</div>`)}
+ <div class="list tobl" style="margin-top:18px">${[[tCard(),'IDs and cards'],[tPrint(['desk','tulips']),'Notes and photos'],[tPulse(),'Health and place records']].map(([i,t])=>`<div class="li">${i}<div class="sp t">${t}</div></div>`).join('')}</div>
  <button class="btn acc" style="margin-top:18px" data-a="vstart">Create the vault</button>
- <p class="sub" style="margin:14px 0 0">${VSUB?'A six-digit passcode keeps out someone holding your phone; it would not stop an expert with a copy of the file.':'This browser cannot encrypt, so the vault lasts only until the page closes.'}</p>`;
+ <p class="one sub" style="margin:18px 0 0">${VSUB?'A six-digit passcode keeps out someone holding your phone; it would not stop an expert with a copy of the file.':'This browser cannot encrypt, so the vault lasts only until the page closes.'}</p>`;
  if(!vKey){const w=vWait();if(w)setTimeout(()=>{if(cur()==='vault'&&!vKey&&!vStage)render()},1000);return vPad('Vault is locked',`${plural(r.items.length,'item')} inside`)}
  const l=vItems.filter(o=>vCat==='all'||o.k===vCat);
- return `${backbar(`<button class="btn sm" data-a="vlock">${ic('lock','style="width:14px;height:14px"')}Lock now</button>`)}<h1 style="margin-top:6px">Private vault</h1>
- <div class="cats" style="margin-top:14px">${[['all','All'],...Object.entries(VK).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button class="${vCat===k?'on':''}" data-a="vcat:${k}">${n}<span class="c">${k==='all'?vItems.length:vItems.filter(o=>o.k===k).length}</span></button>`).join('')}</div>
- ${l.length?`<div class="list tobl" style="margin-top:12px">${l.map(o=>`<button class="li" data-a="vopen:${o.id}">${o.img?`<span class="pf" style="width:42px;height:42px;flex:none">${pim(o.img,'s')}</span>`:`${tVault[o.k]()}`}<div class="sp t ser" style="font-size:19px;line-height:1.15">${esc(o.t)||'Untitled'}</div><span class="chev">${ic('right')}</span></button>`).join('')}</div>`:'<div class="empty">Nothing of this kind yet.</div>'}
+ return `${SK('Private vault',`<div class="fig" style="--fs:200px;margin-top:20px">${vItems.length}<small>kept here</small></div><button class="btn" style="margin-top:28px" data-a="vlock">${ic('lock')}Lock now</button>`)}
+ <div class="cats" style="margin-top:20px">${[['all','All'],...Object.entries(VK).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button class="${vCat===k?'on':''}" data-a="vcat:${k}">${n}<span class="c">${k==='all'?vItems.length:vItems.filter(o=>o.k===k).length}</span></button>`).join('')}</div>
+ ${l.length?`<div class="list tobl" style="margin-top:12px">${l.map(o=>`<button class="li" data-a="vopen:${o.id}">${o.img?`<span class="pf">${pim(o.img,'s')}</span>`:`${tVault[o.k]()}`}<div class="sp t ser">${esc(o.t)||'Untitled'}</div><span class="chev">${ic('right')}</span></button>`).join('')}</div>`:'<div class="empty">Nothing of this kind yet.</div>'}
  <div class="glabel">Put something away</div><div class="vadd">${Object.entries(VK).map(([k,[n,i]])=>`<button data-a="vadd:${k}">${tVault[k]()}<span>${n.replace(/s$/,'')}</span></button>`).join('')}</div><input type="file" id="vf" accept="image/*" hidden>
 
  <div class="glabel">Lock after</div>${seg2([['30','30 s'],['60','1 min'],['300','5 min']],String(X.vauto),'vauto')}
@@ -69,7 +69,7 @@ V['vault-item']=()=>{const o=vItems&&vItems.find(x=>x.id===vSel);if(!o)return V[
  return `${backbar('','Vault')}
  <div class="sub" style="margin-top:8px">${esc(o.at||'')}</div>
  <input class="ttlin" id="vt" value="${esc(o.t)}" maxlength="60" placeholder="Name it" aria-label="Name" autocomplete="off">
- ${o.img?`<div class="pf" style="height:280px;margin-top:12px">${pim(o.img)}</div>`:''}
+ ${o.img?`<div class="pf" style="height:360px;margin-top:16px;border-radius:var(--r)">${pim(o.img)}</div>`:''}
  ${o.f.length?`<div class="card vcard2">${cov?`<div class="row"><span class="sp"></span><button class="lnk" data-a="vshow">${ic(vShow.on?'eyeoff':'eye','style="width:15px;height:15px;margin-right:4px"')}${vShow.on?'Cover':'Reveal for 10 s'}</button></div>`:''}${o.f.map(([n,v,h],i)=>`<label class="vfd"><span class="lbl">${esc(n)}</span>${h&&!vShow.on&&v?`<span class="ser vmk">${esc(vMask(v))}</span>`:`<input class="ser" id="vf-${i}" value="${esc(v)}" maxlength="60" placeholder="Made-up details only" autocomplete="off" aria-label="${esc(n)}">`}</label>`).join('')}</div>`:''}
  <textarea class="ink" id="vb" rows="${o.k==='note'?9:4}" maxlength="2000" style="margin-top:14px" placeholder="${o.k==='note'?'Write here. Nobody else reads this.':'A note to yourself'}" aria-label="Note">${esc(o.b)}</textarea>
  <button class="delb ${vDel===o.id?'ask':''}" style="display:flex;margin:18px auto 0" data-a="vdel">${ic('trash')}${vDel===o.id?'Tap again to delete for good':'Delete'}</button>`};

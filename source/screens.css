@@ -55,7 +55,7 @@
 .mscale{position:absolute;right:62px;bottom:10px;z-index:4;pointer-events:none;text-align:right;color:var(--ink)}
 .mscale b{display:block;font-weight:500;font-size:9px;line-height:1.2;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
 .mscale i{display:block;height:5px;margin:2px 0 0 auto;border:solid var(--ink);border-width:0 1.5px 1.5px;filter:drop-shadow(0 0 1px var(--bg))}
-.pin[data-n]::before,.clu[data-n]::before{content:attr(data-n);position:absolute;z-index:2;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 10.5px/19px "Geist Mono",monospace;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.pin[data-n]::before,.clu[data-n]::before{content:attr(data-n);position:absolute;z-index:2;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 10.5px/19px Geist,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 .pin[data-n]::before{right:-10px;top:10px;transform:rotate(45deg)}
 .clu[data-n]::before{right:-7px;top:-7px}
 .mkey{display:flex;align-items:center;gap:9px;margin:8px 0 0}
@@ -71,7 +71,7 @@
 .pin.on::after{content:"";position:absolute;left:-8px;bottom:-8px;width:16px;height:16px;border-radius:50%;background:var(--acc);opacity:.35;animation:halo 1.8s ease-out infinite}
 .enter .pin{animation:pindrop .7s var(--spring) both;animation-delay:calc(var(--i,0)*45ms + 200ms)}
 @keyframes pindrop{from{opacity:0;translate:0 -30px}}
-.clu{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--accf);color:#fff;display:grid;place-items:center;font-size:12px;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent),0 8px 16px -6px rgba(0,0,0,.4);transform:scale(var(--s,1));transition:transform .45s var(--spring)}
+.clu{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent),0 8px 16px -6px rgba(0,0,0,.4);transform:scale(var(--s,1));transition:transform .45s var(--spring)}
 .clu:active{transform:scale(calc(var(--s,1) * .88))}
 .enter .clu{animation:pindrop .7s var(--spring) both;animation-delay:calc(var(--i,0)*60ms + 250ms)}
 .alb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -79,7 +79,7 @@
 /* calendar */
 .cg7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .days{margin-top:6px}
-.cd{position:relative;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:500 12px/1 "Geist Mono",monospace;overflow:hidden;color:var(--ink);transition:transform .4s var(--spring)}
+.cd{position:relative;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:500 12px/1 Geist,system-ui,sans-serif;overflow:hidden;color:var(--ink);transition:transform .4s var(--spring)}
 .cd.dim{color:var(--faint);opacity:.45}
 .cd .cdp{position:absolute;inset:0}
 .cd .cdp+span{position:absolute;left:3px;bottom:3px;min-width:20px;padding:4px 4px 3px;border-radius:6px;background:rgba(17,17,16,.74);color:#fff;font-weight:600;font-size:11px}
@@ -108,15 +108,15 @@
 .gdots i.on{width:20px;background:var(--ink)}
 /* check-in */
 .ckd{margin-top:6px}
-.ckc{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:500 12px/1 "Geist Mono",monospace;color:var(--sub)}
+.ckc{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:500 12px/1 Geist,system-ui,sans-serif;color:var(--sub)}
 .ckc.dim{opacity:.35}
-.ckc.on{background:var(--accf);color:#fff}
+.ckc.on{background:var(--acc);color:#fff}
 .ckc.today{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
 .ckc.out{opacity:.3}
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .bdg{text-align:center;opacity:.4}
 .bdg span{width:52px;height:52px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
-.bdg.on{opacity:1}.bdg.on span{background:var(--accf);color:#fff;box-shadow:none}
+.bdg.on{opacity:1}.bdg.on span{background:var(--acc);color:#fff;box-shadow:none}
 .bdg small{font-size:11px;color:var(--sub)}
 .enter .bdg.on span{animation:badge .8s var(--spring) both;animation-delay:calc(var(--i,0)*90ms + 300ms)}
 @keyframes badge{from{transform:scale(0) rotate(-40deg)}}
@@ -222,7 +222,7 @@ mark.del{background:var(--so);color:inherit;padding:0 2px;border-radius:3px;text
 .hc{display:block;width:100%;text-align:start;padding:14px 16px;border-radius:18px;background:var(--card)}
 .hic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--bg)}
 .hic svg.i{width:16px;height:16px}
-.hv{font:500 30px/1 "Geist Mono",monospace;letter-spacing:-.03em;margin-top:10px}
+.hv{font:500 30px/1 Geist,system-ui,sans-serif;letter-spacing:-.03em;margin-top:10px}
 .hv small{font:400 12px Geist,sans-serif;letter-spacing:0}
 .enter .hc{animation:rise .7s var(--out) both;animation-delay:calc(var(--i,0)*90ms + 100ms)}
 .cmpbar{display:grid;gap:4px;margin:14px 0 6px}
@@ -272,7 +272,7 @@ mark.del{background:var(--so);color:inherit;padding:0 2px;border-radius:3px;text
 /* prefs */
 .langp{display:grid;gap:6px;margin-top:10px}
 .langp span{font:400 22px/1.2 var(--serif);font-size-adjust:var(--fsa);animation:rise .5s var(--out) both;animation-delay:calc(var(--i,0)*70ms)}
-.langp .num{font-family:"Geist Mono",monospace;font-size:15px}
+.langp .num{font-family:Geist,system-ui,sans-serif;font-size:15px}
 .stor{display:flex;gap:3px;height:12px;border-radius:6px;overflow:hidden;margin-top:14px}
 .stor i{transform-origin:0 50%}
 .enter .stor i{animation:growx .9s var(--out) both;animation-delay:calc(var(--i,0)*100ms + 200ms)}
@@ -289,7 +289,7 @@ mark.del{background:var(--so);color:inherit;padding:0 2px;border-radius:3px;text
 .cmp{border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
 .cmp div{display:grid;grid-template-columns:minmax(0,1fr) 56px 56px;padding:11px 14px;font-size:13.5px}
 .cmp div+div{box-shadow:inset 0 1px 0 var(--line)}
-.cmp span+span{text-align:center;font-family:"Geist Mono",monospace}
+.cmp span+span{text-align:center;font-family:Geist,system-ui,sans-serif}
 .cmp .h{background:var(--card);font-weight:600}
 .faq{display:grid;gap:8px}
 .fq{border-radius:18px;background:var(--card);overflow:hidden}
@@ -305,7 +305,7 @@ mark.del{background:var(--so);color:inherit;padding:0 2px;border-radius:3px;text
 .faces button{display:grid;justify-items:center;gap:8px;padding:16px 8px;border-radius:18px;background:var(--card);font-size:13px;font-weight:500;transition:transform .5s var(--spring),box-shadow .3s}
 .faces span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:background .3s,color .3s}
 .faces .on{box-shadow:0 0 0 2px var(--acc)}
-.faces .on span{background:var(--accf);color:#fff;animation:ckpop .5s var(--spring)}
+.faces .on span{background:var(--acc);color:#fff;animation:ckpop .5s var(--spring)}
 .faces button:active{transform:scale(.94)}
 .burst{position:absolute;left:50%;top:50%;z-index:96;pointer-events:none}
 .burst i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:2px;background:var(--acc);animation:burst .9s var(--out) forwards;transform:rotate(var(--a))}
@@ -328,7 +328,7 @@ mark.del{background:var(--so);color:inherit;padding:0 2px;border-radius:3px;text
 .toc-s{display:grid}
 .tsec{border-bottom:1px solid var(--pgline)}
 .tsh{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;font-size:15px;font-weight:500;text-align:start}
-.tsh i{font:400 16px/1 "Brygada 1918",Georgia,serif;font-style:normal;color:var(--pgsub);width:28px}.tsec.has>.tsh i{color:var(--pgink)}
+.tsh i{font:400 19px/1 var(--serif);font-style:normal;color:var(--pgsub);width:28px}.tsec.has>.tsh i{color:var(--pgink)}
 .tsh .cnt2{font:400 13px/1 "Geist",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--pgsub)}
 .tsh .pm{background:var(--pgcard);box-shadow:inset 0 0 0 1px var(--pgline)}
 .tsh .pm svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -359,7 +359,7 @@ mark.del{background:var(--so);color:inherit;padding:0 2px;border-radius:3px;text
 .lbi>img,.pcmini img{position:absolute;inset:0;width:100%;height:100%}
 .lbi>b{position:relative;align-self:start;color:#fff;font-weight:400;font-size:27px;padding-top:10px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .pcmini>span{position:relative;width:86px;height:60px;border:4px solid #fff;box-shadow:0 8px 16px -8px rgba(0,0,0,.5);rotate:-7deg}
-.sealmini i{width:46px;height:46px;border-radius:50%;background:var(--accf);color:#fff;display:grid;place-items:center}
+.sealmini i{width:46px;height:46px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
 /* threads */
 .tkey{display:flex;gap:18px;margin-top:14px;font-size:12.5px;color:var(--sub)}
 .tkey span{display:inline-flex;align-items:center;gap:7px}
@@ -470,7 +470,7 @@ mark.why{background:var(--ai);color:var(--aii);border-radius:3px;padding:0 2px}
 .ifg dt{font-size:62px;line-height:1}.ifg dd{margin:0}
 /* light index */
 .lix{display:block;margin-top:12px;overflow:visible}
-.lix text{font:500 10px "Geist Mono",monospace;fill:var(--sub)}
+.lix text{font:500 10px Geist,system-ui,sans-serif;fill:var(--sub)}
 .lxd{cursor:pointer;outline:0}.lxd:focus-visible circle:first-child{stroke:var(--acc);stroke-width:2}
 .lxd circle{transform-box:fill-box;transform-origin:center;transition:transform .4s var(--spring)}
 .lxd:hover circle:last-child{transform:scale(1.3)}
@@ -488,7 +488,7 @@ mark.why{background:var(--ai);color:var(--aii);border-radius:3px;padding:0 2px}
 .env{position:relative;border-radius:6px;background:var(--card);padding:88px 18px 14px;text-align:center;display:grid;justify-items:center;gap:6px;overflow:hidden}
 .env>svg:first-child{position:absolute;left:0;top:0;width:100%;height:100px}
 .seal{position:absolute;top:36px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--card2);color:var(--sub);display:grid;place-items:center}
-.env.due .seal{background:var(--accf);color:#fff}
+.env.due .seal{background:var(--acc);color:#fff}
 .env .btn{margin-top:6px}
 .let{border-radius:6px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);padding:18px;animation:unfold .8s var(--out) both;transform-origin:50% 0}
 .let p{font-size:22px;line-height:1.35;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}

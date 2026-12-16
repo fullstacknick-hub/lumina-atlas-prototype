@@ -1,11 +1,12 @@
-LUMINA ATLAS · Interactive prototype (all 115 screens) · v3.0.0
+LUMINA ATLAS · Interactive prototype (all 115 screens) · v3.1.0
 ==============================================================
 
 HOW TO OPEN
   Double-click index.html. It opens in your browser with the phone on
   the left and the contents, demo controls and design rationale on the right.
   Keep the "img" folder next to index.html. An internet connection is
-  only needed for the web fonts (Brygada 1918, Geist, Geist Mono).
+  only needed for the web fonts (Instrument Serif and Geist). Without one,
+  the page uses fonts already on your computer.
 
 WHAT'S IN THIS FOLDER
   index.html     The complete prototype: 115 screens, shared state, motion.
@@ -18,6 +19,21 @@ WHAT'S IN THIS FOLDER
                  Without Python, run "source\build.ps1" in PowerShell: it
                  rebuilds index.html in place.
 
+NEW IN 3.1
+  Colour         Back to the colours of 2.8.1: off-white, sand grey, ink and
+                 one orange. The photographs bring the rest.
+  Layout         The cards of 2.8.1 are back, with the large type of 3.0. Each
+                 key page has one large thing on it: a figure, a drawing or a
+                 photograph.
+  Threads        Your stories hang as prints on a thread. It is dotted while
+                 it is a guess and solid once you say yes.
+  Light index    A month of entries laid across a single day.
+  Suggestions    What Lumina suggests is grey italic. Keep it, and ink runs
+                 over the words.
+  Movement       Photos develop as a page arrives and slide in their frames
+                 as you scroll. Large figures sink behind the charts.
+  Languages      Every menu, message and label is now in Chinese and Japanese.
+
 NEW IN 3.0
   Large type     Small text is gone from every screen: no subtitles, hints,
                  footnotes, tags or badges. What is left is set larger.
@@ -29,14 +45,8 @@ NEW IN 3.0
   Languages      Most of the interface is now in Chinese and Japanese.
 
 NEW IN 2.9
-  Three voices   The typeface now tells you who is speaking. Monospace is what
-                 the phone recorded, the serif is what you wrote, and a
-                 dotted underline is Lumina's suggestion. Tap "Keep it as
-                 mine" and the line turns into your serif. P99 explains it.
-                 This replaces the Device, You and GPS tags.
-  Light          A journal page is tinted by the brightest parts of its
-                 photograph. The month report and the issue show the month as
-                 a strip of light, and the Light index colours each day.
+  Three voices   The type tells you who is speaking, and P99 explains it.
+                 This replaces the Device, You and GPS tags. (Changed in 3.1.)
   Camera button  A plain round button with a soft pulse.
   Editing        Edit works in place on P18 and is saved.
   Charts         Heart rate, sleep, pace and fitness are lines with a labelled
@@ -112,8 +122,8 @@ WORLD ATLAS
   country" also sets Country & region in Settings. It works offline.
 
 LANGUAGES
-  New text is translated into Chinese and Japanese. The other languages show
-  English for it. Most text added in 2.7 and 2.8 is in English only.
+  Chinese and Japanese are complete, apart from sample writing. The other
+  languages show English for most text added since 2.7.
   20 languages: English, Chinese (Simplified and Traditional), Hindi,
   Spanish, Arabic, French, Bengali, Portuguese, Russian, Urdu, Indonesian,
   German, Japanese, Swahili, Turkish, Vietnamese, Korean, Persian, Italian.

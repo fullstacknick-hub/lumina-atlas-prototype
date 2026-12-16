@@ -16,10 +16,10 @@ foreach ($l in (Read-Src 'lang-data.js') -split "`n") {
 # New files need en, zh-Hans, zh-Hant and ja; the other 16 languages are optional and fall back to English
 $need = 'en','zh-Hans','zh-Hant','ja'
 $tx = foreach ($f in (Get-ChildItem (Join-Path $PSScriptRoot 'lang') -Filter *.txt | Sort-Object Name)) {
- $L = @([IO.File]::ReadAllText($f.FullName, $enc).Trim() -split "\r?\n"); $c = $L[0].Split('|').Count; $h = [regex]::Matches($L[0], '#').Count
+ $L = @([IO.File]::ReadAllText($f.FullName, $enc).Trim() -split "\r?\n"); $c = $L[0].Split('|').Count; $h = [regex]::Matches($L[0], '#|\{\}').Count
  $ids = @($L | ForEach-Object { $_.Split('|')[0] }); $miss = @($need | Where-Object { $ids -cnotcontains $_ })
  if ($miss.Count -or $ids[0] -ne 'en' -or @($ids | Select-Object -Unique).Count -ne $ids.Count) { throw "lang/$($f.Name): missing $($miss -join ', '), or a language is listed twice" }
- foreach ($x in $L) { if ($x.Split('|').Count -ne $c -or [regex]::Matches($x, '#').Count -ne $h) { throw "lang/$($f.Name): $($x.Split('|')[0]) does not match the English line" } }
+ foreach ($x in $L) { if ($x.Split('|').Count -ne $c -or [regex]::Matches($x, '#|\{\}').Count -ne $h) { throw "lang/$($f.Name): $($x.Split('|')[0]) does not match the English line" } }
  '`' + (($L -join "`n").Replace('\', '\\').Replace('`', '\`').Replace('${', '\${')) + '`'
 }
 $tx = "const TX=[`n" + ($tx -join ",`n") + "];`n"
@@ -38,7 +38,7 @@ $photos = 'const PH={' + ($rows -join ",`n") + '};'
 $scr = $tx + (@('lang-data.js', 'lang.js', 'world-data.js', 'map.js', 'data2.js', 'paper-shaders.js', 'lumen.js', 'screens1.js', 'screens2.js', 'screens3.js', 'screens4.js', 'screens5.js', 'world.js', 'routes.js', 'reports.js', 'community.js', 'vault.js', 'quiet.js', 'agent.js', 'island.js', 'send.js') | ForEach-Object { (Read-Src $_) + "`n" }) -join ''
 $s = $s.Replace('/*ICONS*/', (Read-Src 'icons.js')).Replace('/*PHOTOS*/', $photos)
 $s = $s.Replace('/*SCREENS*/', $scr).Replace('/*ACTIONS*/', (Read-Src 'actions.js'))
-$s = $s.Replace('/*SCREENSCSS*/', (Read-Src 'screens.css') + "`n" + (Read-Src 'features.css') + "`n" + (Read-Src 'living.css') + "`n" + (Read-Src 'voice.css'))
+$s = $s.Replace('/*SCREENSCSS*/', (Read-Src 'screens.css') + "`n" + (Read-Src 'features.css') + "`n" + (Read-Src 'living.css') + "`n" + (Read-Src 'light.css'))
 $s = $s.Replace('/*MOTIONCSS*/', (Read-Src 'motion.css')).Replace('/*MOTION*/', (Read-Src 'motion.js'))
 [IO.File]::WriteAllText($Out, $s, $enc)
 Write-Output $s.Length

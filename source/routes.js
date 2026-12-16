@@ -18,9 +18,9 @@ const wkTrace=i=>{if(WKT[i])return WKT[i];const R=WKR[i],L=R.km*1000;let p;
  return WKT[i]={p:M.p,km,el:h.map(v=>(v-lo)*f),st:R.st.map(s=>at(s[0]))}};
 const wkSel=i=>X.wst[i]??-1;
 const wkCap=i=>{const k=wkSel(i),s=WKR[i].st[k];if(!s)return '';const e=byId(s[4]);
- return `<div class="wkc" key="${k}">${pf(s[3],'width:92px;height:92px;flex:none')}<div class="sp"><div class="wkt">${s[1]}</div><p class="sub" style="margin:4px 0 2px"><span class="gs">${s[2]}</span></p>${e?`<button class="lnk" data-a="open:${e.id}">${esc(e.title)}${ic('right','style="width:13px;height:13px"')}</button>`:''}</div></div>`};
+ return `<${e?`button data-a="open:${e.id}"`:'div'} class="wkc" key="${k}">${pf(s[3],'','','l')}<span class="wkt ser">${s[1]}</span><span class="gs">${s[2]}</span></${e?'button':'div'}>`};
 const wkElev=i=>{const T=wkTrace(i),mx=Math.max(...T.el,8),W=330,pt=T.el.map((v,j)=>`${(j/60*W).toFixed(1)},${(40-v/mx*34).toFixed(1)}`),k=wkSel(i),s=WKR[i].st[k];
- return `<div class="wkel"><svg viewBox="0 0 ${W} 42" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0,42 L${pt.join(' L')} L${W},42Z" fill="#28795C"/><path class="ln" d="M${pt.join(' L')}" stroke="#28795C" vector-effect="non-scaling-stroke"/></svg><i class="${s?'on':''}" style="left:${s?(s[0]/WKR[i].km/10).toFixed(1):0}%"></i><div class="row lbl"><span class="sp">Elevation</span><span class="num">+${WKR[i].gain} m</span></div></div>`};
+ return `<div class="wkel"><svg viewBox="0 0 ${W} 42" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0,42 L${pt.join(' L')} L${W},42Z" fill="var(--acc)"/><path class="ln" d="M${pt.join(' L')}" stroke="var(--acc)" vector-effect="non-scaling-stroke"/></svg><i class="${s?'on':''}" style="left:${s?(s[0]/WKR[i].km/10).toFixed(1):0}%"></i><div class="row"><span class="sp">Elevation</span><b class="ser">+${WKR[i].gain} m</b></div></div>`};
 const wkMap=(i,h=300)=>{const T=wkTrace(i),R=WKR[i];return `<div class="wkbox">${mapBox('wk-'+i,h,`Route of the ${TRN[i].t.toLowerCase()}, ${TRN[i].km}`,R.st.map((s,k)=>`<button class="scn ${wkSel(i)===k?'on':''}" data-x="${T.st[k][0].toFixed(0)}" data-y="${T.st[k][1].toFixed(0)}" style="--i:${k}" data-a="wstop:${i}:${k}" aria-label="${s[1]}, kilometre ${(s[0]/1000).toFixed(1)}">${im(s[3],'','s')}</button>`).join(''))}
  <div class="wkst hscr">${R.st.map((s,k)=>`<button class="${wkSel(i)===k?'on':''}" data-a="wstop:${i}:${k}" aria-pressed="${wkSel(i)===k}"><span class="num">${(s[0]/1000).toFixed(1)}</span>${s[1]}</button>`).join('')}</div><div id="wkcap">${wkCap(i)}</div>${wkElev(i)}</div>`};
 // what is drawn where on screen: worked out before the city, so its labels keep clear of the route's own marks
@@ -31,15 +31,13 @@ function wkLay(i,v,w,h){const T=wkTrace(i),sx=q=>[(q[0]-v.x)*v.z+w/2,(q[1]-v.y)*
 function wkPaint(el,L,w,h){const[g]=mapCtx(el.querySelector('.mo'),w,h),cs=getComputedStyle(ph),acc=cs.getPropertyValue('--acc'),dark=ph.classList.contains('dark'),path=p2(L.T.p.map(L.sx));g.clearRect(0,0,w,h);g.lineJoin=g.lineCap='round';
  g.strokeStyle=dark?'rgba(16,18,20,.8)':'rgba(255,255,255,.92)';g.lineWidth=8;g.stroke(path);g.strokeStyle=acc;g.lineWidth=4;g.stroke(path);
  const dot=(q,r,f,s,lw)=>{g.beginPath();g.arc(q[0],q[1],r,0,7);g.fillStyle=f;g.fill();g.strokeStyle=s;g.lineWidth=lw;g.stroke()};
- g.textAlign='center';g.textBaseline='middle';g.font='600 9px "Geist Mono",monospace';L.km.forEach(([n,t,c])=>{if(hyp(t[0]-c[0],t[1]-c[1])>2){dot(c,2.2,'#fff',acc,1)}dot(t,7.5,'#fff',acc,1.4);g.fillStyle='#21201c';g.fillText(n,t[0],t[1]+.5)});
+ g.textAlign='center';g.textBaseline='middle';g.font='600 9px Geist,system-ui,sans-serif';L.km.forEach(([n,t,c])=>{if(hyp(t[0]-c[0],t[1]-c[1])>2){dot(c,2.2,'#fff',acc,1)}dot(t,7.5,'#fff',acc,1.4);g.fillStyle='#21201c';g.fillText(n,t[0],t[1]+.5)});
  dot(L.a,6,'#fff',acc,2.8);dot(L.b,6.5,acc,'#fff',2.4)}
 
 /* ---------- P49–P52, P110 workout briefs ---------- */
-
-TRN.forEach((w,i)=>{V['training-'+i]=()=>`${H(w.t,`${w.p}, ${w.d}`)}
- ${wkMap(i)}
- <div class="kv" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['Distance',w.km],['Time',w.dur],['Avg heart rate',w.hr+' bpm']].map(([a,b])=>`<div><span class="lbl">${a}</span><b>${b}</b></div>`).join('')}</div>
- <div class="list" style="margin-top:12px">${fold('tr-hr'+i,`<span class="ico">${ic('pulse')}</span><div class="sp t">Heart-rate zones</div>`,`<div class="fin">${zones(w.hr)}</div>`)}</div>
+TRN.forEach((w,i)=>{V['training-'+i]=()=>`${SK(w.t,`<div class="fig" style="--fs:200px;margin-top:22px">${w.km.split(' ')[0].replace(/(\.\d)0$/,'$1')}<small>km</small></div>${fac3([['Time',w.dur],['Avg heart rate',w.hr]])}`)}
+ ${wkMap(i,360)}
+ <div class="list" style="margin-top:16px">${fold('tr-hr'+i,`<span class="ico">${ic('pulse')}</span><div class="sp t">Heart-rate zones</div>`,`<div class="fin">${zones(w.hr)}</div>`)}</div>
  <div class="sec"><h2>Notes along the route</h2></div>
  <div class="list">${w.notes.map(id=>erow(byId(id))).join('')}</div>`});
 const zones=hr=>{const z=hr>140?[6,18,44,27,5]:hr>120?[12,38,35,13,2]:[34,46,17,3,0];return `<div class="zones">${['#8d8d86','#2776C6','#28795C','#E55524','#C33662'].map((c,i)=>z[i]?`<i style="flex:${z[i]};background:${c}"></i>`:'').join('')}</div><div class="zl">${z.map((v,i)=>`<span>Z${i+1} ${v}%</span>`).join('')}</div>`};
@@ -47,18 +45,17 @@ const zones=hr=>{const z=hr>140?[6,18,44,27,5]:hr>120?[12,38,35,13,2]:[34,46,17,
 /* ---------- P48 Workout Log ---------- */
 const trnShown=()=>TRN.map((w,i)=>[w,i]).filter(([w])=>X.conn[w.via]&&X.conn[w.via].on&&X.conn[w.via].w);
 V['sessions']=()=>{const l=trnShown();return `${H('Workout log','',`<button class="lnk" data-a="go:devices">Sources</button>`)}
- <div class="list" style="margin-top:16px">${l.map(([w,i])=>fold('wk'+i,`<span class="ico">${ic(w.ic)}</span><div class="sp"><div class="t">${w.t} · <span class="num">${w.km}</span></div><div class="d">${w.d}</div></div>`,`<div class="fin"><div class="row num" style="gap:20px">${[[w.dur,'Time'],[w.hr+' bpm','Avg heart rate'],['+'+WKR[i].gain+' m','Climb']].map(([a,b])=>`<div><div style="font-size:17px">${a}</div><div class="lbl">${b}</div></div>`).join('')}</div>${zones(w.hr)}<div class="row"><span class="sp"></span><button class="btn sm" data-a="go:${i?'training-'+i:'run'}">Open route</button></div></div>`)).join('')||'<div class="li sub sm">No source is sending workouts. Connect one under Sources.</div>'}</div>
+ <div class="list" style="margin-top:16px">${l.map(([w,i])=>fold('wk'+i,`<span class="ico">${ic(w.ic)}</span><div class="sp t">${w.t}</div><span class="vn ser">${w.km.split(' ')[0].replace(/(\.\d)0$/,'$1')}</span>`,`<div class="fin">${fac3([['Time',w.dur],['Avg heart rate',w.hr],['Climb','+'+WKR[i].gain+' m']])}${zones(w.hr)}<button class="btn acc" style="margin-top:16px" data-a="go:${i?'training-'+i:'run'}">Open route</button></div>`)).join('')||'<div class="li sub">No source is sending workouts. Connect one under Sources.</div>'}</div>
  <div class="glabel">Trends</div>
  <div class="list">${li('run','Cardio fitness (last 7 days)','','','trend:3')}${li('clock','Running pace (last 7 days)','','','trend:4')}</div>`};
 
 /* ---------- fitness blocks shared by P36 and P45 ---------- */
-const fitRings=()=>`<div class="rings" style="margin-top:0"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">${ring(50,.87,'#E55524',0)}${ring(37,1,'#28795C',1)}${ring(24,.75,'#2776C6',2)}</svg>
-  <div class="sp">${[['Move','520','kcal','#E55524'],['Exercise','42','min','#28795C'],['Stand','9','h','#2776C6']].map(([t,a,b,c])=>`<div class="rl"><i style="background:${c}"></i><span class="sm sp">${t}</span><b class="num">${a}</b><span class="sub">${b}</span></div>`).join('')}</div></div>`;
-const fitLatest=()=>`<button style="display:block;width:100%;text-align:start" data-a="go:run">${pf('trail','height:150px','','l')}<div style="padding-top:12px"><div class="row"><b class="sp">Outdoor run, Willow River Trail</b><span class="sub">Today</span></div>
-  <div class="row num" style="margin-top:10px;gap:16px">${[['6.42','km'],['38:08','min'],['146','bpm']].map(([a,b])=>`<div><div style="font-size:17px">${a}</div><div class="lbl">${b}</div></div>`).join('')}</div></div></button>`;
-const fitLoad=()=>`<div style="margin-top:24px"><div class="row"><span class="sp">Training load</span><span>Optimal</span></div><div class="wov">${[30,55,20,0,70,45,88].map((h,i)=>`<div><i style="height:${Math.max(h,3)}%;--i:${i};${i===6?'opacity:1':''}"></i><span class="lbl">${DAYN[i][0]}</span></div>`).join('')}</div></div>`;
+const fitRings=()=>`<div class="lit rings"><svg viewBox="0 0 120 120" aria-hidden="true">${ring(52,.87,'#E55524',0)}${ring(38,1,'#28795C',1)}${ring(24,.75,'#2776C6',2)}</svg>
+  <div class="sp">${[['Move','520','kcal','#E55524'],['Exercise','42','min','#28795C'],['Stand','9','h','#2776C6']].map(([t,a,b,c])=>`<div class="rl"><b class="ser">${a}<small> ${b}</small></b><span><i style="background:${c}"></i>${t}</span></div>`).join('')}</div></div>`;
+const fitLatest=()=>`<button class="favc" style="display:block;width:100%;height:390px" data-a="go:run">${im('trail')}<span class="sh"></span><span class="fitl"><span class="ser">Willow River Trail</span>${fac3([['km','6.42'],['min','38:08'],['bpm','146']])}</span></button>`;
+const fitLoad=()=>`<div style="margin-top:40px"><div class="sec" style="margin:0 0 18px"><h2>Training load</h2><span class="one">Optimal</span></div><div class="wov">${[30,55,20,0,70,45,88].map((h,i)=>`<div><i style="height:${Math.max(h,3)}%;--i:${i};${i===6?'opacity:1':''}"></i><span class="lbl">${DAYN[i][0]}</span></div>`).join('')}</div></div>`;
 V['fitness']=()=>`${H('Fitness')}
- <div style="margin-top:16px">${fitRings()}</div>
+ <div style="margin-top:22px">${fitRings()}</div>
  <div class="sec"><h2>Workouts</h2><button class="lnk" data-a="go:sessions">All workouts ${ic('right','style="width:14px;height:14px"')}</button></div>${fitLatest()}
  <div style="margin-top:12px">${fitLoad()}</div>
  <div class="sec"><h2>Trends</h2></div>
@@ -77,7 +74,7 @@ const APPS=[
 let connStep='';
 const appMark=(a,s=38)=>`<span class="apm" style="width:${s}px;height:${s}px;background:${a.c}">${a.n[0]}</span>`;
 const appOn=k=>!!(X.conn[k]&&X.conn[k].on);
-const appStrip=()=>`<div class="aps hscr">${APPS.map(a=>`<button data-a="app:${a.k}">${appMark(a,46)}<b class="xs">${a.n}</b></button>`).join('')}</div>`;
+const appStrip=()=>`<div class="aps hscr">${APPS.map(a=>`<button data-a="app:${a.k}">${appMark(a,66)}<b>${a.n}</b></button>`).join('')}</div>`;
 V['devices']=()=>`${H('Data sources')}
  <div class="glabel">Recording devices</div>
  <div class="list">${[['watch','Apple Watch Series 11'],['run','Garmin Forerunner 265'],['phone','iPhone 18 Pro']].map(([i,t])=>`<div class="li"><span class="ico">${ic(i)}</span><div class="sp t">${t}</div></div>`).join('')}</div>
@@ -86,14 +83,14 @@ V['devices']=()=>`${H('Data sources')}
  <div class="glabel">When two sources record the same workout, keep</div>
  <div class="list">${['Apple Watch','Garmin','iPhone'].map(d=>`<button class="li" data-a="devpri:${d}">${radio(X.devPri===d)}<div class="sp t">${d}</div></button>`).join('')}</div>
 `;
-V['conn']=()=>{const a=APPS.find(x=>x.k===X.connId)||APPS[0],c=X.conn[a.k]||{},on=c.on,kk=['w','r','h'],head=`${backbar()}<div class="cnh">${appMark(a,64)}<span class="cnl ${on?'on':connStep==='busy'?'busy':''}"><i></i><i></i><i></i></span><span class="apm" style="width:64px;height:64px;background:var(--card);color:var(--ink)">${emblem(38)}</span></div><h1 style="text-align:center">${a.n}</h1>`;
+V['conn']=()=>{const a=APPS.find(x=>x.k===X.connId)||APPS[0],c=X.conn[a.k]||{},on=c.on,kk=['w','r','h'],head=`${backbar()}<div class="cnh">${appMark(a,104)}<span class="cnl ${on?'on':connStep==='busy'?'busy':''}"><i></i><i></i><i></i></span><span class="apm" style="width:104px;height:104px;background:var(--card);color:var(--acci)">${emblem(62)}</span></div><h1 style="text-align:center">${a.n}</h1>`;
  if(!on)return `${head}
- <div class="card" style="margin-top:20px"><b>Lumina would read</b>${a.kinds.map(k=>`<div class="row cnr">${ic('check')}<span class="sp">${k}</span></div>`).join('')}<b style="display:block;margin-top:16px">Lumina would never</b>${['Post without asking you each time','Read your followers or messages','Share your home area'].map(k=>`<div class="row cnr no">${ic('x')}<span class="sp">${k}</span></div>`).join('')}</div>
+ <div class="card" style="margin-top:26px"><h3>Lumina would read</h3>${a.kinds.map(k=>`<div class="row cnr">${ic('check')}<span class="sp">${k}</span></div>`).join('')}<h3 style="margin-top:26px">Lumina would never</h3>${['Post without asking you each time','Read your followers or messages','Share your home area'].map(k=>`<div class="row cnr no">${ic('x')}<span class="sp">${k}</span></div>`).join('')}</div>
  <button class="btn acc" style="margin-top:14px" data-a="connon:${a.k}" ${connStep==='busy'?'disabled':''}>${connStep==='busy'?'Connecting…':'Connect '+a.n}</button>`;
  return `${head}
  <div class="glabel">What to bring in</div><div class="list">${a.kinds.map((k,i)=>`<div class="li"><div class="sp"><div class="t">${esc(k)}</div></div>${tg(c[kk[i]],'conntg:'+kk[i],'Import '+k)}</div>`).join('')}</div>
  <div class="glabel">Direction</div>${seg2([['in','Into Lumina only'],['both','Both ways, ask first']],c.dir,'conndir')}
- ${c.dir==='both'?`<p class="sub" style="margin:10px 0 0">You see a preview before anything is sent.</p>`:''}
+ ${c.dir==='both'?`<p class="one sub" style="margin:14px 0 0">You see a preview before anything is sent.</p>`:''}
  <div class="sec"><h2>Brought in</h2></div>
  <div class="list">${a.got.map(([t,d,x])=>`<div class="li"><span class="ico">${ic(/sleep/i.test(t)?'bed':/walk|hill|loop/i.test(t)?'mountain':/ride|cycl/i.test(t)?'bike':'run')}</span><div class="sp"><div class="t">${t}</div><div class="d">${d}</div></div>${x?'<span class="v">Merged</span>':''}</div>`).join('')}</div>
 
@@ -103,9 +100,9 @@ V['conn']=()=>{const a=APPS.find(x=>x.k===X.connId)||APPS[0],c=X.conn[a.k]||{},o
 const spotPins=sp=>sp.map((s,k)=>{const[x,y]=placeXY(s.p);return `<button class="clu fpn" data-x="${x}" data-y="${y}" data-v="${s.v}" data-l="${esc(s.n)}, ${plural(s.v,'visit')}" style="--i:${k};--d:${(34+Math.sqrt(s.v)*5.4).toFixed(0)}px" data-a="mspot:${s.i}" aria-label="${esc(s.n)}, ${plural(s.v,'visit')}"><span class="fpi">${im(s.img,'','s')}</span><span class="num">${s.v}</span></button>`}).join('');
 const visits=s=>{const a=allE().filter(e=>placeOf(e)===s.a||placeKey(e.loc)===s.p).slice(0,5);return a.length?a:s.rel.map(byId)};
 SPOTS.forEach((s,i)=>{V['spot-'+i]=()=>{const l=visits(s);const[pa,pb]=s.n.split(' · ');return `${H(esc(pa),pb?esc(pb):'')}
- <div style="margin-top:14px">${cover(s.img,s.cap.split(' · ')[0],esc(s.cap.split(' · ')[1]),'',210)}</div>
- <div class="sec"><h2>Visit log</h2><span class="sub">${s.v} visits</span></div>
- <div class="list">${l.map((e,k)=>fold('v'+i+'-'+e.id,`<span class="vdt"><b class="ser">${e.d.split(' ')[1]}</b><span class="lbl">${e.d.slice(0,3)}</span></span><div class="sp t">Stayed <span class="num">${[42,25,18,64,33][(i+k)%5]}</span> min</div>`,`<div class="fin">${e.img?pf(e.img,'height:130px','','l'):''}<div class="ser" style="font-size:20px;line-height:1.15">${esc(e.title)}</div><p class="${voiceOf(e)} pcap" style="margin:4px 0 0">${esc(firstS(e.body,150))}</p><button class="lnk" data-a="open:${e.id}">Read the note</button></div>`)).join('')}</div>
+ <div style="margin-top:22px">${cover(s.img,esc(s.cap.split(' · ')[1]))}</div>
+ <div class="sec"><h2>${s.v} visits</h2></div>
+ <div class="list">${l.map((e,k)=>fold('v'+i+'-'+e.id,`<span class="vdt"><b class="ser">${e.d.split(' ')[1]}</b><span data-nt>${dfmt({month:'short'}).format(dateOf(e))}</span></span><div class="sp t">Stayed ${[42,25,18,64,33][(i+k)%5]} min</div>`,`<div class="fin">${e.img?pf(e.img,'height:220px;border-radius:22px','','l'):''}<div class="ser" style="font-size:31px;line-height:1;margin-top:16px">${esc(e.title)}</div><p class="${voiceOf(e)} pcap">${esc(firstS(e.body,150))}</p><button class="btn sm ghost" style="background:var(--bg);margin-top:14px" data-a="open:${e.id}">Read the note</button></div>`)).join('')}</div>
  <div class="list" style="margin-top:12px">${s.run?li('run','Outdoor run','','','go:run'):''}${li('route','Nearby walk route','','','go:walk')}</div>
  <div class="sec"><h2>Related photo journals</h2></div>
  <div class="list">${s.rel.map(id=>erow(byId(id))).join('')}</div>`}});

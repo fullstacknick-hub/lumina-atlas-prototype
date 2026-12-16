@@ -24,6 +24,8 @@ const dateOf=e=>new Date(2026,MONS.indexOf(e.d.slice(0,3)),+e.d.slice(4));
 const allE=()=>S.entries.concat(S.arch);
 const span=(a,b)=>a.getMonth()===b.getMonth()?`${dkey(a)} – ${b.getDate()}`:`${dkey(a)} – ${dkey(b)}`;
 const weekOf=off=>{const a=addD(new Date(2026,10,9),off*7),b=addD(a,6);return{off,a,b,no:46+off,days:[0,1,2,3,4,5,6].map(i=>addD(a,i)),lab:span(a,b),es:allE().filter(e=>{const d=dateOf(e);return d>=a&&d<=b})}};
+// "November report": in Chinese and Japanese the month is a number inside the phrase
+const monRep=m=>{const v=T('Report for month '+(m+1));return v.startsWith('Report for')?MONL[m]+' report':v};
 const monthOf=m=>({m,name:MONL[m],days:new Date(2026,m+1,0).getDate(),first:(new Date(2026,m,1).getDay()+6)%7,es:allE().filter(e=>dateOf(e).getMonth()===m)});
 const words=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
 const wordsIn=l=>l.reduce((a,e)=>a+words(e.body),0);

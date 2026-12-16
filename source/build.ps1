@@ -37,7 +37,7 @@ $photos = 'const PH={' + ($rows -join ",`n") + '};'
 $scr = $tx + (@('lang-data.js', 'lang.js', 'world-data.js', 'map.js', 'data2.js', 'paper-shaders.js', 'lumen.js', 'screens1.js', 'screens2.js', 'screens3.js', 'screens4.js', 'screens5.js', 'world.js', 'routes.js', 'reports.js', 'community.js', 'vault.js', 'quiet.js', 'agent.js', 'island.js', 'send.js') | ForEach-Object { (Read-Src $_) + "`n" }) -join ''
 $s = $s.Replace('/*ICONS*/', (Read-Src 'icons.js')).Replace('/*PHOTOS*/', $photos)
 $s = $s.Replace('/*SCREENS*/', $scr).Replace('/*ACTIONS*/', (Read-Src 'actions.js'))
-$s = $s.Replace('/*SCREENSCSS*/', (Read-Src 'screens.css') + "`n" + (Read-Src 'features.css') + "`n" + (Read-Src 'living.css'))
+$s = $s.Replace('/*SCREENSCSS*/', (Read-Src 'screens.css') + "`n" + (Read-Src 'features.css') + "`n" + (Read-Src 'living.css') + "`n" + (Read-Src 'voice.css'))
 $s = $s.Replace('/*MOTIONCSS*/', (Read-Src 'motion.css')).Replace('/*MOTION*/', (Read-Src 'motion.js'))
 [IO.File]::WriteAllText($Out, $s, $enc)
 Write-Output $s.Length

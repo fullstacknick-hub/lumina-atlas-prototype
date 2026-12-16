@@ -101,11 +101,15 @@ function mxAfter(sc,nav,top){
  if(!sc)return;
  if(cur()==='agent')agDeck(sc);
  // the page title moves up into the bar once it has scrolled away
- const tb=sc.querySelector(':scope>.bar'),h=tb&&sc.querySelector(':scope>h1');if(h){const t=document.createElement('span');t.className='mx-ttl';t.textContent=h.textContent;t.setAttribute('aria-hidden','true');tb.appendChild(t);const at=h.offsetTop+h.offsetHeight-46,f=()=>t.classList.toggle('mx-on',sc.scrollTop>at);sc.addEventListener('scroll',f,{passive:true});f()}
+ // it lives in the free space between the bar's two ends: centred on the screen when there is room, cut short when there is not
+ const tb=sc.querySelector(':scope>.bar'),gap=tb&&tb.querySelector(':scope>.sp'),h=gap&&sc.querySelector(':scope>h1,:scope>.row>h1');if(h&&gap.offsetWidth>70){const t=document.createElement('span'),mid=tb.offsetWidth/2-gap.offsetLeft,half=Math.min(mid,gap.offsetWidth-mid),at=h.getBoundingClientRect().bottom*mxK()-sc.getBoundingClientRect().top*mxK()+sc.scrollTop-tb.offsetHeight-parseFloat(getComputedStyle(sc).paddingTop);
+  t.className='mx-ttl';t.textContent=h.textContent;t.setAttribute('aria-hidden','true');if(half>60){t.style.left=mid-half+'px';t.style.right=gap.offsetWidth-mid-half+'px'}gap.appendChild(t);const f=()=>t.classList.toggle('mx-on',sc.scrollTop>at);sc.addEventListener('scroll',f,{passive:true});f()}
  // moving between tabs slides a little in the direction you moved
  const ti=BAR[S.mode].findIndex(x=>x[0]===lastScreen);if(nav){if(ti>=0&&mxTab&&mxTab[0]===S.mode&&mxTab[1]!==ti&&sc.classList.contains('in-fade')){sc.classList.add('mx-dirx');sc.style.setProperty('--dx',ti>mxTab[1]?1:-1)}
   const ind=ph.querySelector(':scope>.nav>.ind');if(ti>=0&&mxTab&&mxTab[1]!==ti&&ind)mxA(ind,[{scale:'1 1'},{scale:'1.34 .86',offset:.22},{scale:'1 1'}],{duration:620,easing:'ease-out'});mxTab=ti>=0?[S.mode,ti]:mxTab}
- const bar=sc.querySelector('.bar');if(bar){const f=y=>bar.classList.toggle('mx-stuck',y>6);sc.addEventListener('scroll',()=>f(sc.scrollTop),{passive:true});f(top)}
+ // the header turns to frosted paper as soon as something passes under it; over a full-height photo, once the photo has passed
+ const bar=sc.querySelector(':scope>.bar,:scope>.hbar,:scope>.agt'),hero=bar&&bar.matches('.hbar')&&sc.querySelector('.hero'),sb=document.getElementById('sb');
+ if(bar||!sc.matches('.full,.imm')){const lim=hero?hero.offsetHeight-bar.offsetHeight:0,f=()=>{const on=sc.scrollTop>lim;if(bar)bar.classList.toggle('mx-stuck',on);else sb.classList.toggle('scrolled',on);if(hero)sb.classList.toggle('w',!on)};sc.addEventListener('scroll',f,{passive:true});f()}
  // the quick-menu button steps out of the way while you read down
  const fb=ph.querySelector(':scope>.fab:not(.fx-ghost)');if(fb&&!qm){let y0=top;sc.addEventListener('scroll',()=>{const y=sc.scrollTop;if(Math.abs(y-y0)>10){fb.classList.toggle('mx-tuck',y>y0&&y>120);y0=y}},{passive:true})}
  if(nav)mxFocus=null;const fo=sc.querySelector('.focus');if(fo&&mxFocus)Object.assign(fo.style,mxFocus);
@@ -133,7 +137,7 @@ function mxBegin(d){
  d.el.classList.remove('in-push','in-pop','in-fade','in-zoom','enter');d.el.style.animation='none';
  if(d.kind==='back'){const top=S.stack.pop(),p=cur();let html='';try{html=(V[p]||(()=>later(p)))()}finally{S.stack.push(top)}
   // the screen underneath is a still copy; the real one is rendered when the swipe completes
-  const u=d.under=document.createElement('div');u.className='scr leave'+(hasBar(p)?' hasbar':'')+(/^camera/.test(p)?' full':'')+(p==='photo-note'&&entry(S.cur).img?' top0':'');u.innerHTML=html;trDom(u);u.inert=true;u.setAttribute('aria-hidden','true');
+  const u=d.under=document.createElement('div');u.className='scr leave s-'+p+(IMM.includes(p)?' imm':'')+(hasBar(p)?' hasbar':'')+(/^camera/.test(p)?' full':'')+(p==='photo-note'&&entry(S.cur).img?' top0':'');u.innerHTML=html;trDom(u);u.inert=true;u.setAttribute('aria-hidden','true');
   u.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));d.el.before(u);mapMount(u);u.scrollTop=SCROLLS.get(p)||0;d.el.classList.add('mx-top')}}
 function mxMove(d,v){
  d.pos=Math.max(0,v);

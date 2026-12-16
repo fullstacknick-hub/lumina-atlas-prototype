@@ -14,15 +14,15 @@ const ARCH0=()=>[
 ['Sep 19','Sat','18:05','The Last Warm Evening','pier',['Walks'],'East Shore Pier','Everyone seemed to know it was the last one. Nobody left until the light did.',['sea','dusk'],'19°C · clear',1],
 ['Sep 13','Sun','08:30','Forty Minutes, No Music','trail',['Fitness'],'Riverside Jogging Path · East','Left the headphones at home. Heard my own feet, two dogs and a rowing crew being shouted at.',['running','morning'],'14°C · clear',0],
 ['Sep 9','Wed','21:10','New Notebook',null,['Thoughts','Night'],'Home','The first page is always the worst one, so I wrote the date and closed it.',['writing'],'16°C · clear',1]
-].map((r,i)=>({id:'a'+i,d:r[0],dw:r[1],t:r[2],title:r[3],img:r[4],cats:r[5],loc:r[6],body:r[7],tags:r[8],wx:r[9],fav:false,edited:!!r[10],src:r[10]?'user':'ai',n:0}));
-if(!Array.isArray(S.arch))S.arch=ARCH0();
+].map((r,i)=>({id:'a'+i,d:r[0],dw:r[1],t:r[2],title:r[3],img:r[4],cats:r[5],loc:r[6],body:r[7],tags:r[8],wx:r[9],fav:false,edited:!!r[10],src:'user',n:0})); // all written by you, like the November ones
+if(!Array.isArray(S.arch))S.arch=ARCH0();else S.arch.forEach(e=>{if(e.src==='ai')e.src='user'}); // saved before 2.9
 
 const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const TODAY=new Date(2026,10,15),WKMIN=-9,MMIN=8,MMAX=10;
 const dkey=d=>MONS[d.getMonth()]+' '+d.getDate(),addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const dateOf=e=>new Date(2026,MONS.indexOf(e.d.slice(0,3)),+e.d.slice(4));
 const allE=()=>S.entries.concat(S.arch);
-const span=(a,b)=>a.getMonth()===b.getMonth()?`${dkey(a)} — ${b.getDate()}`:`${dkey(a)} — ${dkey(b)}`;
+const span=(a,b)=>a.getMonth()===b.getMonth()?`${dkey(a)} – ${b.getDate()}`:`${dkey(a)} – ${dkey(b)}`;
 const weekOf=off=>{const a=addD(new Date(2026,10,9),off*7),b=addD(a,6);return{off,a,b,no:46+off,days:[0,1,2,3,4,5,6].map(i=>addD(a,i)),lab:span(a,b),es:allE().filter(e=>{const d=dateOf(e);return d>=a&&d<=b})}};
 const monthOf=m=>({m,name:MONL[m],days:new Date(2026,m+1,0).getDate(),first:(new Date(2026,m,1).getDay()+6)%7,es:allE().filter(e=>dateOf(e).getMonth()===m)});
 const words=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
@@ -36,8 +36,9 @@ const stepper=(act,prev,next,what)=>`<span class="stepr"><button data-a="${act}:
 const ACS=['mode','scheme','acc','auto','gen','whisper','tone','priv','hist'],ACX=['nick','bio','body','todos','tags','favs','follow','liked','later','saved','hidden','myposts','dr','picks','ag','rep','cv','pcf','issF','conn','devPri','seals','sdraft','sent','issNote','len','plan','fb','share','past','tl','tend','thide','comTab','moods'];
 const acctName=a=>a===S.who?X.nick:S.accts[a]?S.accts[a].x.nick:a;
 function switchAcct(n){if(n===S.who)return;const pick=(o,l)=>Object.fromEntries(l.map(k=>[k,o[k]]));S.accts[S.who]=JSON.parse(JSON.stringify({s:pick(S,ACS),x:pick(S.x,ACX)}));
- const b=S.accts[n]||{s:pick(DEF(),ACS),x:{...pick(XDEF(),ACX),nick:n,bio:'',todos:[],seals:[],issNote:'',conn:{},follow:[],moods:[],ag:{...XDEF().ag}}};Object.assign(S,b.s);Object.assign(S.x,{moods:[]},JSON.parse(JSON.stringify(b.x)));S.who=n;vLock()}
-function resetAll(){S=DEF();S.arch=ARCH0();S.x=XDEF();S.x.moods=MOODS0();vWipeAll();qm=false;sheet=null;editing=false}
+ const b=S.accts[n]||{s:pick(DEF(),ACS),x:{...pick(XDEF(),ACX),nick:n,bio:'',todos:[],seals:[],issNote:'',conn:{},follow:[],moods:[],ag:{...XDEF().ag}}}; // a copy, so two accounts never share an object
+ const c=JSON.parse(JSON.stringify({s:b.s,x:b.x}));Object.assign(S,c.s);Object.assign(S.x,{moods:[]},c.x);S.who=n;vLock()}
+function resetAll(){qSound('');if(atOn)atStop();S=DEF();S.arch=ARCH0();S.x=XDEF();S.x.moods=MOODS0();vWipeAll();qm=false;sheet=null;editing=false}
 
 const timeActs={
  wk:n=>{X.wk=Math.max(WKMIN,Math.min(0,X.wk+ +n));rr();const s=ph.querySelector('.scr:not(.leave) .strip[data-pull]');if(s)s.scrollLeft=+n<0?s.scrollWidth:0},

@@ -10,9 +10,9 @@
 @keyframes recede{to{transform:scale(.955)}}
 .enter.in-zoom .hero img.lz.ok{animation:none}
 .scr.in-zoom .hero .sh{animation:fadeIn .5s ease both .4s}
-.scr.in-zoom .hero .tb,.scr.in-zoom .hero .bt>*{animation:rise .6s var(--out) both .42s}
+.scr.in-zoom>.hbar,.scr.in-zoom .hero .bt>*{animation:rise .6s var(--out) both .42s}
 .scr.in-zoom .hero .bt>*:nth-child(2){animation-delay:.48s}.scr.in-zoom .hero .bt>*:nth-child(3){animation-delay:.54s}
-.scr.in-zoom>*:not(.hero){animation:rise .65s var(--out) both;animation-delay:calc(var(--i,0)*45ms + 200ms)}
+.scr.in-zoom>*:not(.hero,.hbar){animation:rise .65s var(--out) both;animation-delay:calc(var(--i,0)*45ms + 200ms)}
 .mx-grab,.mx-grab *{cursor:grabbing!important}
 /* bar and quick-menu button join and leave with the screen */
 .nav.mx-in{animation:navin .62s var(--out) both .06s}
@@ -24,7 +24,7 @@
 .fab:active{scale:.9}
 @keyframes fabin{from{scale:0;rotate:-90deg}}
 @keyframes fabout{to{scale:0;opacity:0}}
-.bar::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:1px;background:var(--line);transform:scaleX(0);opacity:0;transition:transform .5s var(--out),opacity .3s}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(0);opacity:0;transition:transform .5s var(--out),opacity .3s}
 .bar.mx-stuck::after{transform:none;opacity:1}
 /* gestures */
 .mx-edge{display:none;position:absolute;left:0;top:110px;bottom:110px;width:14px;pointer-events:auto;touch-action:none}
@@ -116,8 +116,9 @@
 .scr.mx-dirx.in-fade>*{animation-name:tabin}
 @keyframes tabin{from{opacity:0;transform:translateX(calc(var(--dx)*34px))}}
 /* the title moves into the bar */
-.mx-ttl{position:absolute;left:84px;right:84px;top:0;height:52px;display:grid;place-items:center;font:600 15.5px/1.2 Geist,sans-serif;white-space:nowrap;overflow:hidden;opacity:0;translate:0 9px;transition:opacity .25s,translate .5s var(--spring);pointer-events:none}
-.mx-ttl.mx-on{opacity:1;translate:0 0}
+.bar>.sp,.hbar>.sp{position:relative;align-self:stretch}
+.mx-ttl{position:absolute;left:0;right:0;top:0;padding:0 8px;font:600 15.5px/52px Geist,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;translate:0 9px;transition:opacity .25s,translate .5s var(--spring);pointer-events:none}
+.mx-ttl.mx-on,.hbar.mx-stuck .mx-ttl{opacity:1;translate:0 0}
 /* surfaces lean towards the finger */
 .mx-tilt{transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.975)!important;transition:transform .16s ease-out!important}
 .sanc,.qroom,.agmc,.stgrid>button,.insp>button,.qwarm button{transition:transform .6s var(--spring)}

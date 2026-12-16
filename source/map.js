@@ -150,7 +150,7 @@ const INKS={light:{land:'#f4f1ea',built:'#ece7dd',green:'#d3e3c0',plaza:'#f3e9d6
   bld:'#dcd5c8',edge:'#cbc2b2',shade:'rgba(96,80,56,.2)',case:['#e0c48c','#d9d2c4','#ddd6c9'],road:['#fdeec9','#ffffff','#ffffff'],rail:'#a9a399',tie:'#f4f1ea',pier:'#c3ab88',txt:'#5d574c',sub:'#8a8375',halo:'rgba(255,255,255,.9)',wtxt:'#3f7d98',ptxt:'#4f7a3a',poi:'#8a6f4d',home:'rgba(88,84,120,.13)',homel:'rgba(88,84,120,.55)'},
  dark:{land:'#1c1e20',built:'#222527',green:'#20301f',plaza:'#2b2a25',sand:'#39352a',water:'#12303f',shoal:'#183b4b',bank:'#0c2430',park:'#1f311f',zoo:'#2a3323',pen:'#333c29',tree:'#2d4a2c',lit:'#38593a',gold:'#8d6f27',path:'#39402f',
   bld:'#2e3235',edge:'#3b4043',shade:'rgba(0,0,0,.32)',case:['#14100a','#141617','#141617'],road:['#5b4d33','#3d4246','#34393c'],rail:'#6b6f70',tie:'#1c1e20',pier:'#5d5141',txt:'#c4c0b6',sub:'#8f8d85',halo:'rgba(18,20,22,.88)',wtxt:'#6fa9c2',ptxt:'#8fb57c',poi:'#c9a878',home:'rgba(170,165,220,.13)',homel:'rgba(180,176,225,.55)'}};
-const MSANS='Geist,"SF Pro Text",system-ui,sans-serif',MSERIF='"Instrument Serif",Georgia,serif';
+const MSANS='Geist,"SF Pro Text",system-ui,sans-serif',MSERIF='"Brygada 1918","Songti SC","Noto Serif CJK SC",Georgia,serif';
 const DISTRICTS=[['OLD TOWN',2010,1700],['LINDEN',480,1560],['SOUTHGATE',1960,3330],['HARBOUR',3480,1300],['LANTERN HILL',2790,700],['WESTBANK',520,3060],['EASTFIELD',3080,3140],['NORTHGATE',1980,760]];
 // size the canvas for the screen (the phone may be scaled) and start in CSS pixels
 const mapCtx=(cv,w,h)=>{const k=Math.min(3,Math.max(1.5,(devicePixelRatio||1)/mxK())),W=Math.round(w*k),H=Math.round(h*k);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);return[g,k]};

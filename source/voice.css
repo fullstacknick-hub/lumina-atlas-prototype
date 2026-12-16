@@ -1,0 +1,260 @@
+/* ================= 2.9: white paper, prints, and three voices. Loaded after living.css =================
+   What you wrote        .ser   the journal's serif
+   What was recorded     .num   Geist Mono, and nothing else uses it
+   What Lumina suggests  .gs    the app's own type with a dotted line, until you keep it
+   A filled surface (--card) is an object you can pick up, or something that needs you. Everything else lies on the page. */
+.ph:lang(ja){--serif:"Brygada 1918","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif}
+.ph:lang(ko){--serif:"Brygada 1918","AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Noto Serif KR",Batang,serif}
+.ph:lang(zh-Hant){--serif:"Brygada 1918","Songti TC","Noto Serif CJK TC","Noto Serif TC",PMingLiU,serif}
+.ph :is(h1,h2,h3,.ser){letter-spacing:-.008em}
+.ph :is(h1,.ttl2,.hero h2){text-wrap:balance}
+.num,.mono{font-family:"Geist Mono","SF Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.lv.num,.lg .num{font-size:13.5px}
+
+/* ---------- rows, not boxes ---------- */
+.list{background:none;border-radius:0;overflow:visible}
+.li{padding:14px 0;border-radius:0}
+.li:active{background:none}
+.li:active>*{opacity:.6}
+.li .ico{width:24px;height:24px;border-radius:0;background:none;color:var(--ink)}
+.li .ico svg.i{width:21px;height:21px}
+.li .t{font-size:16px}.li .d{font-size:13.5px;line-height:1.45}.li .v{font-size:14px}
+.li .d.ser{font-size:17px;color:var(--ink)}.li .d.num{font-size:13px}
+.glabel{font:500 14px/1.3 Geist,sans-serif;color:var(--sub);margin:30px 0 4px}
+.fin{padding:2px 0 18px}
+.card{background:none;border-radius:0;padding:0}
+.card.selc,.card.shield,.card.prof{padding:14px 0}
+.memory,.auto{background:none;border-radius:0;padding:0}
+.memory{grid-template-columns:116px minmax(0,1fr);gap:18px}.memory .pf{height:116px}
+.auto{margin-top:26px}.auto b{font-size:16px}
+.ico2{width:26px;height:26px;border-radius:0;background:none}.ico2 svg.i{width:22px;height:22px}
+.asset,.hc,.tcard,.fq,.pkc,.kv div,.tiles2 button{background:none}
+.asset{border-radius:0;padding:20px 0;gap:11px}.asset+.asset{margin-top:0;box-shadow:inset 0 1px 0 var(--line)}
+.asset.need{margin:0 -20px;padding:20px;background:var(--so);box-shadow:none}.asset.need+.asset{box-shadow:none}
+.asset.need .pbt{background:var(--bg)}.pbt{width:40px;height:40px;background:var(--card)}
+.ahd{font-size:16px;font-weight:500}
+.st{font:400 13px/1.3 Geist,sans-serif;padding:0;background:none;color:var(--sub)}
+.st.bad,.ph.dark .st.bad{background:none;color:var(--soi)}.st.busy{background:none;color:var(--sub)}
+.ledger{border-radius:0;box-shadow:none;padding:0}
+.lg{grid-template-columns:84px minmax(0,1fr);align-items:baseline;padding:7px 0}.lg+.lg{box-shadow:none}
+.lg .k{font-size:14px}.lg .v{font-size:15.5px;line-height:1.45}.lg .v .ser{font-size:18px;line-height:1.3}
+.lgh{font-weight:500;font-size:15px;padding:6px 0 4px}.lg+.lgh{margin-top:14px;padding-top:18px;box-shadow:inset 0 1px 0 var(--line)}
+.kv{background:none;border-radius:0;gap:18px 14px}.kv div{padding:0}.kv b{font-size:17px}
+.tiles2{background:none;border-radius:0;overflow:visible;gap:26px 22px;margin-top:30px}.tiles2 button{padding:0}
+.hc{border-radius:0;padding:0}.hcards{gap:30px;margin-top:16px}
+.fq{border-radius:0}.fq>button{padding:16px 0;font-size:16px;font-weight:500}.faq{gap:0}.fq+.fq{box-shadow:inset 0 1px 0 var(--line)}.fa p{padding:0 40px 18px 0;font-size:15px}
+.pm{background:none}
+.tcard{border-radius:0;padding:0}.tlist{gap:34px}.tth{border-radius:var(--rp);box-shadow:0 0 0 3px var(--bg)}
+.pkc{padding:0;margin-top:20px}.pks i{border-radius:3px;box-shadow:0 0 0 2px var(--bg)}
+.cmp{border-radius:0;box-shadow:none}.cmp div{padding:12px 0}.cmp .h{background:none;color:var(--sub);font-weight:500}.cmp span+span{font-family:inherit}
+.stats3{margin-top:22px;padding-top:0;box-shadow:none;text-align:start;gap:14px}.stats3 b{font-size:29px}.stats3 .lbl{display:block;margin-top:3px}
+.okb{background:none;padding:0;margin-top:20px;color:var(--usi)}
+.whyp svg.i{color:inherit}
+
+/* ---------- what is filled: something that asks you, or an object ---------- */
+.infer,.lnkcard,.sugg,.infer.u,.lnkcard.ok{border-radius:14px;padding:18px;background:var(--card)}
+.sugg{background:var(--card)}
+.infw{font-size:25px;line-height:1.2}.infw .gs{font-size:21px;font-weight:500}
+.warnb{border-radius:14px;align-items:flex-start}.warnb.okw{background:none;padding:0;color:var(--usi)}
+.dnote{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:var(--sub)}.dnote .lnk{font-size:14px;min-height:40px;flex:none}
+.fx-voice{animation:voice .9s var(--out)}
+@keyframes voice{0%{opacity:0;filter:blur(5px)}}
+
+/* ---------- prints: photographs keep the corners of paper ---------- */
+.cov,.cover,.jc .pf,.day .pf,.day .empty,.memory .pf,.rel .pf,.ph3 button,.minimap,.mini3,.txtcard,.txtthumb,.mthumb,.jpk .pf,.hir .pf,.hir .txtthumb,.evs .pf,.evs .txtthumb,.lbi,.thumb,.mos .pf,.pcs button,.modecards .pv2{border-radius:var(--rp)!important}
+.collage .pf,.pgrid .pf,.hero,.gal .pf{border-radius:0}.gal .pf{border-radius:var(--rp)}
+.atlas{border-radius:10px}
+.tob{border-radius:calc(var(--s)*.09)}
+
+/* ---------- home ---------- */
+.mast{align-items:center;padding-top:4px}.mast .wm{font-size:44px;letter-spacing:-.025em}.mast .icb{margin-inline-end:-11px}
+.dateline{margin-top:4px;padding-bottom:16px;border-bottom:0}
+.cover{width:calc(100% + 40px);height:466px;margin:0 -20px;border-radius:0!important}
+.cover .sh{background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.66) 100%)}
+.cover h3{font-size:43px;line-height:1.02;letter-spacing:-.02em;margin:0 0 9px;text-wrap:balance}.cover p{font-size:15px;opacity:1}
+.cover .bt{bottom:22px}
+.search{margin-top:20px;border-radius:12px;height:48px}
+.tools{border:0;margin-top:8px}.tools button+button{box-shadow:none}.tools button{font-size:13px}
+.sec{margin:38px 0 14px}.sec h2{font-size:26px;letter-spacing:-.012em}
+.day{width:92px}.day .pf,.day .empty{height:122px}.day .n{font-size:25px;margin-top:8px;display:inline-block;margin-inline-end:5px}.day .lbl{display:inline-block}.day{text-align:start}
+.day.on .pf,.day.on .empty{box-shadow:none}.day.on .n,.day.on .lbl{color:var(--acci)}
+.tease{padding-top:8px}.tease .ser{font-size:25px}
+.jc h3{font-size:21px;line-height:1.14}.jc p{font-size:13.5px;line-height:1.5}.jc .meta{margin:10px 0 3px}.jc h3,.jc p{margin-inline:0}
+.mas{gap:26px 14px}.mas .col{gap:26px}
+.jc.txt{border-radius:var(--rp);padding:16px}.jc.txt h3{margin:0 0 8px;font-size:23px}.jc.txt p{font-size:16.5px;opacity:1}.jc.txt .lbl{display:block;margin-top:12px}
+.lbi{height:134px}.lookb button>b{font-size:18px}
+.cats button,.tone button{box-shadow:none;background:var(--card);color:var(--ink)}.cats button .c{font:inherit;opacity:.6}
+.cats button.on,.tone button.on{background:var(--ink);color:var(--bg)}
+
+/* ---------- an entry ---------- */
+.hbar{position:sticky;top:0;z-index:6;margin:0 -20px -103px;height:103px;padding:calc(var(--status-height) + 4px) 12px 4px;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.hbar .icb.glass{transition:background .25s,color .25s,transform .45s var(--spring)}
+.hbar.mx-stuck .icb.glass{background:none;color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+.icb.favd,.hbar.mx-stuck .icb.glass.favd{color:var(--acci)}.hbar:not(.mx-stuck) .favd{color:#FF946C}
+.hero{height:560px}.hero .sh{background:linear-gradient(180deg,rgba(0,0,0,.36),transparent 24%,transparent 58%,rgba(0,0,0,.72))}
+.hero h2{font-size:45px;line-height:1.02;letter-spacing:-.022em;margin:0}
+.ttl2,.ph h1.ttl2{font-size:41px;line-height:1.04;letter-spacing:-.02em}
+.hcap{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px}
+.read{font-size:22px;line-height:1.48;margin-top:26px}
+.read .gs{font-family:Geist,"SF Pro Text",system-ui,sans-serif;font-size:.8em;font-size-adjust:none;letter-spacing:0}
+.plk{display:inline-flex;align-items:center;gap:5px;margin-inline-start:4px}.plk svg.i{width:13px;height:13px}
+.diff .lbl{width:48px}.diff .ser{font-size:20px}.diff div{background:none;padding:6px 0}
+.qfill{padding:11px 13px;font-size:14px;color:var(--ink)}
+.lstrip{display:flex;gap:2px;height:58px}.lstrip i{flex:1;min-width:0}.lstrip i.w{background:var(--card2)}.lstrip i.q{background:linear-gradient(var(--line) 0 0) 50% 100%/100% 1px no-repeat}
+
+/* ---------- controls ---------- */
+.btn{border-radius:12px}.btn.sm{border-radius:10px}.seg{border-radius:11px}.seg button,.seg .sk{border-radius:8px}
+.sheet{border-radius:28px 28px 0 0}
+.signout{border-radius:12px}
+.ph textarea.ed,.ink,.field textarea,.field input,.field select,.field input[type=date]{border-radius:12px}
+.plan,.faces button,.wcard,.whin,.vcard,.sw button,.modecards button,.vadd button,.pvb,.dpv,.vct{border-radius:14px}
+.vcard{padding:18px;background:var(--card)}
+.nav .tab{font-size:11px;color:var(--sub)}
+.nav .ind{background:none}.nav .tab.on{color:var(--ink);font-weight:600}
+.big{letter-spacing:-.055em}.hv,.tiles2 .vv{letter-spacing:-.045em}
+.cd,.ckc,.qcg em,.htm>*{font-family:Geist,sans-serif;font-variant-numeric:tabular-nums;font-size:13px}
+.cd .cdp+span{font-size:12px;background:none;text-shadow:0 0 5px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.6);left:4px;bottom:3px;padding:0;min-width:0}
+.cd{border-radius:3px}.zl,.log .tm,.insp small,.evs small,.agev small{font-family:Geist,sans-serif}.zl,.log .tm,.evs small,.agev small{font-size:12px}
+.probadge{background:none;color:var(--sub);padding:0;font:500 13px/1 Geist,sans-serif;letter-spacing:0}
+
+/* the camera button: one disc, one line drawing, a pulse */
+.lens{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;transition:transform .5s var(--spring)}
+.lens svg.i{width:26px;height:26px;stroke-width:1.7}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--acc);z-index:-1;animation:halo 3.4s ease-out infinite}
+.nav .shut{isolation:isolate}
+.nav .shut:active{transform:none}.shut:active .lens{transform:scale(.88);transition-duration:.12s}
+@media (hover:hover){.shut:hover:not(:active) .lens{transform:scale(1.04)}}
+
+.ph textarea.ed{background:transparent}
+
+
+/* ---------- the Agent's orb: warm only, and nothing glows behind it ---------- */
+.lorb{box-shadow:0 calc(var(--o)*.1) calc(var(--o)*.18) calc(var(--o)*-.1) rgba(60,32,12,.3)}
+.lorb .lum{background:radial-gradient(circle at 34% 30%,#fff1d6,#ffb35c 40%,#ef6a2f 82%,#d9481f)}
+.lorb::after{box-shadow:inset 0 0 calc(var(--o)*.07) rgba(255,255,255,.3),inset 0 calc(var(--o)*-.05) calc(var(--o)*.12) rgba(110,50,10,.16)}
+
+/* ---------- Sanctuary: labels in the app's own type ---------- */
+:is(.qweek,.qroom,.qwarm,.qcare,.qpad,.qside,.sanc) small{font-family:Geist,"SF Pro Text",system-ui,sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0}
+.qcare small{line-height:1.5}
+.qdt .lnk{min-height:44px}
+/* the light has no hard edge any more, so a date on it needs a little more shade */
+.qcg button:not(.none) em{font-weight:600;text-shadow:0 0 3px rgba(16,12,20,.75),0 0 8px rgba(16,12,20,.6)}
+/* the breathing count is a measured value */
+.qbr:not(.run) .qbt small{font-family:Geist,"SF Pro Text",system-ui,sans-serif}
+
+/* ---------- P93, P94 threads: dotted is Lumina's guess, solid is yours ---------- */
+.tkey i{border-top:2px solid var(--ink)}.tkey i.dash{border-top:2px dotted var(--faint)}
+.thl::before{border-left:2px dotted var(--faint)}.thl.yes::before{border-left:2px solid var(--ink)}.thl.no::before{border-left:0}
+.tct:not(.ser){font-size:21px;font-weight:500;line-height:1.2}
+.s-thread h1 .gs{font:500 .84em/1.15 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none;letter-spacing:-.015em}
+
+/* ---------- P95 postcard: a suggestion on the card and in the field, until you type ---------- */
+.pcm .gs{font:400 14px/1.45 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none;letter-spacing:0;text-decoration-color:rgba(33,32,28,.4)}
+.ink.gsi{font:400 16px/1.5 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none}
+.pcs button,.pcs .pf{border-radius:var(--rp)!important}
+
+/* ---------- P96 issue: the wide serif needs a smaller masthead ---------- */
+.imh{font-size:24cqw;line-height:.92;letter-spacing:-.04em;margin:8px 0 0 -3px;white-space:nowrap}
+.fr:not(.fr-none) .imh{font-size:23cqw}
+.icvi .lstrip{height:9cqw;margin-top:12px}
+.icvi .lstrip i.w{background:rgba(255,255,255,.3)}
+.icvi .lstrip i.q{background:linear-gradient(rgba(255,255,255,.6) 0 0) 50% 100%/100% 1px no-repeat}
+.i2 p.ser{font-size:17px;line-height:1.4}
+.ifg dt{font-size:38px;letter-spacing:-.05em}
+.itb .lbl{display:block}
+
+/* ---------- P97 light index ---------- */
+.lix text{font:400 10.5px Geist,"SF Pro Text",system-ui,sans-serif}
+.lixk i.lxq{width:14px;height:1px;border-radius:0;box-shadow:none;background:var(--faint)}
+.lxt i.f{background:var(--ink)} /* each slice gets its photo's colour inline; this is the base */
+
+/* ---------- P98 sealed notes: the button carries the accent, the seal does not ---------- */
+.env.due .seal{background:var(--card2);color:var(--ink);animation:none}
+
+/* ---------- P99 three voices ---------- */
+.vo{margin-top:30px}.vo p{margin:8px 0 0;font-size:14.5px;line-height:1.5}
+.vox{margin-top:6px;font-size:25px;line-height:1.28}
+.vox.num{font-size:17px;line-height:1.6}
+.vox.sug{font-size:20px;line-height:1.45}
+.vox.kept{animation:voice .9s var(--out)}
+
+
+/* ---------- reports (P09, P103, P104) ---------- */
+/* a draft is the app's type with the dotted line; an edited field has class ser instead of gs. The line height is the same in both, so nothing moves */
+.rtt.gs{font:500 24px/31.5px Geist,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.012em}
+.rtt.ser{line-height:31.5px}
+.ink.gs{font:400 16px/26.6px Geist,"SF Pro Text",system-ui,sans-serif}
+.rmk{font-size:12.5px;line-height:1.4;color:var(--faint)}.rmk .lnk{font-size:13px}
+.thx i{background:color-mix(in srgb,var(--ink) 32%,var(--bg))}
+.rhy text{font-family:Geist,sans-serif;font-size:10.5px;font-weight:400}
+/* the month in prints: same cells as the calendar (.cd); .pap is a day of words */
+.hmc .cd.pap{background:var(--card)}
+.hmc .cdp::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.hmc .cdp+span{z-index:1}
+/* on the cover: the keyword is a plain line, not an orange box, and nothing shouts */
+.mcl{font:500 3cqw/1.2 Geist,sans-serif;text-transform:none;letter-spacing:0}
+.mck{display:block;background:none;padding:0;font:500 3.6cqw/1.2 Geist,sans-serif;margin-bottom:1.8cqw}
+@container (max-width:190px){.mck{font-size:5.4cqw}}
+
+/* ---------- community (P26, P107, P108) ---------- */
+/* post photos were 24px and 18px corners */
+.post .pf,.dpv .pf{border-radius:var(--rp)}
+.pcap{font-size:18px;line-height:1.38}
+.pkc b{font:500 16px/1.35 Geist,"SF Pro Text",system-ui,sans-serif;margin-top:2px}
+.whyp svg.i{color:var(--faint)}
+
+/* ---------- share stage ---------- */
+.isad{font:400 13px/1.4 Geist,system-ui,sans-serif;color:#b9b6af}
+
+/* ---------- workouts and places ---------- */
+.wkt{font-size:17px;font-weight:500;line-height:1.3;margin-top:2px}
+.wkst .num{font-size:12px;color:var(--faint)}
+.vdt .lbl{font-size:12px}
+
+/* ---------- agent (P101, P102): one card, and everything in it lies flat ---------- */
+.ins{border-radius:14px;padding:0 0 10px;overflow:hidden}
+.insp{border-radius:0}
+.insp small,.agev small{font-family:Geist,sans-serif;font-size:12px}
+.insn{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;right:11px;font-size:12px;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+.insb{padding:18px 18px 6px}
+.insb h2{font:500 21px/1.32 Geist,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.012em}
+.insb p .ser,.agai .bub.ai .ser{font-size:1.14em;line-height:1.2;color:var(--ink)}
+.ins .agr button:not(.k){background:none}
+.agfx .ink{background:var(--card)}
+.agai .bub.ai{font:400 17px/1.5 Geist,"SF Pro Text",system-ui,sans-serif}
+.aghush p{font-size:17px;line-height:1.5;color:var(--sub)}
+.evs button,.agm .evs button,.chr .evs button{background:none;padding:0;border-radius:0;gap:10px}
+.evs b.ser{font-size:15px;font-weight:400}.agev b.ser{font-size:16px;font-weight:400;line-height:1.2}
+.agev .pf,.agev .w,.agmc{border-radius:var(--rp)}
+.agk p{margin:0}
+.agnone{background:none;box-shadow:none;border-radius:0;padding:8px 0}
+
+/* ---------- vault (P105, P106) ---------- */
+.vno{display:block;font-size:14px;line-height:1.7;color:var(--sub)}
+.vno span{display:flex;align-items:center;gap:9px;height:auto;padding:5px 0;border-radius:0;background:none;box-shadow:none;font-size:14.5px;color:var(--ink)}
+.vfd input.ser,.vfd .vmk{font-size:18px}
+
+.tease .gs{font:500 20px/1.4 Geist,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.01em}
+
+/* a draft is set in the app's own type, also in previews and in a suggested title; typing in the title makes it yours */
+.preview.gs{font:400 16px/1.65 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none;min-height:0}
+.ttlin.gs{font:500 27px/1.2 Geist,"SF Pro Text",system-ui,sans-serif;font-size-adjust:none}
+/* words that arrive one by one are inline blocks, which do not take the parent's underline */
+.gs .mxw{text-decoration:inherit;text-underline-offset:inherit}
+.tpick{font-size:16px}
+/* cards lost their padding in 2.9: these are objects, so they keep a filled surface */
+.bubc{background:var(--card);border-radius:14px;padding:16px}
+.procard{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px}.procard::after{display:none}
+.ckpg.q{box-shadow:none}.ckpg p{font-size:16px;line-height:1.5;color:var(--sub)}
+/* prints */
+.stgrid>button>span:first-child{border-radius:var(--rp)}
+.pgrid button.on .pf{border-radius:var(--rp)}
+.s-agent{--faint:#63615c}.ph.dark .s-agent{--faint:#aaa69d}
+.agp h1{font-size:33px;line-height:1.1}
+.hic{width:auto;background:none;border-radius:0}.sbar i{background:color-mix(in srgb,var(--ink) 34%,var(--bg))}
+:is(.lbl,.sub,.xs,.t) .num{letter-spacing:-.05em}
+/* checked-in days are a quiet fill; only the button asks for attention */
+.ckc.on{background:var(--card2);color:var(--ink)}.ckk i.f{background:var(--card2)}
+/* right to left: figures and units keep their own order, and a Latin title is cut at its end, not its start */
+.ph[dir=rtl] .num{direction:ltr;unicode-bidi:isolate}.ph[dir=rtl] :is(.lg,.kv,.kvs) .num{text-align:right}
+.ph[dir=rtl] .mx-ttl{unicode-bidi:plaintext}

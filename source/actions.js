@@ -21,7 +21,7 @@ Object.assign(A,{
  rec:()=>{if(X.rec){clearInterval(recTimer);X.rec=false;X.media.unshift({kind:'audio',name:'Recording '+fmtT(X.recT),size:fmtT(X.recT)+' · simulated',url:''});X.recT=0;S.stack.pop();S.stack.push('media');dir='push';save();render(true);toast('Saved to Media Library')}
   else{X.rec=true;X.recT=0;rr();recTimer=setInterval(()=>{if(!X.rec||cur()!=='voice'){clearInterval(recTimer);X.rec=false;return}X.recT++;const t=document.getElementById('rect');if(t){t.textContent=fmtT(X.recT);fxPlay(t,'fx-tick')}},1000)}},
  lifetitle:()=>{const t=['Rain on the Window','Second Latte, Same Window','Streetlamps Through the Glass'];X.lifeTitle=t[(t.indexOf(X.lifeTitle)+1)%t.length];rr()},
- rew:t=>{X.lifeBody=t==='Make shorter'?'Rain on the glass. Streetlamps coming on across the road. I stayed for a second latte.':t==='Add the weather'?X.lifeBody.replace(/\s*\(10°C, light rain\)$/,'')+' (10°C, light rain)':'The rain wrote little rivers down the glass while I watched the streetlamps wake up one at a time. I ordered a second latte, mostly as an excuse to stay.';rr();toast('Rewritten on device · marked AI until you edit')},
+ rew:t=>{X.lifeBody=t==='Make shorter'?'Rain on the glass. Streetlamps coming on across the road. I stayed for a second latte.':t==='Add the weather'?X.lifeBody.replace(/\s*\(10°C, light rain\)$/,'')+' (10°C, light rain)':'The rain wrote little rivers down the glass while I watched the streetlamps wake up one at a time. I ordered a second latte, mostly as an excuse to stay.';rr();toast('Rewritten on device. Change anything')},
  tagsfor:k=>{X.tagFor=k;go('tags')},
  lifelink:v=>{X.lifeLink=v;rr()},
  lifesave:()=>{const t=document.getElementById('lt'),b=document.getElementById('lb');if(t)X.lifeTitle=t.value;if(b)X.lifeBody=b.value;back();setTimeout(()=>toast('Note saved'),60)},
@@ -47,7 +47,7 @@ Object.assign(A,{
  spot:i=>{X.spot=+i;go('spot-'+i)},
  prolink:v=>{X.proLink=v;rr()},
  prosave:()=>{const t=document.getElementById('pt'),b=document.getElementById('pb');if(t)X.proTitle=t.value;if(b){X.proBody=b.value.replace('\n\n'+TONES[S.tone],'');}rr();toast('Pro note saved')},
- insertdraft:()=>{X.inserted=true;S.stack=S.stack.filter(s=>s!=='draft');if(!S.stack.includes('editor-pro'))S.stack.push('editor-pro');dir='pop';save();render(true);setTimeout(()=>toast('Draft inserted · marked AI'),60)},
+ insertdraft:()=>{X.inserted=true;S.stack=S.stack.filter(s=>s!=='draft');if(!S.stack.includes('editor-pro'))S.stack.push('editor-pro');dir='pop';save();render(true);setTimeout(()=>toast('Draft added at the end'),60)},
  shareto:k=>{X.share[k]=!X.share[k];rr()},
  publish:()=>{const names={ig:'Instagram',th:'Threads',long:'Long-image card',gpx:'GPX'};const to=Object.keys(X.share).filter(k=>X.share[k]).map(k=>names[k]).join(', ');X.past.unshift({to,t:'Today '+new Date().toTimeString().slice(0,5),k:X.cover});rr();burst();toast('Preview generated for '+to+' · nothing posted')},
  signupmode:v=>{X.signup=v==='1';rr()},
@@ -114,15 +114,14 @@ Object.assign(A,{
  seal:()=>{const d=X.sdraft,b=d.b.trim();if(!b){nope('sdb');toast('Write something to seal first');return}if(d.by==='date'&&!(d.date>'2026-11-15')){nope('sdon');toast('Pick a date after today');return}
   X.seals.unshift({by:d.by,on:d.by==='date'?d.date:d.place,made:'2026-11-15',b});d.b='';rr();const sc=ph.querySelector('.scr:not(.leave)');sc.scrollTo({top:0,behavior:RM()?'auto':'smooth'});toast('Sealed. See you then')},
  unseal:i=>{X.seals[+i].open=true;rr()},
- marks:()=>{X.mk=0;X.mkok='';go('marks')},
- mkstep:n=>{X.mk=+n;rr()},
+ marks:()=>{X.mkok='';go('marks')},
  mkans:v=>{X.mkok=v;rr()},
  mkdone:()=>{S.stack.length>1?back():tab(root())},
 });
 ph.addEventListener('input',e=>{const id=e.target.id,v=e.target.value,tx=(k,t)=>{document.getElementById(k).textContent=t};
  if(id==='atr'){if(atOn)atStop();atSet(+v)}
  if(id==='tend'){X.tend={...X.tend,[X.thr]:v};save()}
- if(id==='pcmsg'){const first=X.pc.msg===null;X.pc.msg=v;save();tx('pcm',v);tx('pcn',v.length+' / '+PCMAX);const c=document.getElementById('pcard');if(!X.pc.flip){X.pc.flip=true;c.classList.add('flip')}if(first){const p=e.target.previousElementSibling.querySelector('.pv');p.className='pv us';p.textContent='You';fxPlay(p,'fx-on');e.target.nextElementSibling.firstElementChild.textContent='YOUR WORDS'}}
+ if(id==='pcmsg'){const first=X.pc.msg===null;X.pc.msg=v;save();tx('pcm',v);tx('pcn',v.length+' / '+PCMAX);const c=document.getElementById('pcard');if(!X.pc.flip){X.pc.flip=true;c.classList.add('flip')}if(first){const c=document.getElementById('pcwho');if(c){c.textContent='Your words';fxPlay(c,'fx-txt')}}}
  if(id==='pcname'){X.pc.to=v;save();tx('pcto',v||'Someone');tx('pcgo','Send to '+(v||'…'));ph.querySelectorAll('.scr:not(.leave) .chips button').forEach(b=>b.classList.toggle('on',b.textContent===v))}
  if(id==='isnote'){X.issNote=v;if(X.rep.m10)delete X.rep.m10.close;save()}
  if(id==='sdb'){X.sdraft.b=v;save()}

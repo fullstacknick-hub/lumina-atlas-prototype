@@ -8,21 +8,11 @@ canvas.lum{display:block;flex:none;pointer-events:none}
 .lorb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(62% 34% at 50% 5%,rgba(255,255,255,.66),transparent),radial-gradient(90% 46% at 50% 108%,rgba(255,255,255,.3),transparent);box-shadow:inset 0 0 calc(var(--o)*.09) rgba(255,255,255,.45),inset 0 calc(var(--o)*-.05) calc(var(--o)*.14) rgba(120,14,44,.22)}
 .lorb{animation:orbreath 6.5s ease-in-out infinite}.lorb.think{animation-duration:1.5s}
 @keyframes orbreath{50%{scale:1.028}}
-canvas.lum.css{background:radial-gradient(circle at 40% 30%,var(--m4,#fff3dc) 0 4%,var(--m2,#ffab45) 20%,var(--m1,#ef4e25) 38%,var(--m3,#c23d86) 50%,var(--m0,#3b0f36) 54%,transparent 55%)}
 
 /* ---------- centre of the bar: nothing but the object itself ---------- */
 .nav .shut,.nav .agb{width:62px;height:62px;padding:0;margin:auto;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center;position:relative;transition:transform .5s var(--spring)}
 .nav .shut:active,.nav .agb:active{transform:scale(.93);transition-duration:.12s}
-.lens{display:block;width:58px;height:58px;border-radius:50%;box-shadow:0 10px 18px -8px color-mix(in srgb,var(--acc) 70%,#300),0 2px 4px rgba(40,16,0,.22)}
-.lens svg{display:block;width:100%;height:100%}
-.lens .iris,.lens .knurl,.lens .bl{transform-box:view-box;transform-origin:32px 32px;transition:transform .55s var(--spring)}
-/* at rest the blades are drawn back; a press closes them to a small opening */
-.lens .bl{transform:translate(9px,-9px)}
-.lens .iris{transform:rotate(-24deg)}
-.shut:active .bl{transform:translate(1px,-1px);transition-duration:.14s}
-.shut:active .iris{transform:rotate(12deg);transition-duration:.14s}
-.shut:active .knurl{transform:rotate(26deg);transition-duration:.14s}
-@media (hover:hover){.shut:hover:not(:active) .bl{transform:translate(6px,-6px)}.shut:hover:not(:active) .knurl{transform:rotate(12deg)}.agb:hover{transform:scale(1.04)}}
+@media (hover:hover){.agb:hover{transform:scale(1.04)}}
 
 /* ---------- portraits ---------- */
 .uav.pic{position:relative;overflow:hidden;background:var(--card2);display:inline-block}
@@ -56,7 +46,7 @@ canvas.lum.css{background:radial-gradient(circle at 40% 30%,var(--m4,#fff3dc) 0 
 .tdc b,.tdc span{display:block}
 .tdc span{color:#7c766a;overflow:hidden;max-height:calc(var(--s)*.46)}
 .tdc::after{content:"";position:absolute;right:0;top:0;width:26%;height:24%;background:linear-gradient(45deg,#d8d1c0 50%,transparent 50%)}
-.tdc em{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--s)*.05) calc(var(--s)*.1);background:var(--acc);color:#fff;font:600 calc(var(--s)*.15)/1 "Geist Mono",monospace}
+.tdc em{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--s)*.05) calc(var(--s)*.1);background:var(--accf);color:#fff;font:600 calc(var(--s)*.15)/1 "Geist Mono",monospace}
 .tdc.t-json em{background:#2f6f64}.tdc.t-gpx em{background:#3a5a8c}
 .tpl{background:radial-gradient(circle at 50% 30%,#3a1820,#150a0e);overflow:hidden}
 .tpl svg{position:absolute;inset:0;width:100%;height:100%}
@@ -105,10 +95,10 @@ canvas.lum.css{background:radial-gradient(circle at 40% 30%,var(--m4,#fff3dc) 0 
 /* ================= the Agent's room ================= */
 .scr.imm{padding:0}
 .s-agent{--pad:22px;display:flex;flex-direction:column}
-.aga{position:absolute;left:0;right:0;top:0;height:540px;pointer-events:none;background:radial-gradient(62% 46% at 50% 42%,color-mix(in srgb,#ffab45 30%,transparent),transparent),radial-gradient(60% 50% at 12% 4%,color-mix(in srgb,#c23d86 17%,transparent),transparent),radial-gradient(60% 46% at 94% 12%,color-mix(in srgb,#ef4e25 17%,transparent),transparent)}
-.ph.dark .aga{opacity:.8}
+.aga{position:absolute;left:0;right:0;top:0;height:540px;pointer-events:none;background:linear-gradient(168deg,#fbf1dc,transparent 72%)} /* late sun on a wall: one colour from one side */
+.ph.dark .aga{background:linear-gradient(168deg,#231b0f,transparent 72%)}
 .agt{position:sticky;top:0;z-index:6;flex:none;display:flex;align-items:center;gap:10px;padding:56px 16px 8px}
-.agt::before{content:"";position:absolute;inset:0 0 -16px;z-index:-1;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.agt::before{content:"";position:absolute;inset:0 0 -2px;z-index:-1;box-shadow:0 1px var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:0;transition:opacity .3s}.agt.mx-stuck::before{opacity:1}
 .agx{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 .5px var(--line),0 4px 12px -6px rgba(30,16,10,.3);transition:transform .45s var(--spring)}
 .agx svg.i{width:20px;height:20px}.agx:active{transform:scale(.88)}
 .agx.g{background:rgba(16,18,24,.34);color:#fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24)}
@@ -157,7 +147,7 @@ canvas.lum.css{background:radial-gradient(circle at 40% 30%,var(--m4,#fff3dc) 0 
 /* talk: your words in a bubble, the answer set straight on the page */
 .s-agent .agc{margin:0;padding:16px var(--pad) 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .agme{justify-self:end;max-width:80%;padding:11px 16px;border-radius:22px;border-end-end-radius:6px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
-.agai .bub.ai{max-width:none;background:none;padding:0;margin:0;border-radius:0;font:400 24px/1.24 "Instrument Serif",Georgia,serif;text-wrap:pretty}
+.agai .bub.ai{max-width:none;background:none;padding:0;margin:0;border-radius:0;font:400 24px/1.24 var(--serif);font-size-adjust:var(--fsa);text-wrap:pretty}
 .agai .insm{margin-top:4px}
 .agev{margin:12px calc(var(--pad)*-1) 0;padding:2px var(--pad)}.agev button{width:128px;text-align:start}
 .agev .pf,.agev .w{display:block;position:relative;height:156px;border-radius:16px;overflow:hidden}.agev .w{background:#fbf6e9;color:#39332a;padding:12px;font-size:16px;line-height:1.16}
@@ -247,7 +237,7 @@ canvas.lum.css{background:radial-gradient(circle at 40% 30%,var(--m4,#fff3dc) 0 
 .qdp{position:relative;display:block;width:100%;height:210px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.qdp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .qdt{position:relative;padding:22px 20px 14px}.qdp+.qdt{padding-top:0;margin-top:-24px}.qdt>.lum{position:absolute;right:10px;top:-26px}.qdc:not(:has(.qdp)) .lum{top:8px}
 .qdt .lbl{color:rgba(255,255,255,.8);padding-inline-end:110px}.qdt h2{font-size:38px;line-height:1.05;font-weight:400;margin:6px 0 4px}.qdt p{margin:0;font-size:14.5px;color:rgba(255,255,255,.86)}.qdt .qdn{font-size:21px;line-height:1.25;color:#fff;margin-top:12px}
-.qdt .row{margin-top:14px}.qdt .lnk{color:#fff;opacity:.85}.qdt .pv{background:rgba(255,255,255,.16);color:#fff}
+.qdt .lnk{color:#fff;opacity:.85}
 .qdc.none{background:var(--card);color:var(--ink);padding:28px 20px;text-align:center}.qdc.none p{margin:0;font-size:22px}
 .qwv{display:block;overflow:visible}.enter .qwl{stroke-dasharray:1;animation:draw 1.8s var(--out) both .3s}
 .qpt{display:grid;gap:18px}.qpt>div{display:flex;gap:15px;align-items:center}.qpt img{width:66px;height:66px;border-radius:18px;object-fit:cover;flex:none}.qpt span{flex:1}.qpt b{display:block;font-weight:500;font-size:15px}.qpt small{display:block;font-size:12.5px;line-height:1.4;color:var(--sub)}
@@ -293,7 +283,7 @@ canvas.lum.css{background:radial-gradient(circle at 40% 30%,var(--m4,#fff3dc) 0 
 .isls::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,9,8,.5),rgba(12,9,8,.18) 46%,rgba(12,9,8,.56))}
 .isls.out{opacity:0;animation:none;pointer-events:none}
 .fly{z-index:2;transform-origin:50% 50%;will-change:transform;transition:transform .75s var(--soft),opacity .4s;filter:drop-shadow(0 26px 26px rgba(0,0,0,.42))}
-.iscap{position:absolute;z-index:2;left:30px;right:30px;top:590px;text-align:center;font:400 23px/1.2 "Instrument Serif",serif;color:#fff}
+.iscap{position:absolute;z-index:2;left:30px;right:30px;top:590px;text-align:center;font:400 23px/1.2 var(--serif);font-size-adjust:var(--fsa);color:#fff}
 .tray{position:absolute;z-index:3;left:10px;right:10px;bottom:10px;border-radius:44px;background:#151413;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),0 -20px 50px -20px rgba(0,0,0,.5);overflow:hidden;pointer-events:auto;outline:0;transition:height .6s var(--soft)}
 .device.bare .tray{border-radius:36px}.tray .islc{position:absolute;left:0;right:0;top:0}
 .tray .ish{padding-top:22px}.tray .islc>.isb{margin-bottom:20px}.tray .isf{padding-bottom:20px}.tray .isg button{border-radius:20px}
@@ -321,6 +311,6 @@ canvas.lum.css{background:radial-gradient(circle at 40% 30%,var(--m4,#fff3dc) 0 
 .isad{font-size:12.5px;color:#a9a69f}
 
 /* dark mode, right-to-left, reduced motion */
-.ph.dark .lens{box-shadow:0 10px 20px -10px #000,0 0 22px -8px var(--acc)}
+
 .ph[dir=rtl] .sanc{padding:0 6px 0 20px}.ph[dir=rtl] .sanc::before{scale:-1 1}
 :root[data-motion=reduced] :is(.qbg.sea img,#qbl,.qsnd i b){animation:none!important}

@@ -19,7 +19,7 @@ const lName=c=>memo('l|'+LG()+c,()=>{try{return new Intl.DisplayNames([LG()],{ty
 
 const MO3=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],DW3=['sun','mon','tue','wed','thu','fri','sat'];
 const DATE=/^(?:(sun|mon|tue|wed|thu|fri|sat)[a-z]*,? )?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* (\d{1,2})(?:,? (\d{4}))?(,? \d\d:\d\d.*)?$/i,DAYMON=/^(\d{1,2}) (january|november|december|october) (\d{4})$/i,MONTH=/^(january|february|march|april|may|june|july|august|september|october|november|december)(?: (\d{4}))?$/i,
- SPAN=/^(oct|nov) (\d+) [—–-] (?:(nov) )?(\d+)$/i,WDAY=/^(sun|mon|tue|wed|thu|fri|sat)(day|sday|nesday|rsday|urday)?$/i,COUNT=/^([\d,]+) (journals|photos|notes|places|entries)$/i;
+ SPAN=/^(sep|oct|nov) (\d+) [—–-] (?:(oct|nov) )?(\d+)$/i,WDAY=/^(sun|mon|tue|wed|thu|fri|sat)(day|sday|nesday|rsday|urday)?$/i,COUNT=/^([\d,]+) (journals|photos|notes|places|entries)$/i;
 const wkL=()=>memo('wk|'+LG(),()=>[16,17,18,19,20,21,22].map(d=>dfmt({weekday:'narrow'}).format(new Date(2026,10,d))));
 const isUp=s=>s===s.toUpperCase()&&s!==s.toLowerCase();
 function trDate(s){let m;
@@ -48,19 +48,21 @@ function trDom(root){if(LG()==='en'||!root)return;trOwn=new Set(S.entries.flatMa
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),l=[];while(w.nextNode())l.push(w.currentNode);l.forEach(trText);
  trAttr(root);root.querySelectorAll('[aria-label],[placeholder]').forEach(trAttr)}
 // text written outside a render (toasts, captions that follow playback) is caught here, before it is painted
-new MutationObserver(rs=>{if(LG()==='en')return;rs.forEach(r=>r.type==='characterData'?trDom(r.target):r.addedNodes.forEach(trDom))}).observe(ph,{childList:true,characterData:true,subtree:true});
+// (the share stage and the photo sender live outside ph, in #islw)
+const trWatch=new MutationObserver(rs=>{if(LG()==='en')return;rs.forEach(r=>r.type==='characterData'?trDom(r.target):r.addedNodes.forEach(trDom))});
+[ph,document.getElementById('islw')].forEach(n=>trWatch.observe(n,{childList:true,characterData:true,subtree:true}));
 function applyLang(){ph.lang=LG();ph.dir=isRTL()?'rtl':'ltr';const s=document.getElementById('c-lang');if(s&&s.value!==LG())s.value=LG()}
 {const s=document.getElementById('c-lang');s.innerHTML=LANGS.map(([k,n])=>`<option value="${k}" lang="${k}">${n}</option>`).join('');s.onchange=()=>A.lang(s.value)}
 
 /* ---------- P81 Language / P82 Region ---------- */
 V['lang']=()=>`${H('App language')}
- <div class="card" style="margin-top:16px"><div class="lbl">DISPLAY PREVIEW</div><div class="langp" key="${LG()}">${['Today','Recent notes','Neighbourhood map'].map((t,i)=>`<span style="--i:${i}">${t}</span>`).join('')}</div></div>
+ <div class="card" style="margin-top:16px"><div class="lbl">Display preview</div><div class="langp" key="${LG()}">${['Today','Recent notes','Neighbourhood map'].map((t,i)=>`<span style="--i:${i}">${t}</span>`).join('')}</div></div>
  <div class="list" role="radiogroup" aria-label="App language" style="margin-top:14px">${LANGS.map(([k,n])=>`<button class="li" role="radio" aria-checked="${LG()===k}" data-a="lang:${k}" data-nt>${radio(LG()===k)}<div class="sp t" lang="${k}">${n}</div><span class="v">${esc(lName(k))}</span></button>`).join('')}</div>
  <p class="sub sm" style="margin:14px 4px 0">Menus, titles and dates change language. Your own words stay as you wrote them.</p>`;
 const regDates=()=>{const loc=(LG()+'-'+X.region+'-u-ca-gregory-nu-latn'),d=new Date(2026,10,15,8,32);return [{weekday:'long',year:'numeric',month:'long',day:'numeric'},{hour:'numeric',minute:'2-digit'},{year:'numeric',month:'2-digit',day:'2-digit'}].map(o=>dfmt(o,loc).format(d))};
 V['region']=()=>{const near=[...new Set([X.region,'US','GB','CA','JP','IN','BR','FR','NG','AU'])];
  return `${H('Country &amp; region')}
- <button class="card selc" style="margin-top:16px" data-a="wopen:${X.region}"><span class="wcode num" data-nt>${X.region}</span><span class="sp"><span class="lbl">YOUR COUNTRY</span><br><span class="ser" style="font-size:24px;line-height:1.2" data-nt>${esc(cName(X.region))}</span></span><span class="chev">${ic('right')}</span></button>
+ <button class="card selc" style="margin-top:16px" data-a="wopen:${X.region}"><span class="wcode num" data-nt>${X.region}</span><span class="sp"><span class="lbl">Your country</span><br><span class="ser" style="font-size:24px;line-height:1.2" data-nt>${esc(cName(X.region))}</span></span><span class="chev">${ic('right')}</span></button>
  <button class="btn" style="margin-top:12px" data-a="go:world">${ic('globe')}<span>Choose on the map</span></button>
  <div class="list" role="radiogroup" aria-label="Country &amp; region" style="margin-top:14px">${near.map(r=>`<button class="li" role="radio" aria-checked="${X.region===r}" data-a="region:${r}" data-nt>${radio(X.region===r)}<div class="sp t">${esc(cName(r))}</div></button>`).join('')}</div>
- <div class="card" style="margin-top:14px"><div class="lbl">DATE FORMAT PREVIEW</div><div class="langp" key="${X.region}" data-nt>${regDates().map((t,i)=>`<span class="num" style="--i:${i}">${esc(t)}</span>`).join('')}</div></div>`};
+ <div class="card" style="margin-top:14px"><div class="lbl">Date format preview</div><div class="langp" key="${X.region}" data-nt>${regDates().map((t,i)=>`<span class="num" style="--i:${i}">${esc(t)}</span>`).join('')}</div></div>`};
